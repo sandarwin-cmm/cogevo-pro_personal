@@ -1,0 +1,1300 @@
+<% content_for :title do %>従業員一覧<% end %>
+
+<% content_for :description do %>従業員一覧<% end %>
+
+<% content_for :styles do %>
+  <style>
+
+    body{
+        padding:50px;
+    }
+    .btn-group {  
+        white-space: nowrap;
+    }
+
+    .table-scrollable .dataTable td>.btn-group, .table-scrollable .dataTable th>.btn-group {
+      position: relative;
+      margin-top: -2px;
+    }
+
+    .disabled-link {
+      pointer-events: none;
+      color: gray;         
+      text-decoration: none;
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 480px) {
+      .table-responsive .dropdown-menu {
+        position: static !important;
+      }
+    
+      .portlet-title .actions {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px;
+        margin-top: 10px;
+        width: 100%;
+      }
+
+      .portlet-title .actions a {
+        width: 60%;
+      }
+
+      .portlet-title .actions a:nth-child(1) {
+        flex: 0 0 40%;
+        text-align: center;
+        order: 1;
+      }
+
+      .portlet-title .actions a:nth-child(2) {
+        flex: 0 0 30%;
+        text-align: center;
+        order: 2;
+      }
+      .portlet-title .actions a:nth-child(3) {
+        flex: 0 0 30%;
+        text-align: center;
+        order: 3;
+      }
+
+      .portlet-title .actions a:nth-child(4) {
+        flex: 0 0 70%;
+        text-align: center;
+        order: 4;
+      }
+
+      
+    }
+    @media (min-width: 481px) {
+      .table-responsive {
+        overflow: inherit;
+      }
+      .custom_margin{
+        margin-right: 1rem;
+      }
+    }
+    
+	</style>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2-bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-select/css/bootstrap-select.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/font-awesome/css/font-awesome.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/magnific-popup/magnific-popup.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/modal.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom-theme.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/nk-color.css" %>
+
+<% end %>
+
+<%= render "layouts/provider/customer_admin/head" %>
+<%= render "layouts/provider/customer_admin/navbar" %>
+<%= render "layouts/provider/customer_admin/sidebar", page: 'user', child: 'index' %>
+
+
+
+
+<% content_for :page_header do %>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1 class="page-title">
+    <%= CONSTANTS::EMPLOYEE %>
+    <small><%= CONSTANTS::LABEL_HEALTH_COMPANY %>の<%= CONSTANTS::EMPLOYEE %>を管理します。</small>
+  </h1>
+
+</div>
+
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> 従業員</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span>一覧</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <div style="display: block">
+  <!-- BEGIN ALERT -->
+  <div class="alert alert-success display-hide">
+    <button class="close" data-close="alert"></button>
+    <span></span>
+  </div>
+  <div class="alert alert-danger display-hide">
+    <button class="close" data-close="alert"></button>
+    <span></span>
+  </div>
+  <!-- END ALERT -->
+
+  <!-- BEGIN CONTENT -->
+  <div class="portlet light bordered">
+    <div class="portlet-title">
+      <div class="caption">
+        <span class="caption-subject bold"><span class="datatable-recordsTotal"></span> 従業員</span>
+        <span class="caption-helper"><i class="fa fa-lock font-yellow-crusta"></i> <span class="bold"><%= @results['max_user'] %></span>従業員まで登録可能</span>
+      </div>
+      <div class="actions">
+        <% if @results['create_btn_status'] %>
+          <a href="/customer_admin/users/create" class="custom_margin"><i class="fa fa-plus"></i> 新規登録</a>
+        <% else %>
+          <a href="#" class="custom_margin disabled-link" aria-disabled="true"><i class="fa fa-plus"></i> 新規登録</a>
+        <% end %>
+        <a href="/customer_admin/users/import" class="custom_margin"><i class="fa fa-upload"></i> 一括新規登録</a>
+        <a href="#modalDownload" class="modal-with-zoom-anim download_csv tooltips custom_margin"
+          data-container="body" data-placement="top"
+          data-original-title="CSVデータを予約ダウンロードします。">
+          <i class="fa fa-download"></i> 従業員一括ダウンロード
+        </a>
+        <a href="/customer_admin/users/provider_remind_mail_setting">
+          <i class="fa fa-gear"></i> リマインドメール設定
+        </a>
+      </div>
+    </div>
+    <div class="portlet-body table-responsive">
+      <table id="datatable-user" class="table table-striped table-bordered table-checkable dataTable">
+        <thead>
+          <tr>
+            <th>
+              <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                <input type="checkbox" class="group-checkable" data-set="#datatable-user .checkboxes" />
+                <span></span>
+              </label>
+            </th>
+            <th>
+              <i class="fa fa-user"></i> 従業員
+            </th>
+            <th>
+              <i class="fa fa-birthday-cake"></i> 年齢（生年月日）
+            </th>
+            <th>性別</th>
+            <th>メールアドレス</th>
+            <th>最終利⽤⽇時</th>
+            <th>アクション </th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- END CONTENT -->
+
+  <!-- BEGIN MODAL -->
+  <div id="modalDelete" class="zoom-anim-dialog modal-block modal-block-danger mfp-hide">
+  <section class="panel panel-danger">
+    <form>
+      <div class="panel-body">
+        <div class="modal-wrapper">
+          <div class="modal-icon center">
+            <i class="fa fa-warning"></i>
+          </div>
+          <div class="modal-text text-center">
+            <h5>従業員<span class="bold">「<span id="md_name"></span>」</span>を削除してもよろしいですか？</h5>
+          </div>
+          <div class="alert alert-danger">
+            <div class="icon"><i class="fa fa-warning"></i></div>
+            <div class="text">この操作は取り消せません。</div>
+          </div>
+        </div>
+      </div>
+      <footer class="panel-footer">
+        <div class="row">
+          <div class="col-md-12 text-right">
+            <button type="button" class="btn btn-default modal-dismiss delete">キャンセル</button>
+            <button type="button" id="md_btn_submit" class="btn btn-danger modal-submit delete modal-delete-user" data-uuid="" data-name="">従業員を削除</button>
+          </div>
+        </div>
+      </footer>
+    </form>
+  </section>
+</div>
+
+  <div id="modalDownload" class="zoom-anim-dialog modal-block modal-block-info mfp-hide">
+      <section class="panel panel-info">
+        <form>
+          <div class="panel-body">
+            <div class="modal-wrapper">
+              <div class="modal-icon center">
+                <i class="fa fa-info-circle"></i>
+              </div>
+              <div class="modal-text">
+                <h5>
+                  データのダウンロードを予約します。期間を指定してください。準備ができ次第、メールでダウンロードURLが送信されます。
+                </h5>
+              </div>
+              <div class="row" style="margin:15px 0;">
+                <div class="col-md-12">
+                  <label class="control-label">期間</label>
+                  <div class="input-group date-picker input-daterange" data-date-format="yyyy-mm-dd" style="width:auto !important;">
+                    <input type="text" class="form-control" id="fc_download_date_from" placeholder="開始日" />
+                    <span class="input-group-addon"> ～ </span>
+                    <input type="text" class="form-control" id="fc_download_date_to" placeholder="終了日" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="panel-footer">
+            <div class="row">
+              <div class="col-md-12 text-right">
+                <button class="btn btn-default modal-dismiss download_csv">キャンセル</button>
+                <button type="button" class="btn btn-primary modal-submit download_csv modal-download">ダウンロードを予約</button>
+              </div>
+            </div>
+          </footer>
+        </form>
+      </section>
+    </div>
+    <div id="modalBulkChangeDays" tabindex="-1" class="zoom-anim-dialog modal-block modal-block-info bulk-change-days mfp-hide">
+      <section class="panel panel-info">
+        <div class="panel-body">
+          <div class="modal-wrapper">
+            <div class="modal-icon center">
+              <i class="fa fa-info-circle"></i>
+            </div>
+            <div class="modal-text text-center">
+              <h5>
+                <span id="bulk_change_days_users_count" class="bold"></span>
+                名のリマインド曜日を一括変更します。<br/>
+                新しいリマインド曜日を選んでください。
+              </h5>
+            </div>
+
+            <form>
+              <input type="hidden" name="uuids" id="remindUuids">
+              <div class="form-group col-md-12">
+                <div class="input-group select2-bootstrap-append select2-bootstrap-prepend">
+                  <label>リマインド曜日を選択してください。</label>
+                  <select name="bulk_change_days" id="remindDays" class="form-control select2 select-days" multiple>
+                    <option value="sunday">日曜日</option>
+                    <option value="monday">月曜日</option>
+                    <option value="tuesday">火曜日</option>
+                    <option value="wednesday">水曜日</option>
+                    <option value="thursday">木曜日</option>
+                    <option value="friday">金曜日</option>
+                    <option value="saturday">土曜日</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <footer class="panel-footer">
+          <div class="row">
+            <div class="col-md-12 text-right">
+              <button type="button" class="btn btn-default modal-dismiss bulk-change-days">キャンセル</button>
+              <button type="button" class="btn btn-primary modal-change-days modal-submit bulk-change-days">
+                リマインド曜日を一括変更
+              </button>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </div>
+  <!-- END MODAL -->
+  <input type="hidden" name="today" value="<%= Time.zone.now.strftime("%Y-%m-%d %H:%M:%S") %>">
+  </div>
+<% end %>
+<%= render "layouts/provider/customer_admin/script" %>
+<% content_for :page_scripts do %>
+	<script>
+    $(function() {
+      //fix menu overflow under the responsive table 
+      // hide menu on click... (This is a must because when we open a menu )
+      $(document).click(function (event) {
+        //hide all our dropdowns
+        $('.dropdown-menu[data-parent]').hide();
+      });
+      $(document).on('click', '.table-responsive [data-toggle="dropdown"]', function () {
+        // if the button is inside a modal
+        if ($('body').hasClass('modal-open')) {
+          throw new Error("This solution is not working inside a responsive table inside a modal, you need to find out a way to calculate the modal Z-index and add it to the element")
+          return true;
+        }
+
+        $buttonGroup = $(this).parent();
+        if (!$buttonGroup.attr('data-attachedUl')) {
+          var ts = +new Date;
+          $ul = $(this).siblings('ul');
+          $ul.attr('data-parent', ts);
+          $buttonGroup.attr('data-attachedUl', ts);
+          $(window).resize(function () {
+              $ul.css('display', 'none').data('top');
+          });
+        } else {
+          $ul = $('[data-parent=' + $buttonGroup.attr('data-attachedUl') + ']');
+        }
+        if (!$buttonGroup.hasClass('open')) {
+          $ul.css('display', 'none');
+          return;
+        }
+        dropDownFixPosition($(this), $ul);
+        function dropDownFixPosition(button, dropdown) {
+          var dropDownTop = button.offset().top + button.outerHeight();
+          dropdown.css('top', dropDownTop + "px");
+          console.log($(this).width())
+          if($(this).width() < 481){
+            dropdown.css('left', (button.offset().left - 85) + "px");
+          }
+          else{
+            dropdown.css('left', button.offset().left + "px");
+          }
+          
+          dropdown.css('position', "absolute");
+
+          dropdown.css('width', 'auto');
+          dropdown.css('heigt', dropdown.height());
+          dropdown.css('display', 'block');
+          dropdown.appendTo('body');
+        }
+      });
+
+      // modal user delete, dismiss/submit
+      $(document).on('click', '.modal-dismiss.delete', function(e) {
+        $('#md_name').html('');
+        $('#md_btn_submit').attr('data-uuid', '');
+        $('#md_btn_submit').attr('data-name', '');
+
+        $('.alert-danger-modal>span').html('');
+        $('.alert-danger-modal').hide('fast');
+        $('#password').val('');
+        $('#password').closest('.form-group').removeClass('has-error');
+
+        e.preventDefault();
+        $.magnificPopup.close();
+      });
+
+      $(document).on('click', '.modal-submit.delete', function(e) {
+        var uuid = $(e.target).attr('data-uuid');
+        var name = $(e.target).attr('data-name');
+        var password = $('#password').val();
+        var data = {
+          password: password,
+          uuid: uuid
+        };
+
+        $.ajax({
+          url: '/customer_admin/users/delete_user',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.status == 1)
+          {
+            // OK
+            $('#datatable-user').DataTable().ajax.reload();
+
+            e.preventDefault();
+            $.magnificPopup.close();
+
+            $('.alert-success>span').html(toAlertMessage('fa-check', '従業員' + name + 'を削除しました。'));
+            $('.alert-success').slideDown('fast');
+
+            // sidebar
+            update_users_count();
+          }
+          else
+          {
+            $('.alert-danger-modal>span').html(toAlertMessage('fa-exclamation-circle', '削除用パスワードが一致しません。'));
+            $('.alert-danger-modal').slideDown('fast');
+            $('#password').closest('.form-group').addClass('has-error');
+
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+
+          e.preventDefault();
+          $.magnificPopup.close();
+          // reload page
+          window.location.reload();
+        });
+
+      });
+
+
+
+      // modal bulk delete, dismiss/submit
+      $(document).on('click', '.modal-dismiss.bulk-delete', function(e) {
+        $('.alert-danger-modal>span').html('');
+        $('.alert-danger-modal').hide('fast');
+        $('#passwordBulkdelete').val('');
+        $('#passwordBulkdelete').closest('.form-group').removeClass('has-error');
+
+        e.preventDefault();
+        $.magnificPopup.close();
+      });
+
+      $(document).on('click', '.modal-submit.bulk-delete', function(e) {
+        var uuids = $('input[name=chk_user]:checked').map(function() {
+          return $(this).val();
+        }).get();
+        var password = $('#passwordBulkdelete').val();
+        var data = {
+          password: password,
+          uuids: uuids
+        };
+
+        $.ajax({
+          url: '/customer_admin/users/delete_unregister_users',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.status == 1)
+          {
+            // OK
+            $('#datatable-user').DataTable().ajax.reload();
+
+            e.preventDefault();
+            $.magnificPopup.close();
+
+            $('.alert-success>span').html(toAlertMessage('fa-check', 'チェックマークをつけた従業員を一括削除しました。'));
+            $('.alert-success').slideDown('fast');
+
+            // sidebar
+            update_users_count();
+          }
+          else
+          {
+            $('.alert-danger-modal>span').html(toAlertMessage('fa-exclamation-circle', '削除用パスワードが一致しません。'));
+            $('.alert-danger-modal').slideDown('fast');
+            $('#passwordBulkdelete').closest('.form-group').addClass('has-error');
+
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+            console.log(jqXHR);
+
+            e.preventDefault();
+            $.magnificPopup.close();
+            // reload page
+            window.location.reload();
+        });
+      });
+
+      $(document).on('click', '.modal-dismiss.bulk-all-delete', function(e) {
+        $('.alert-danger-modal>span').html('');
+        $('.alert-danger-modal').hide('fast');
+        $('#passwordBulkdelete').val('');
+        $('#passwordBulkdelete').closest('.form-group').removeClass('has-error');
+
+        e.preventDefault();
+        $.magnificPopup.close();
+      });
+
+      $(document).on('click', '.modal-submit.bulk-all-delete', function(e) {
+        var uuids = $('input[name=chk_user]:checked').map(function() {
+          return $(this).val();
+        }).get();
+        var password = $('#passwordBulkdelete').val();
+        var data = {
+          password: password,
+          uuids: uuids
+        };
+
+        $.ajax({
+          url: '/compnay_admin/users/delete_users',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.status == 1)
+          {
+            // OK
+            $('#datatable-user').DataTable().ajax.reload();
+
+            e.preventDefault();
+            $.magnificPopup.close();
+
+            $('.alert-success>span').html(toAlertMessage('fa-check', 'チェックマークをつけた従業員を一括削除しました。'));
+            $('.alert-success').slideDown('fast');
+
+            // sidebar
+            update_users_count();
+          }
+          else
+          {
+            $('.alert-danger-modal>span').html(toAlertMessage('fa-exclamation-circle', '削除用パスワードが一致しません。'));
+            $('.alert-danger-modal').slideDown('fast');
+            $('#passwordBulkdelete').closest('.form-group').addClass('has-error');
+
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+            console.log(jqXHR);
+
+            e.preventDefault();
+            $.magnificPopup.close();
+            // reload page
+            window.location.reload();
+        });
+      });
+
+      // group filter
+      $(document).on('change', '#group-filter', function() {
+        var url = ($(this).val() == '') ? '/customer_admin/users/list_user' : '/customer_admin/users/list_user?target=' + $(this).val();
+        $('#datatable-user').DataTable().ajax.url(url).load();
+      });
+
+       // bulk remind
+      var modal_bulk_change_days_openable = false;
+      $('.modal-with-zoom-anim.bulk-change-days').each(function() {
+        $(this).magnificPopup({
+          type: 'inline',
+          fixedContentPos: false,
+          fixedBgPos: true,
+          overflowY: 'auto',
+          closeBtnInside: true,
+          preloader: false,
+          midClick: true,
+          removalDelay: 200,
+          mainClass: 'my-mfp-zoom-in',
+          modal: true
+        });
+
+        $(this).on('mfpBeforeOpen', function(e) {
+          modal_bulk_change_days_openable = true;
+          var uuids = $('input[name=chk_user]:checked').map(function() {
+            return $(this).val();
+          }).get();
+
+          if (uuids.length < 1) {
+            modal_bulk_change_days_openable = false;
+            alert('チェックマークを1つ以上付けてください。');
+            return false;
+          }
+
+          $('#bulk_change_days_users_count').html(uuids.length);
+          $('#remindUuids').val(uuids.join(','));
+        });
+
+        $(this).on('mfpOpen', function(e) {
+          if (!modal_bulk_change_days_openable) {
+            $.magnificPopup.close();
+          }
+        });
+      });
+
+      $(document).on('click', '.modal-dismiss.bulk-change-days', function(e) {
+        e.preventDefault();
+        $.magnificPopup.close();
+      });
+
+      $(document).on('click', '.modal-submit.bulk-change-days', function(e) {
+        var uuids = $('#remindUuids').val().split(',');
+        var days = $('#remindDays').val();
+
+        var data = {
+          uuids: uuids,
+          days: days
+        };
+
+        $.ajax({
+          url: '/customer_admin/users/provider_remind_mail_settings_store',
+          type: "post",
+          contentType: 'application/json',
+            data: JSON.stringify({
+            uuids: uuids,
+            days: days
+          }),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR) {
+          if (data.status == 1) {
+            $('#datatable-user').DataTable().ajax.reload();
+
+            e.preventDefault();
+            $.magnificPopup.close();
+
+            $('.alert-success>span').html(toAlertMessage('fa-check', 'リマインド曜日を一括変更しました。'));
+            $('.alert-success').slideDown('fast');
+
+            update_users_count();
+          } else {
+            $('.alert-danger-modal>span').html(toAlertMessage('fa-exclamation-circle', 'リマインド曜日変更に失敗しました。'));
+            $('.alert-danger-modal').slideDown('fast');
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+          console.log(jqXHR);
+          e.preventDefault();
+          $.magnificPopup.close();
+          window.location.reload();
+        });
+      });
+
+      // users count
+      function update_users_count()
+      {
+        var data = {
+        };
+
+        $.ajax({
+          url: '/customer_admin/users/users_count',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if (data.status == 1) {
+            $('.badge.users.badge-info').html(data.users_count);
+          } else {
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+        });
+      }
+
+    });
+
+  </script>
+	<script>
+    var balance_data = []
+    $(function(){
+      // Datatables
+      var TableDatatablesManaged = function () {
+
+        var initTable = function () {
+
+          var table = $('#datatable-user');
+
+          table.DataTable({
+            "processing": true,
+            "serverSide": true,
+            "ajax": '/customer_admin/users/list_user',
+            "language": {
+              "processing": "処理中。しばらくお待ちください...",
+              "aria": {
+                "sortAscending": ": 昇順",
+                "sortDescending": ": 降順"
+              },
+              "emptyTable": "",
+              "info": "_START_ ～ _END_ を表示 (全 _TOTAL_ 件中)",
+              "infoEmpty": "",
+              "infoFiltered": "(全 _MAX_ 件から絞り込み)",
+              "lengthMenu": "表示件数 _MENU_",
+              "search": "検索:",
+              "zeroRecords": "該当する従業員は見つかりませんでした",
+              "paginate": {
+                "previous":"前のページ",
+                "next": "次のページ",
+                "last": "最後のページ",
+                "first": "初めのページ"
+              }
+            },
+            "bStateSave": true,
+            "lengthMenu": [[10, 25, 50, 100], [10, 25, 50, 100]],
+            "pageLength": 10,
+            "pagingType": "bootstrap_full_number",
+            "columns": [
+              { data: null, name: 'uuid' },
+              { data: null, name: 'name' },
+              { data: null, name: 'birthday' },
+              { data: null, name: 'gender' },
+              { data: null, name: 'email' },
+              { data: 'last_use_date' },
+              { data: null, name: 'uuid' },
+            ],
+            "columnDefs": [
+              {
+                'orderable': true,
+                "searchable": true,
+                'targets': [1]
+              },
+              {
+                'orderable': true,
+                "searchable": false,
+                'targets': [2, 3]
+              },
+              {
+                'orderable': false,
+                "searchable": true,
+                'targets': [4]
+
+              },
+              {
+                'orderable': true,
+                "searchable": false,
+                'targets': [5]
+              },
+              {
+                'orderable': false,
+                "searchable": false,
+                'targets': [0, 6]
+              },
+              {
+                targets: 0,
+                render: function (data, type, row) {
+                  var html = '';
+                  html += '<label class="mt-checkbox mt-checkbox-single mt-checkbox-outline"><input type="checkbox" class="checkboxes" name="chk_user" value="' + data.uuid + '" /><span></span></label>';
+
+                  return html;
+                }
+              },
+              {
+                targets: 1,
+                render: function (data, type, row) {
+                  var html = '';
+                  var icon_image = data.icon_image['url'];
+                  icon_image = (icon_image == null) ? "/assets/user/icon/default-user.png" : icon_image;
+                  html += '<a href="/customer_admin/users/show?uuid=' + data.uuid + '"><img class="cell-img" src="' + icon_image + '" /><span class="cell-text">' + data.name + '</span></a>';
+                  if(data.sensor == 5)
+                  {
+                    html += '<i class="fa fa-flag cell-web-icon-right nk-color red-aa tooltips" data-container="body" data-placement="top" data-original-title="脳活度センサー(高)"></i>';
+                  }
+                  else if(data.sensor == 4)
+                  {
+                    html += '<i class="fa fa-flag cell-web-icon-right nk-color orange-aa tooltips" data-container="body" data-placement="top" data-original-title="脳活度センサー(中)"></i>';
+                  }
+                  else if(data.sensor == 3)
+                  {
+                    html += '<i class="fa fa-flag cell-web-icon-right nk-color yellow-aa tooltips" data-container="body" data-placement="top" data-original-title="脳活度センサー(低)"></i>';
+                  }
+                  return html;
+                }
+              },
+              {
+                targets: 2,
+                render: function (data, type, row) {
+                  var html = '';
+                  var age = get_age(data.birthday, $('input[name=today]').val());
+                  html += age + '歳（' + get_Ymd(data.birthday) + '）';
+                  return html;
+                }
+              },
+              {
+                targets: 3,
+                render: function (data, type, row) {
+                  return get_gender(data.gender);
+                }
+              },
+              {
+                targets: 4,
+                render: function (data, type, row) {
+                  return data.email;
+                }
+              },
+              {
+                targets: 5, 
+                render: function (data) {
+                if (!data) return '';
+                 return moment(data).format('YYYY/MM/DD HH:mm');
+                 }
+              },
+              {
+                targets: 6,
+                render: function (data, type, row) {
+                  var html = '';
+                  var updateDisabled = '';
+                  var deleteDisabled = '';
+                  html += '<div class="btn-group"><button class="btn btn-xs green-seagreen dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false"> -- 選択 --<i class="fa fa-angle-down"></i></button><ul class="dropdown-menu pull-left" role="menu">';
+                  html += '<li><a href="/customer_admin/users/edit?uuid=' + data.uuid + '"><i class="fa fa-pencil font-blue"></i> 編集</a></li>';
+                  html += '<li><a href="#modalDelete" class="modal-with-zoom-anim delete '+ deleteDisabled + ' " data-uuid="' + data.uuid + '" data-name="' + data.name + '"><i class="fa fa-remove font-red-mint"></i> 削除</a></li>';
+                  html += '<li><a href="/customer_admin/users/show?uuid=' + data.uuid + '"><i class="fa fa-info"></i> 詳細</a></li>';
+                  return html;
+                }
+              },
+            ],
+            "order": [[0, "asc"]]
+          });
+
+          table.DataTable().on('init.dt', function() {
+
+            // bulk change group
+            var modal_bulk_change_group_openable = false;
+            $('.modal-with-zoom-anim.bulk-change-group').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpBeforeOpen', function(e) {
+                modal_bulk_change_group_openable = true;
+                var uuids = $('input[name=chk_user]:checked').map(function() {
+                  return $(this).val();
+                }).get();
+
+                // validation
+                if(uuids.length < 1)
+                {
+                  modal_bulk_change_group_openable = false;
+                  alert('チェックマークを1つ以上付けてください。');
+                  return false;
+                }
+
+                $.each(uuids, function(i, val){
+                  var status_register = $('input[value=' + val + ']').attr('data-status_register');
+                  if(status_register == 1)
+                  {
+                    modal_bulk_change_group_openable = false;
+                    alert('チェックマークが付加された従業員の中に「仮登録」の従業員が含まれているため一括変更できません。「仮登録」の従業員のチェックマークを外して再度実行してください。');
+                    return false;
+                  }
+                });
+
+                $('#bulk_change_group_users_count').html(uuids.length);
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                if(!modal_bulk_change_group_openable)
+                {
+                  $.magnificPopup.close();
+                }
+              });
+            });
+
+            // bulk change status
+            var modal_bulk_change_status_openable = false;
+            $('.modal-with-zoom-anim.bulk-change-status').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpBeforeOpen', function(e) {
+                modal_bulk_change_status_openable = true;
+                var uuids = $('input[name=chk_user]:checked').map(function() {
+                  return $(this).val();
+                }).get();
+
+                // validation
+                if(uuids.length < 1)
+                {
+                  modal_bulk_change_status_openable = false;
+                  alert('チェックマークを1つ以上付けてください。');
+                  return false;
+                }
+
+                $.each(uuids, function(i, val){
+                  var status_register = $('input[value=' + val + ']').attr('data-status_register');
+                  if(status_register == 0)
+                  {
+                    modal_bulk_change_status_openable = false;
+                    alert('チェックマークが付加された従業員の中に「本登録」の従業員が含まれているため一括変更できません。「本登録」の従業員のチェックマークを外して再度実行してください。');
+                    return false;
+                  }
+                });
+
+                $('#bulk_change_status_users_count').html(uuids.length);
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                if(!modal_bulk_change_status_openable)
+                {
+                  $.magnificPopup.close();
+                }
+              });
+            });
+
+            // bulk delete
+            var modal_bulk_delete_openable = false;
+            $('.modal-with-zoom-anim.bulk-delete').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpBeforeOpen', function(e) {
+                modal_bulk_delete_openable = true;
+                var uuids = $('input[name=chk_user]:checked').map(function() {
+                  return $(this).val();
+                }).get();
+
+                // validation
+                if(uuids.length < 1)
+                {
+                  modal_bulk_delete_openable = false;
+                  alert('チェックマークを1つ以上付けてください。');
+                  return false;
+                }
+
+                $.each(uuids, function(i, val){
+                  var status_register = $('input[value=' + val + ']').attr('data-status_register');
+                  if(status_register == 0)
+                  {
+                    modal_bulk_delete_openable = false;
+                    alert('チェックマークが付加された従業員の中に「本登録」の従業員が含まれているため一括削除できません。「本登録」の従業員は個別に削除してください。');
+                    return false;
+                  }
+                });
+
+                $('#bulk_delete_users_count').html(uuids.length);
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+                $('#password').val('');
+                $('#passwordBulkdelete').val('');
+
+                if(!modal_bulk_delete_openable)
+                {
+                  $.magnificPopup.close();
+                }
+              });
+            });
+
+            // bulk all delete
+            var modal_bulk_all_delete_openable = false;
+            $('.modal-with-zoom-anim.bulk-all-delete').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpBeforeOpen', function(e) {
+                modal_bulk_all_delete_openable = true;
+                var uuids = $('input[name=chk_user]:checked').map(function() {
+                  return $(this).val();
+                }).get();
+
+                // validation
+                if(uuids.length < 1)
+                {
+                  modal_bulk_all_delete_openable = false;
+                  alert('チェックマークを1つ以上付けてください。');
+                  return false;
+                }
+                $('#bulk_all_delete_users_count').html(uuids.length);
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+                $('#password').val('');
+                $('#passwordBulkdelete').val('');
+
+                if(!modal_bulk_all_delete_openable)
+                {
+                  $.magnificPopup.close();
+                }
+              });
+            });
+
+            // bulk default edit
+            var modal_bulk_default_edit_openable = false;
+            $('.modal-with-zoom-anim.bulk-default-edit').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpBeforeOpen', function(e) {
+                modal_bulk_default_edit_openable = true;
+                var uuids = $('input[name=chk_user]:checked').map(function() {
+                  return $(this).val();
+                }).get();
+
+                // validation
+                if(uuids.length < 1)
+                {
+                  modal_bulk_default_edit_openable = false;
+                  alert('チェックマークを1つ以上付けてください。');
+                  return false;
+                }
+
+                $('#bulk_delete_users_count').html(uuids.length);
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+                $('#password').val('');
+                $('#passwordBulkdelete').val('');
+
+                if(!modal_bulk_default_edit_openable)
+                {
+                  $.magnificPopup.close();
+                }
+              });
+            });
+
+          });
+
+          table.DataTable().on('draw.dt', function() {
+            var cnt = $('#datatable-user').DataTable().page.info().recordsTotal;
+            $(".datatable-recordsTotal").text(cnt);
+
+            $('.tooltips').tooltip();
+
+            // delete user
+            $('.modal-with-zoom-anim.delete').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+                $('#password').val('');
+                $('#passwordBulkdelete').val('');
+
+                var uuid = $(e.target).attr('data-uuid');
+                var name = $(e.target).attr('data-name');
+
+                $('#md_name').html(name);
+                $('#md_btn_submit').attr('data-uuid', uuid);
+                $('#md_btn_submit').attr('data-name', name);
+
+              });
+            });
+
+            // deactivate user
+            $('.modal-with-zoom-anim.deactivate').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+
+                var uuid = $(e.target).attr('data-uuid');
+                var name = $(e.target).attr('data-name');
+
+                $('#md_deactivate_name').html(name);
+                $('#md_deactivate_btn_submit').attr('data-uuid', uuid);
+                $('#md_deactivate_btn_submit').attr('data-name', name);
+
+              });
+            });
+
+            // activate user
+            $('.modal-with-zoom-anim.activate').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+
+                var uuid = $(e.target).attr('data-uuid');
+                var name = $(e.target).attr('data-name');
+
+                $('#md_activate_name').html(name);
+                $('#md_activate_btn_submit').attr('data-uuid', uuid);
+                $('#md_activate_btn_submit').attr('data-name', name);
+
+              });
+            });
+
+          });
+
+          table.find('.group-checkable').change(function () {
+            var set = jQuery(this).attr("data-set");
+            var checked = jQuery(this).is(":checked");
+            jQuery(set).each(function () {
+              if (checked) {
+                $(this).prop("checked", true);
+                $(this).parents('tr').addClass("active");
+              } else {
+                $(this).prop("checked", false);
+                $(this).parents('tr').removeClass("active");
+              }
+            });
+          });
+
+          table.on('change', 'tbody tr .checkboxes', function () {
+            $(this).parents('tr').toggleClass("active");
+          });
+
+          // グループフィルターを絞り込みの左に配置
+          $('.dataTables_filter').after($('.table-actions-wrapper'));
+        };
+
+        return {
+          //main function to initiate the module
+          init: function () {
+            if (!jQuery().dataTable) {
+              return;
+            }
+            initTable();
+          }
+        };
+
+      }();
+
+      if (App.isAngularJsApp() === false) {
+        jQuery(document).ready(function() {
+          TableDatatablesManaged.init();
+        });
+      }
+
+      function get_Ymd(datetime)
+      {
+        datetime = datetime.slice(0,10);
+        var date = new Date(datetime);
+        return (date.getFullYear()) + '年' + (('00' + (date.getMonth() + 1)).slice(-2)) + '月' + (('00' + date.getDate()).slice(-2)) + '日';
+      }
+
+      function get_age(birthday, today)
+      {
+        var str_today = today.replace(/-/g, '/');
+        var dt_birthday = new Date(birthday);
+        var dt_today = new Date(str_today);
+        dt_birthday = (dt_birthday.getFullYear()) + (('00' + (dt_birthday.getMonth() + 1)).slice(-2)) + (('00' + dt_birthday.getDate()).slice(-2));
+        dt_today = (dt_today.getFullYear()) + (('00' + (dt_today.getMonth() + 1)).slice(-2)) + (('00' + dt_today.getDate()).slice(-2));
+
+        return Math.floor((parseInt(dt_today, 10) - parseInt(dt_birthday, 10)) / 10000);
+      }
+
+      function get_gender(gender)
+      {
+        const genderMap = {
+          1: '女性',
+          2: '男性',
+          3: 'その他'
+        };
+       return genderMap[gender] || 'undefined';
+      }
+
+		});
+	</script>
+  <script>
+    $(document).ready(function() {
+      $('.modal-with-zoom-anim.download_csv').magnificPopup({
+        type: 'inline',
+        fixedContentPos: false,
+        fixedBgPos: true,
+        overflowY: 'auto',
+        closeBtnInside: true,
+        preloader: false,
+        midClick: true,
+        removalDelay: 200,
+        mainClass: 'my-mfp-zoom-in',
+        modal: true
+      });
+
+      $('.input-daterange').datepicker({
+        format: 'yyyy-mm-dd',
+        language: 'ja',
+        autoclose: true,
+        todayHighlight: true
+      });
+
+      $(document).on('click', '.modal-dismiss.download_csv', function(e) {
+        e.preventDefault();
+        $.magnificPopup.close();
+      });
+
+      $(document).on('click', '.modal-submit.download_csv', function(e) {
+        e.preventDefault();
+        $.magnificPopup.close();
+
+        var from = $('#fc_download_date_from').val();
+        var to   = $('#fc_download_date_to').val();
+        var search_params = $('#datatable-user').DataTable().ajax.params();
+
+        var data = {
+          logtype: 'raw',  // RAWデータ固定
+          from: from,
+          to: to,
+          search_params: search_params.search.value
+        };
+
+        $.ajax({
+          url: 'users/download_users_list',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data){
+          if(data.status == 1) {
+            $('.alert-success>span').html('<i class="fa fa-check"></i> ダウンロードを予約しました。準備ができ次第、メールでURLを送信します。');
+            $('.alert-success').slideDown('fast');
+          } else {
+            $('.alert-danger>span').html('<i class="fa fa-exclamation-circle"></i> エラーが発生しました。');
+            $('.alert-danger').slideDown('fast');
+          }
+        }).fail(function(jqXHR){
+          console.log(jqXHR);
+        });
+
+        return false;
+      });
+    });
+  </script>
+<% end %>

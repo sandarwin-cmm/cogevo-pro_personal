@@ -1,0 +1,33 @@
+<% content_for :title do %>エラー｜CogEvo<% end %>
+
+<% content_for :styles do %>
+  <%= render "layouts/style" %>
+  <%= stylesheet_link_tag "/assets/custom/plugins/animsition/css/animsition.min.css" %>
+  <%= stylesheet_link_tag "/assets/custom/css/page-error.css" %>
+<% end %>
+
+<% content_for :class do %>error-page<% end %>
+
+<% content_for :content do %>
+  <div class="content">
+    <div class="row">
+      <div class="col-md-12">
+        <p class="status-code font-red"><%= @status %></p>
+        <p class="status-desc font-red"><%= @message %></p>
+        <h3 class="error-title">お探しのページは見つかりませんでした。</h3>
+        <p class="error-details">ご不便をおかけし申し訳ありません。お探しのページは一時的にアクセスができない状態にあるか、移動もしくは削除された可能性があります。</p>
+        <a class="btn btn-default" href="<%= @redirect_url %>"> ホームへ戻る </a>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :footer do %>
+  <div class="copyright">Copyright &copy; 2016-2018 Total Brain Care CO., LTD. & LEDEX Corporation All Rights Reserved.</div>
+<% end %>
+
+<% content_for :script do %>
+  <%= render "layouts/script" %>
+  <%= javascript_include_tag "/assets/custom/plugins/animsition/js/animsition.min.js" %>
+  <%= javascript_include_tag "/assets/custom/scripts/anim-page-transition.js" %>
+<% end %>

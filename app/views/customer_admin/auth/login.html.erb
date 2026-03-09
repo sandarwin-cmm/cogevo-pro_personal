@@ -1,0 +1,309 @@
+<% if @is_login_success.nil? || @is_login_success == false %>
+  <% content_for :title do %>ログイン<% end %>
+<% end %>
+<% if @is_login_success == true %>
+  <% content_for :title do %>認証<% end %>
+<% end %>
+
+<% if @is_login_success.nil? || @is_login_success == false %>
+  <% content_for :description do %>ログイン<% end %>
+<% end %>
+<% if @is_login_success == true %>
+  <% content_for :description do %>認証<% end %>
+<% end %>
+
+
+<% if @is_login_success.nil? || @is_login_success == false %>
+  <% content_for :styles do %>
+    <%= render "layouts/provider/customer_admin/login_style" %>
+    <style>
+    input[type="password"]::-ms-reveal {display: none;}
+    .app-root {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .main-content {
+      flex: 1 0 auto;
+      margin-top: 0px;
+    }
+    @media (max-width: 480px) {
+      .main-content {
+        margin-top: 30px;
+      }
+    }
+    </style>
+  <% end %>
+
+  <%= render "layouts/provider/customer_admin/head_plain", page: 'login' %>
+
+  <% content_for :class do %>
+    login page-footer-fixed page-md app-root
+  <% end %>
+
+  <% content_for :content do %>
+    <div class="content animsition">
+      <!-- BEGIN FORM -->
+      <form action="/customer_admin/login" method="post">
+        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+        <div class="form-body">
+          <h3 class="form-title">ログイン</h3>
+          <p class="form-desc text-center">企業管理者向けサイトへようこそ</p>
+          <% if @errors && @errors.length > 0 %>
+            <div class="alert alert-danger">
+              <button class="close" data-close="alert"></button>
+              <% @errors.each do |error| %>
+                <span><%= error %></span><br>
+              <% end %>
+            </div>
+          <% end %> 
+          <% if flash[:flash_message_error] %>
+            <div class="alert alert-danger">
+              <button class="close" data-close="alert"></button>
+              <span><%= flash[:flash_message].gsub(/\n/, '<br>').html_safe %></span>
+            </div>
+          <% end %>
+
+          <!-- BEGIN ALERT  -->
+          <div class="alert alert-success display-hide">
+            <button class="close" data-close="alert"></button>
+            <span></span>
+          </div>
+          <div class="alert alert-danger display-hide">
+            <button class="close" data-close="alert"></button>
+            <span></span>
+          </div>
+          <!-- END ALERT  -->
+
+          <div class="form-group form-md-line-input form-md-floating-label">
+            <input type="text" class="form-control" name="login_id" id="form_control_email">
+            <label for="form_control_email">ID</label>
+            <span class="help-block"></span>
+          </div>
+          <div class="form-group form-md-line-input form-md-floating-label">
+            <div class="input-icon right">
+              <input type="password" class="form-control" name="password" id="form_control_password">
+              <label for="form_control_password">パスワード</label>
+              <span class="help-block"></span>
+                  <!-- 目のアイコン -->
+              <i class="fa fa-eye" id="password_icon" style="color:gray"></i>
+            </div>
+          </div>
+          <div class="form-actions">
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary btn-block admin-btn">ログインして企業管理者サイトへ移動</button>
+              <a href="/customer_admin/reminder" id="forget-password" class="forget-password">パスワードをお忘れの方</a>
+            </div>
+            <input type="hidden" name="license" value="">
+          </div>
+        </div>
+      </form>
+      <!-- END FORM -->
+    </div>
+  <% end %>
+<% end %>
+
+# otp
+<% if @is_login_success == true && @admin_two_factor_flag %>
+  <% content_for :styles do %>
+    <%= render "layouts/provider/user/style" %>
+  <% end %>
+
+  <%= render "layouts/provider/user/head" %>
+
+  <% content_for :body_class do %>
+    page-header-fixed page-sidebar-closed-hide-logo page-content-white page-full-width page-md
+  <% end %>
+  <% content_for :content do %>
+    <div class="page-container animsition">
+
+      <!-- BEGIN CONTENT -->
+      <div class="page-content-wrapper">
+        <!-- BEGIN CONTENT BODY -->
+        <div class="page-content">
+
+          <% if @resend_msg %>
+            <div class="alert alert-success">
+              <button class="close" data-close="alert"></button>
+              <span><%= @resend_msg %></span>
+            </div>
+          <% end %>
+          <% if @otp_invalid_msg %>
+            <div class="alert alert-danger">
+              <button class="close" data-close="alert"></button>
+              <span><%= @otp_invalid_msg %></span>
+            </div>
+          <% end %>
+
+          <!-- BEGIN ALERT -->
+          <div class="alert alert-success display-hide">
+            <button class="close" data-close="alert"></button>
+            <span></span>
+          </div>
+          <div class="alert alert-danger display-hide">
+            <button class="close" data-close="alert"></button>
+            <span></span>
+          </div>
+          <!-- END ALERT -->
+
+          <!-- BEGIN 10KEY -->
+          <div class="portlet light main-content">
+            <div class="portlet-title text-center">
+              <span class="header-text"><%= t '認証コードを入力' %></span>
+            </div>
+
+            <div class="portlet-body text-center">
+              <p>
+                <%= t '登録されているメールアドレス宛てに認証コードが送信されまし' %><br>
+                <%= t 'メッセージに記載された６桁の数字を入力してください。' %>
+              </p>
+              <form id="otp-form" name="otp-form" role="form" action="/customer_admin/login" method="post" enctype="application/x-www-form-urlencoded">
+                <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+                <div class="form-body text-center">
+                  <div class="form-group">
+                    <div class="login-from-home-wrapper">
+                      <div class="form-group form-md-line-input">
+                        <input type="text" class="form-control" id="otp_code" name="otp_code" placeholder="認証コード">
+                        <input type="hidden" id="is_verify_otp" name="is_verify_otp" value="true">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <button type="submit" class="btn btn-primary btn-login-from-home">認証</button>
+                  </div>
+                  メールが届いていませんか？ <a href="/customer/admin/login" id="lnk_resend" class="resend">再送信</a>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- END 10KEY -->
+
+        </div>
+        <!-- END CONTENT BODY -->
+      </div>
+      <!-- END CONTENT -->
+    </div>
+  <% end %>
+<% end %>
+
+<%= content_for :scripts do %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/plugins/animsition/js/animsition.min.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/anim-page-transition.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/alert-message.js"%>
+<% end %>
+
+<% content_for :page_scripts do %>
+  <script>
+    //目のアイコンでパスワードのオンオフ機能
+    const togglePassword = document.querySelector('#password_icon');
+    const password = document.querySelector('#form_control_password');
+
+    togglePassword.addEventListener('click', function (e) {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      this.classList.toggle('fa-eye-slash');
+    });
+  </script>
+  <script>
+    $(function() {
+      var license = '';
+      if(('localStorage' in window) && (window.localStorage !== null)){
+        license = window.localStorage.getItem('noukatsu_customer_license');
+      }
+      $('input[name=license]').val(license);
+
+      // 認証コード再送信
+      $(document).on('click', '#lnk_resend', function(e) {
+        e.preventDefault();
+        var $form = $('#otp-form');
+        $form.attr('action', '/customer/admin/login' );
+        $('input[name=is_verify_otp]').val('false');
+        $form.validate().cancelSubmit = true;
+        $form.submit();
+      });
+
+    });
+  </script>
+  <script>
+    var FormValidation = function () {
+      var handleForm = function () {
+        var $form = $('form');
+        var $error = $('.alert-danger.display-hide', $form);
+        var $success = $('.alert-success.display-hide', $form);
+
+        $form.validate({
+          errorElement: 'span', //default input error message container
+          errorClass: 'help-block', // default input error message class
+          focusInvalid: false, // do not focus the last invalid input
+          rules: {
+            login_id: {
+              required: true,
+            },
+            password: {
+              required: true
+            },
+          },
+
+          // display error alert on form submit
+          invalidHandler: function (event, validator) {
+            $('.alert-danger:not(.display-hide)').hide();
+            $error.hide();
+            $error.children('span').html(toAlertMessage('fa-exclamation-circle', 'IDまたはパスワードが正しくありません。'));
+            $success.hide();
+            $error.slideDown('fast');
+            App.scrollTo($error, -200);
+          },
+
+          // hightlight error inputs
+          highlight: function (element) {
+            // set error class to the control group
+            $(element).closest('.form-group').addClass('has-error');
+          },
+
+          success: function (label) {
+            label.closest('.form-group').removeClass('has-error');
+            label.remove();
+          },
+
+          errorPlacement: function (error, element) {
+            if (element.is(':checkbox')) {
+              error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+            } else if (element.is(':radio')) {
+              error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+            } else {
+              error.insertAfter(element); // for other inputs, just perform default behavior
+            }
+          },
+
+          submitHandler: function (form) {
+            form.submit(); // form validation success, call ajax form submit
+            $success.hide();
+            $error.hide();
+          }
+        });
+
+        $('form input').keypress(function (e) {
+          if (e.which == 13) {
+            if ($form.validate().form()) {
+              $form.submit(); //form validation success, call ajax form submit
+            }
+            return false;
+          }
+        });
+      }
+
+      return {
+        //main function to initiate the module
+        init: function () {
+          handleForm();
+        }
+      };
+    }();
+
+    jQuery(document).ready(function () {
+      FormValidation.init();
+    });
+  </script>
+<% end %>
+<%= render "layouts/provider/customer_admin/body_plain", page: 'adminlogin', logolink: true %>

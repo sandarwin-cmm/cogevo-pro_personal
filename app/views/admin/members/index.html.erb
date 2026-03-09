@@ -1,0 +1,348 @@
+<%= content_for :title do %>メンバー一覧<% end %>
+  
+<%= content_for :description do %>メンバー一覧<% end %>
+
+<%= content_for :styles do %>
+  <%= render "layouts/style" %>
+  <style>
+  @media (max-width: 767px) {
+    #datatable-account td {
+      position: relative;
+    }
+    #datatable-account td .btn-group {
+      position: relative;
+      width: 100%;
+    }
+    #datatable-account td .btn-group .btn {
+      width: 100%;
+      white-space: nowrap;
+    }
+    #datatable-account td .btn-group .dropdown-menu {
+      min-width: 100%;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      z-index: 1000;
+    }
+  }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/admin/head" %> 
+<%= render "layouts/provider/admin/navbar" %> 
+<%= render "layouts/provider/admin/sidebar", page: 'member', child: 'index' %> 
+
+<% content_for :page_header do %>
+  <h1 class="page-title"> メンバー
+    <small><%= "#{CONSTANTS::LABEL_HEALTH_COMPANY}の#{CONSTANTS::LABEL_MEMBER}を管理します。" %></small>  
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> メンバー</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span> 一覧</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <!-- BEGIN ALERT -->
+  <div class="alert alert-success display-hide">
+    <button class="close" data-close="alert"></button>
+    <span></span>
+  </div>
+  <div class="alert alert-danger display-hide">
+    <button class="close" data-close="alert"></button>
+    <span></span>
+  </div>
+  <!-- END ALERT -->
+
+  <!-- BEGIN CONTENT -->
+  <div class="portlet light bordered" style="display: block">
+    <div class="portlet-title">
+      <div class="caption">
+        <span class="caption-subject bold">メンバー</span>
+        <span class="caption-helper"><span class="datatable-recordsTotal">5</span> 件</span>
+      </div>
+      <div class="actions">
+        <a href="/admin/members/create" class="btn btn-primary btn-circle"><i class="fa fa-plus"></i> メンバーを登録</a>
+      </div>
+    </div>
+    <div class="portlet-body">
+      <table id="datatable-account" class="table table-striped">
+        <thead>
+        <tr>
+          <th>
+            <i class="fa fa-user"></i> 氏名</th>
+          <th>
+            <i class="fa fa-envelope"></i> メールアドレス</th>
+          <th>
+            <i class="fa fa-building"></i> 会社名</th>
+          <th>アクション</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- END CONTENT -->
+    <!-- BEGIN MODAL -->
+  <div id="modalDeleteMember" class="zoom-anim-dialog modal-block modal-block-danger mfp-hide">
+    <section class="panel panel-danger">
+      <div class="panel-body">
+        <div class="modal-wrapper">
+          <div class="modal-icon center">
+            <i class="fa fa-warning"></i>
+          </div>
+          <div class="modal-text text-center">
+            <h5>「<span id="md_name"></span>」を削除しますか？</h5>
+          </div>
+          <div class="alert alert-danger">
+            <div class="icon"><i class="fa fa-exclamation-circle"></i></div>
+            <div class="text">この操作は取り消せません。本当に削除して良いかどうかご確認の上、慎重に操作してください。</div>
+          </div>
+        </div>
+      </div>
+      <footer class="panel-footer">
+        <div class="row">
+          <div class="col-md-12 text-right">
+            <button class="btn btn-default modal-dismiss">キャンセル</button>
+            <button id="md_btn_submit" class="btn btn-danger modal-submit modal-delete-account" data-uuid="" data-name="">削除</button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <!-- END MODAL -->
+
+<% end %>
+
+<% content_for :scripts do %>
+  <%= javascript_include_tag "/assets/custom/scripts/alert-message.js" %>
+  <%= javascript_include_tag "/assets/custom/plugins/magnific-popup/jquery.magnific-popup.js" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+  <script>
+    $(function(){
+      var datatables = function () {
+        var init = function () {
+
+          var table = $('#datatable-account');
+
+          table.DataTable({
+            "processing": true,
+            "serverSide": true,
+            "ajax": '/admin/members/list_member',
+            "language": {
+              "processing": "処理中。しばらくお待ちください...",
+              "aria": {
+                "sortAscending": ": 昇順",
+                "sortDescending": ": 降順"
+              },
+              "emptyTable": "",
+              "info": "_START_ ～ _END_ を表示 (全 _TOTAL_ 件中)",
+              "infoEmpty": "",
+              "infoFiltered": "(全 _MAX_ 件から絞り込み)",
+              "lengthMenu": "表示件数 _MENU_",
+              "search": "絞り込み:",
+              "zeroRecords": "該当するメンバーは見つかりませんでした",
+              "paginate": {
+                "previous":"前のページ",
+                "next": "次のページ",
+                "last": "最後のページ",
+                "first": "初めのページ"
+              }
+            },
+            "bStateSave": true,
+            "lengthMenu": [[10, 25, 50, 100], [10, 25, 50, 100]],
+            "pageLength": 10,
+            "pagingType": "bootstrap_full_number",
+            "columns": [
+              { data: null, name: 'name' },
+              { data: null, name: 'email' },
+              { data: null, name: 'organization' },
+              { data: null, name: 'uuid' },
+            ],
+            "columnDefs": [
+              {
+                'orderable': true,
+                "searchable": true,
+                'targets': [0, 1, 2]
+              },
+              {
+                targets: 3,
+                orderable: false,
+                searchable: false,
+                width: '10%'
+              },
+              {
+                targets: 0,
+                render: function (data, type, row) {
+                  var html = '';
+                  var icon_image = data.icon_image;
+                  var lock = data.lock;
+                  lock = (lock == 1) ? '★' : '';
+                  if (!icon_image || icon_image.url == null) {
+                    icon_image = '/assets/custom/img/default-user.png';
+                  } else {
+                    icon_image = data.icon_image.url;
+                  }
+                  html += '<div>';
+                  html += '<img class="cell-img" src="' + icon_image + '" />';
+                  html += '<span style="overflow-wrap: break-word; word-break: break-word; max-width: 100%;">' + lock;
+                  html += '<a href="/admin/members/show?uuid=' + data.uuid + '">' + data.name + '</a>';
+                  html += '</span>';
+                  html += '</div>';
+                  return html;
+                }
+              },
+              {
+                targets: 1,
+                render: function(data, type, row) {
+                 return '<span style="overflow-wrap: break-word; word-break: break-word; max-width: 100%;">' + (data.email || '') + '</span>';
+                }
+              },
+              {
+                targets: 2,
+                render: function (data, type, row) {
+                 return '<span style="overflow-wrap: break-word; word-break: break-word; max-width: 100%;">' + (data.organization || '') + '</span>';
+                }
+              },
+              {
+                targets: 3,
+                render: function (data, type, row) {
+                  var html = '';
+                  var lock = data.lock;
+                  lock = (lock == 1) ? 'disabled-menu' : '';
+                  var deleteDisabled = '';
+                  if (data.email === '<%= current_provider_administrator["email"] %>') {
+                    deleteDisabled = 'disabled-menu';
+                  }
+                  html += '<div class="btn-group"><button class="btn btn-xs green-seagreen dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false"> -- 選択 --<i class="fa fa-angle-down"></i></button><ul class="dropdown-menu pull-left" role="menu">';
+                  html += '<li><a href="/admin/members/edit?uuid=' + data.uuid + '" class=""><i class="fa fa-pencil font-blue"></i> 編集</a></li>';
+                  html += '<li><a href="/admin/members/show?uuid=' + data.uuid + '"><i class="fa fa-info"></i> 詳細</a></li>';
+                  html += '<li><a href="#modalDeleteMember" class="modal-with-zoom-anim ' + deleteDisabled + ' ' + lock + '" data-uuid="' + data.uuid + '" data-name="' + data.name + '"><i class="fa fa-remove font-red-soft"></i> 削除</a></li>';
+                  return html;
+                }
+              },
+            ],
+            "order": [[0, "asc"]]
+          });
+
+          table.DataTable().on('init.dt', function() {
+          });
+
+          table.DataTable().on('draw.dt', function() {
+            var cnt = $('#datatable-account').DataTable().page.info().recordsTotal;
+            $(".datatable-recordsTotal").text(cnt);
+
+            $('.tooltips').tooltip();
+
+            $('.modal-with-zoom-anim').each(function() {
+              $(this).magnificPopup({
+                type: 'inline',
+                fixedContentPos: false,
+                fixedBgPos: true,
+                overflowY: 'auto',
+                closeBtnInside: true,
+                preloader: false,
+                midClick: true,
+                removalDelay: 200,
+                mainClass: 'my-mfp-zoom-in',
+                modal: true
+              });
+
+              $(this).on('mfpOpen', function(e) {
+                $('.alert-success>span').html('');
+                $('.alert-success').hide('fast');
+
+                var uuid = $(e.target).attr('data-uuid');
+                var name = $(e.target).attr('data-name');
+
+                $('#md_name').html(name);
+                $('#md_btn_submit').attr('data-uuid', uuid);
+                $('#md_btn_submit').attr('data-name', name);
+              });
+            });
+          });
+        };
+        return {
+          //main function to initiate the module
+          init: function () {
+            if (!jQuery().dataTable) {
+              return;
+            }
+            init();
+          }
+        };
+      }();
+      datatables.init();
+    });
+  </script>
+    <script>
+    $(function() {
+      // modal-delete, dismiss/submit
+      $(document).on('click', '.modal-dismiss', function(e) {
+        e.preventDefault();
+        $.magnificPopup.close();
+
+        $('#md_name').html('');
+        $('#md_btn_submit').attr('data-uuid', '');
+        $('#md_btn_submit').attr('data-name', '');
+      });
+
+      $(document).on('click', '.modal-submit', function(e) {
+        if(!confirm("本当に削除しますか？"))
+        {
+          return false;
+        }
+        var uuid = $(e.target).attr('data-uuid');
+        var name = $(e.target).attr('data-name');
+        var data = {
+          uuid: uuid
+        };
+
+        $.ajax({
+          url: '/admin/members/delete_account',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+        if(data.status == 1)
+        {
+          // OK
+          $('#datatable-account').DataTable().ajax.reload();
+
+          e.preventDefault();
+          $.magnificPopup.close();
+
+          $('.alert-success>span').html(toAlertMessage('fa-check', 'アカウント「' + name + '」を削除しました。'));
+          $('.alert-success').slideDown('fast');
+        }
+        else
+        {
+          e.preventDefault();
+          $.magnificPopup.close();
+          $('.alert-danger>span').html(toAlertMessage('fa-exclamation-circle', 'エラーが発生しました。'));
+          $('.alert-danger').slideDown('fast');
+        }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+          e.preventDefault();
+          $.magnificPopup.close();
+          // reload page
+          window.location.reload();
+        });
+      });
+    });
+  </script>
+<% end %>

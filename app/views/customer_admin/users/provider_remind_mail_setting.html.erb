@@ -1,0 +1,277 @@
+<% content_for :title do %>リマインドメール設定<% end %>
+
+<% content_for :description do %>リマインドメール設定<% end %>
+
+<% content_for :styles do %>
+  <style>
+    .period-label-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .day-checkbox {
+      transform: scale(1.15);
+      -webkit-transform: scale(1.15);
+      -moz-transform: scale(1.15);
+      margin: 0 !important;
+      vertical-align: middle;
+      outline: none;
+    }
+    .day-label {
+      font-size: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 3px;
+    }
+    .label-div {
+      display:flex;
+      justify-content: space-between;
+      margin-right: 5rem;
+    }
+    .setting-div {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 1rem;
+    }
+  </style>
+
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2-bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-select/css/bootstrap-select.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/font-awesome/css/font-awesome.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/magnific-popup/magnific-popup.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/modal.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom-theme.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/nk-color.css" %>
+
+<% end %>
+
+<%= render "layouts/provider/customer_admin/head" %>
+<%= render "layouts/provider/customer_admin/navbar" %>
+<%= render "layouts/provider/customer_admin/sidebar", page: 'user', child: 'provider_remind_mail_setting' %>
+
+
+<% content_for :page_header do %>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1 class="page-title">
+      <%= CONSTANTS::EMPLOYEE %>
+      <small><%= CONSTANTS::LABEL_HEALTH_COMPANY %>のリマインドメールを設定します。</small>
+    </h1>
+  </div>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> 従業員</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span>リマインドメール設定</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+    <div class="portlet light bordered">
+      <div class="portlet-body">
+        <form method="post" action="/customer_admin/users/provider_remind_mail_setting_store" enctype="multipart/form-data">
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+          <!-- BEGIN ALERT -->
+          <div class="alert alert-success display-hide">
+            <button class="close" data-close="alert"></button>
+            <span></span>
+          </div>
+          <div class="alert alert-danger display-hide">
+            <button class="close" data-close="alert"></button>
+            <span></span>
+          </div>
+          <!-- END ALERT -->
+          <div class="row">
+            <div class="col-md-11">
+              <div class="panel panel-primary">
+                <div class="panel-heading">リマインドメール設定</div>
+                  <div class="panel-body">
+                    <div class="form-body">
+                      <div class="row mb-3">
+                        <div class="col-md-12">
+                          <h5>リマインド曜日と時刻を選択してください。</h5>
+                        </div>
+                      </div>
+
+                        <% days = [
+                        { key: 'sunday', label: '日曜日' },
+                        { key: 'monday', label: '月曜日' },
+                        { key: 'tuesday', label: '火曜日' },
+                        { key: 'wednesday', label: '水曜日' },
+                        { key: 'thursday', label: '木曜日' },
+                        { key: 'friday', label: '金曜日' },
+                        { key: 'saturday', label: '土曜日' }
+                      ] %>
+                      <% remind_map = {} %>
+                      <% if @remind_mail_setting && @remind_mail_setting['settings'].present? %>
+                        <% @remind_mail_setting['settings'].each do |s| %>
+                          <% remind_map[s['day']] = s['time'] %>
+                        <% end %>
+                      <% end %>
+
+                      <div id="modalBulkChangeDays" tabindex="-1" class="zoom-anim-dialog modal-block modal-block-info bulk-change-days mfp-hide"></div>
+                        <div class="form-group col-md-6 col-lg-4">
+                          <div class="label-div">
+                            <label for="remindDays">曜日</label>
+                            <label for="remindHour">時刻</label>
+                          </div>
+                          <% days.each do |day| %>
+                            <div class="setting-div">
+                              <label class="day-label">
+                                <input type="checkbox" class="day-checkbox" name="bulk_change_days[]" id="remindDays_<%= day[:key] %>" value="<%= day[:key] %>" <%= 'checked' if remind_map.key?(day[:key]) %> />
+                                <span><%= day[:label] %></span>
+                              </label>
+                              <div class="period-label-inline" style="margin-left:auto;">
+                                <select name="bulk_change_hour[<%= day[:key] %>]" id="remindHour_<%= day[:key] %>" class="form-control select2 select-hours">
+                                  <option value=""></option>
+                                  <% (0..23).each do |h| %>
+                                    <% selected = (!remind_map[day[:key]].nil? && remind_map[day[:key]].to_i == h) %>
+                                   <option value="<%= h %>" <%= 'selected' if selected %>><%= h %></option>
+                                  <% end %>
+                                </select>
+                                <span>時</span>
+                              </div>
+                            </div>
+                          <% end %>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-actions text-center">
+            <button id="create" type="button" class="btn btn-primary modal-change-days modal-submit bulk-change-days">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+<% end %>
+<%= render "layouts/provider/customer_admin/script" %>
+<% content_for :page_scripts do %>
+  <script>
+    $(document).ready(function() {
+      $(document).on('click', '.modal-submit.bulk-change-days', function(e) {
+        e.preventDefault();
+        var $btn = $(this);
+
+        var settings = [];
+        var hourNotFilled = false;
+        var checkedCount = $('input.day-checkbox:checked').length;
+        var anyHourCount = $('select[id^="remindHour_"]').filter(function() {
+          var v = $(this).val();
+          return v !== '' && v !== null;
+        }).length;
+
+        $('input[name="bulk_change_days[]"]:checked').each(function() {
+          var dayKey = $(this).val();
+          var hourVal = $('#remindHour_' + dayKey).val();
+          if (hourVal === '' || hourVal === null) {
+            hourNotFilled = true;
+            return false;
+          }
+
+          settings.push({
+            day: dayKey,
+            time: hourVal.toString().padStart(2, '0') + ':00'
+          });
+        });
+
+        if (checkedCount === 0 && anyHourCount === 0) {
+          settings = [];
+        } else if (checkedCount === 0 && anyHourCount > 0) {
+          $('.alert-success').hide();
+          $('.alert-danger>span').html('<i class="fa fa-exclamation-circle"></i> 選択した時刻すべてに曜日をチェックしてください。');
+          $('.alert-danger').removeClass('display-hide').slideDown('fast');
+          return;
+        } else if (checkedCount > 0 && (hourNotFilled || (checkedCount !== anyHourCount))) {
+          if (checkedCount > anyHourCount) {
+            $('.alert-success').hide();
+            $('.alert-danger>span').html('<i class="fa fa-exclamation-circle"></i> チェックした曜日すべてに時刻を設定してください。');
+            $('.alert-danger').removeClass('display-hide').slideDown('fast');
+            return;
+          } else {
+            $('.alert-success').hide();
+            $('.alert-danger>span').html('<i class="fa fa-exclamation-circle"></i> 選択した時刻すべてに曜日をチェックしてください。');
+            $('.alert-danger').removeClass('display-hide').slideDown('fast');
+            return;
+          }
+        }
+
+        var csrf = $('input[name="authenticity_token"]').val() || $('meta[name="csrf-token"]').attr('content');
+
+        var data = {
+          settings: settings,
+        };
+
+        $btn.prop('disabled', true);
+
+        $.ajax({
+          url: '/customer_admin/users/provider_remind_mail_settings_store',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json',
+          headers: { 'X-CSRF-Token': csrf }
+        }).done(function(data, textStatus, jqXHR) {
+          if (data.status == 1) {
+            $('#datatable-user').DataTable().ajax.reload();
+            e.preventDefault();
+            $.magnificPopup.close();
+            $('.alert-danger').hide();
+            $('.alert-success>span').html(toAlertMessage('fa-check', 'リマインド曜日と時刻を一括変更しました。'));
+            $('.alert-success').slideDown('fast');
+            update_users_count();
+          } else {
+            $('.alert-danger-modal>span').html(toAlertMessage('fa-exclamation-circle', 'リマインド曜日と時刻変更に失敗しました。'));
+            $('.alert-danger-modal').slideDown('fast');
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+          console.log(jqXHR);
+          e.preventDefault();
+          $.magnificPopup.close();
+          window.location.reload();
+        }).always(function() {
+          $btn.prop('disabled', false);
+        });
+      });
+
+      // users count
+      function update_users_count()
+      {
+        var data = {
+        };
+        $.ajax({
+          url: '/customer_admin/users/users_count',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if (data.status == 1) {
+            $('.badge.users.badge-info').html(data.users_count);
+          } else {
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+        });
+      }
+    })
+  </script>
+<% end %>

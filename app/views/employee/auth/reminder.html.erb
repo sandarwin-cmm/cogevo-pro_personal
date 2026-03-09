@@ -1,0 +1,171 @@
+<% content_for :title do %>パスワードを再設定<% end %>
+
+<% content_for :description do %>パスワードを再設定<% end %>
+
+<%= render "layouts/provider/employee/login/style" %>
+
+<%= render "layouts/provider/employee/head_plain", page: 'login', child: 'employee_reminder' %>
+
+<% content_for :class do %>login page-footer-fixed page-md app-root<% end %>
+
+<% content_for :content do %>
+  <div class="content">
+
+    <!-- BEGIN FORM -->
+    <form action="/reminder" method="post">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token -%>
+      <input type="hidden" name="customer_no" value="<%= @customer_no %>">
+      <div class="form-body">
+        <p class="form-title-sm">パスワード再設定方法のご案内</p>
+        <p class="form-desc">パスワードの再設定方法をメールでご案内します。サービス従業員管理者向けサイトに登録した従業員番号を入力してください。</p>
+
+        <% if flash[:errors] %>
+          <div class="alert alert-danger">
+            <button class="close" data-close="alert"></button>
+            <span><%= flash[:errors] %></span><br>  
+          </div>
+        <% end %>
+
+          <!-- BEGIN ALERT  -->
+        <div class="alert alert-success display-hide">
+          <button class="close" data-close="alert"></button>
+          <span></span>
+        </div>
+        <div class="alert alert-danger display-hide">
+          <button class="close" data-close="alert"></button>
+          <span></span>
+        </div>
+        <!-- END ALERT  -->
+        <div class="form-group form-md-line-input form-md-floating-label">
+          <div class="input-icon right">
+            <input type="text" class="form-control" name="provider_customer_code" id="form_control_provider_customer_code">
+            <label for="form_control_provider_customer_code">企業番号</label>
+            <span class="help-block"></span>
+            <i class="fa fa-user"></i>
+          </div>
+        </div>
+        <div class="form-group form-md-line-input form-md-floating-label">
+          <div class="input-icon right">
+            <input type="text" class="form-control" name="provider_company_user_code" id="form_control_provider_company_user_code">
+            <label for="form_control_provider_company_user_code">従業員番号</label>
+            <span class="help-block"></span>
+            <i class="fa fa-user"></i>
+          </div>
+        </div>
+        <div class="form-actions">
+          <div class="form-group">
+            <% if current_provider_login_type  == CONSTANTS::SES_LOGIN_TYPE_COMPANY_ADMIN_USER %>
+              <a href="/customer_admin/login" type="button" class="btn default">戻る</a>
+            <% elsif current_provider_login_type == CONSTANTS::SES_LOGIN_TYPE_EMPLOYEE_USER %>
+              <a href="<%= @customer_no.present? ? "/login?customer_no=#{@customer_no}" : "/login" %>" type="button" class="btn default">戻る</a>
+            <%end%>
+            <button type="submit" class="btn btn-primary pull-right">再設定方法を送信</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <!-- END FORM -->
+  </div>
+<% end %>
+
+<%= content_for :scripts do %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/plugins/animsition/js/animsition.min.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/anim-page-transition.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/alert-message.js" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+  <script>
+    var FormValidation = function () {
+
+      var handleForm = function () {
+
+        var $form = $('form');
+        var $error = $('.alert-danger.display-hide', $form);
+        var $success = $('.alert-success.display-hide', $form);
+
+        $form.validate({
+          errorElement: 'span', //default input error message container
+          errorClass: 'help-block', // default input error message class
+          focusInvalid: false, // do not focus the last invalid input
+          rules: {
+            provider_customer_code: {
+              required: true,
+            },
+            provider_company_user_code: {
+              required: true,
+            },
+          },
+          messages: {
+            provider_customer_code: {
+              required: "企業番号を入力してください。",
+            },
+            provider_company_user_code: {
+              required: "従業員番号を入力してください。",
+            },
+          },
+
+          // display error alert on form submit
+          // メールアドレス未入力時のバリデーションチェック
+          invalidHandler: function (event, validator) {
+            $('.alert-danger:not(.display-hide)').hide();
+            $error.hide();
+            $error.children('span').html(toAlertMessage('fa-exclamation-circle', '企業番号または従業員番号を入力してください。'));
+            $success.hide();
+            $error.slideDown('fast');
+            App.scrollTo($error, -200);
+          },
+
+          // hightlight error inputs
+          highlight: function (element) {
+            // set error class to the control group
+            $(element).closest('.form-group').addClass('has-error');
+          },
+
+          success: function (label) {
+            label.closest('.form-group').removeClass('has-error');
+            label.remove();
+          },
+
+          errorPlacement: function (error, element) {
+            if (element.is(':checkbox')) {
+              error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+            } else if (element.is(':radio')) {
+              error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+            } else {
+              error.insertAfter(element); // for other inputs, just perform default behavior
+            }
+          },
+
+          submitHandler: function (form) {
+            form.submit(); // form validation success, call ajax form submit
+            $success.hide();
+            $error.hide();
+          }
+        });
+
+        $('form input').keypress(function (e) {
+          if (e.which == 13) {
+            if (form.validate().form()) {
+              form.submit(); //form validation success, call ajax form submit
+            }
+            return false;
+          }
+        });
+      }
+
+      return {
+        //main function to initiate the module
+        init: function () {
+          handleForm();
+        }
+      };
+    }();
+
+    jQuery(document).ready(function () {
+      FormValidation.init();
+    });
+  </script>
+<% end %>
+
+<%= render "layouts/provider/employee/body_plain", page: 'reminder', logolink: true  %>

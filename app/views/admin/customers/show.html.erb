@@ -1,0 +1,158 @@
+<% content_for :title do %>企業詳細<% end %>
+
+<% content_for :description do %>企業詳細<% end %>
+
+<% content_for :styles do %>
+  <%= render 'layouts/style'%>
+  <style>
+    /* Display-only input styling */
+    .readonly-input {
+      background-color: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #cccccc !important;
+      font-size: 1.65rem !important;
+      color: #495057 !important;
+      padding: 5px !important;
+      cursor: not-allowed !important;
+      box-shadow: none !important;
+      margin-bottom: 0 !important;
+      white-space: normal !important; /* wrap lines */
+      word-break: break-word !important; /* break long words/URLs */
+    }
+
+    .readonly-label {
+      font-weight: 500 !important;
+      font-size: 1.5rem !important;
+      color: rgb(136, 136, 136) !important;
+      margin-bottom: 0.20rem !important;
+      display: block !important;
+    }
+
+    .customer-logo {
+      width: 100px !important;
+      height: 100px !important;
+      object-fit: cover !important;
+      border-radius: 4px !important;
+    }
+
+    .info-row {
+  margin-bottom: 15px;
+  display: flex; /* make children flex */
+  align-items: stretch; /* stretch columns to equal height */
+}
+
+.info-row .col-md-6 {
+  display: flex;
+  flex-direction: column; /* keep label on top, value below */
+}
+
+.readonly-input {
+  flex: 1; /* take available height */
+}
+
+  </style>
+<% end %>
+
+<%= render "layouts/provider/admin/head" %>
+<%= render "layouts/provider/admin/navbar" %>
+<%= render "layouts/provider/admin/sidebar", page: 'customer', child: 'index' %>
+
+<% content_for :page_header do %>
+  <h1 class="page-title"> 企業
+    <small><%= "#{CONSTANTS::LABEL_HEALTH_COMPANY}の#{CONSTANTS::LABEL_PERSON_IN_CHARGE}を管理します。" %></small>  
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> 企業</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <a href="/admin/customers">一覧</a>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li><span>詳細</span></li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <div class="portlet light bordered">
+    <div class="portlet-title">
+      <div class="caption">
+        <span class="caption-subject bold">企業情報</span>
+        <span class="caption-helper">登録済みの内容を表示しています。</span>
+      </div>
+    </div>
+    <div class="portlet-body">
+
+      <div class="row">
+        <!-- Logo -->
+        <div class="col-md-2 text-center">
+          <div class="form-group">
+            <div class="fileinput fileinput-new" data-provides="fileinput">
+              <div class="fileinput-new thumbnail" style="width: 100px; height: 100px;">
+                <% if @customer['customer']['icon_image_url'] && @customer['customer']['icon_image_url']['url'].present? %>
+                  <%= image_tag(@customer['customer']['icon_image_url']['url'], class: "customer-logo") %>
+                <% else %>
+                  <img src="/assets/custom/img/default-customer.png" class="customer-logo">
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fields -->
+        <div class="col-md-10">
+
+          <div class="row info-row">
+            <div class="col-md-6">
+              <label class="readonly-label">担当者名</label>
+              <div class="readonly-input form-control"><%= @customer['customer']['name'] %></div>
+            </div>
+            <div class="col-md-6">
+              <label class="readonly-label">担当者フリガナ</label>
+              <div class="readonly-input form-control"><%= @customer['customer']['kana'] %></div>
+            </div>
+          </div>
+
+          <div class="row info-row">
+            <div class="col-md-6">
+              <label class="readonly-label">企業名</label>
+              <div class="readonly-input form-control"><%= @customer['customer']['provider_customer_name'] %></div>
+            </div>
+            <div class="col-md-6">
+              <label class="readonly-label">メールアドレス</label>
+              <div class="readonly-input form-control"><%= @customer['customer_account']['email'] %></div>
+            </div>
+          </div>
+
+          <div class="row info-row">
+            <div class="col-md-6">
+              <label class="readonly-label">最大従業員数</label>
+              <div class="readonly-input form-control"><%= @customer['customer']['max_user'] %></div>
+            </div>
+            <div class="col-md-6">
+              <label class="readonly-label">企業番号</label>
+              <div class="readonly-input form-control"><%= @customer['customer']['provider_customer_code'] %></div>
+            </div>
+          </div>
+
+          <div class="row info-row">
+            <div class="col-md-6">
+              <label class="readonly-label">ID</label>
+              <div class="readonly-input form-control"><%= @customer['customer_account']['login_id'] %></div>
+            </div>
+            <div class="col-md-6">
+              <label class="readonly-label">パスワード</label>
+              <div class="readonly-input form-control">********</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

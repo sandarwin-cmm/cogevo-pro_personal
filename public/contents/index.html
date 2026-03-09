@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=500">
+<title>無題ドキュメント</title>
+<style type="text/css">
+	body { font-size: 18px; }
+	ul { display: block; float: left; width: 200px; }
+	li { margin-bottom: 10px; }
+	li label { cursor: pointer; }
+	a { display: block; line-height: 40px; background: #24A3FF; color: #fff; font-weight: bold; width: 150px; text-align: center; height: 40px; border-radius: 20px; text-decoration: none; opacity: 1; margin: 0 auto 0; }
+	a:hover { opacity: 0.7; }
+	select { font-size: 1.2em; padding: 5px 10px 5px; }
+	#thecase { width: 500px; margin: 0 auto 0; }
+	p { clear: both; }
+</style>
+<script src="/contents/common_js/jquery-3.1.1.min.js"></script>
+<script type="text/javascript">
+	$(function(){
+		var i;
+		for(i=0; i<=100; i++){
+			var add = "";
+			if(sessionStorage.nk_taskchecker_age){
+				if(i == sessionStorage.nk_taskchecker_age) add = " selected";
+			}else{
+				if(i == 65) add = " selected";
+			}
+			var tmpopt = $("<option value='" + i + "' " + add + ">" + i + "歳</option>");
+			$("#sel_age").append(tmpopt);
+		}
+		if(sessionStorage.nk_taskchecker_task){
+			$("input[value='" + sessionStorage.nk_taskchecker_task + "']").prop("checked", "checked");
+		}
+	});
+	
+	//タスクコードを指定して開始
+	function sendAndStartTask(){
+		sessionStorage.nk_taskchecker_task = $("input[name='rbgrp_tasksel']:checked").val();
+		sessionStorage.nk_taskchecker_age = $("#sel_age option:selected").val();
+		$.ajax({
+			type:		"POST",
+			url:		"./api_task.php",
+			dataType:	"json",
+			data: {
+				"type":		"keepinfo",
+				"taskcode":	$("input[name='rbgrp_tasksel']:checked").val(),
+				"tryage":	$("#sel_age option:selected").val(),
+				"key":		"ab001testkey001"
+			},
+			success:	sendAndStartTask_after,
+			error:		sendAndStartTask_after
+		});
+	}
+	function sendAndStartTask_after(dat){
+		console.log(dat);
+		if(dat && dat.result && dat.result == "noerror" && dat.key){
+			window.location.href = "task_" + $("input[name='rbgrp_tasksel']:checked").val() + "/task_" + $("input[name='rbgrp_tasksel']:checked").val() + ".html?key=" + dat.key;
+		}
+	}
+</script>
+</head>
+
+<body>
+
+<div id="thecase">
+	<ul>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="kentoshiki" checked />見当識</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="trail" />視覚探索</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="twins" />双子探し</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="watch" />ストップウォッチ</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="lights" />フラッシュライト</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="card2" />カード記憶</label></li>
+	</ul>
+	<ul>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="story" />ストーリー</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="route" />ルート99</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="step" />ステップ</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="numstep" />ナンバーステップ</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="justfit" />ジャストフィット</label></li>
+		<li><label><input type="radio" name="rbgrp_tasksel" value="samegame" />さめがめ</label></li>
+	</ul>
+	
+	<p>年齢：
+	<select id="sel_age"></select>
+	<br>&nbsp;<br>
+	</p>
+	<a href="javascript:sendAndStartTask();">タスク開始</a>
+
+</div>
+</body>
+</html>

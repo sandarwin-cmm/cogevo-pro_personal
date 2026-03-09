@@ -1,0 +1,87 @@
+/*****************************************
+ 結果の印刷向けスタイル
+******************************************/
+
+@page {
+  size: A4;
+  /* 210mm x 297mm */
+  margin: 10mm;
+}
+
+@media print {
+  /* General */
+  .no-print {
+    display: none;
+  }
+  .a4page {
+    page-break-after: always;
+  }
+  html {
+    font-size: 80% !important;
+  }
+  body {
+    width: 100%;
+  }
+  section {
+    margin: 0 !important;
+  }
+  /* Row / Columns */
+  div.row>div {
+    display: inline-block;
+    border: solid 1px #ccc !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    vertical-align: top !important;
+  }
+  div.row {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  /* Panel */
+  .col-md-4 {
+    margin: 0 !important;
+    width: 59mm !important;
+  }
+  /* firefox */
+  @-moz-document url-prefix() {
+    .col-md-4 {
+      width: 55mm !important;
+    }
+  }
+  /* Panels */
+  .portlet.light.bordered,
+  .panel.panel-default,
+  .note.note-default,
+  .col-md-12 {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .panel-heading {
+    height: 65px !important;
+  }
+  /* Medal */
+  .medal {
+    display: none;
+  }
+  /* Font Awesome */
+  .star:before {
+    color: #f2b33d !important;
+    -webkit-text-stroke-width: 2px !important;
+    -webkit-text-stroke-color: #7c5c20 !important;
+  }
+  .star-off:before {
+    color: white !important;
+    -webkit-text-stroke-width: 2px !important;
+    -webkit-text-stroke-color: #999 !important;
+  }
+  /* Text Color */
+  .panel-heading,
+  .panel-heading small {
+    color: white !important;
+  }
+  .score {
+    font-size: 14px !important;
+  }
+}

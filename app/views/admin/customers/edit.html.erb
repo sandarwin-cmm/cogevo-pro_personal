@@ -1,0 +1,362 @@
+<% content_for :title do %>企業編集<% end %>
+
+<% content_for :description do %>企業編集<% end %>
+
+<% content_for :styles do %>
+  <%= render 'layouts/style'%>
+  <style>
+    .co_user_img-file-delete {
+      display: flex;
+      color: initial;
+      background-color: #6eb4ff00;
+      font-size: large;
+      justify-content: right;
+      cursor: pointer;
+      & > span{
+        transform: rotate(45deg);
+        font-weight: bolder;
+      }
+    }
+    .fixed-form-actions{
+      position: fixed;
+      bottom: 50px;
+      right: 20px;
+      padding: 10px 20px;
+      z-index: 1000;
+      background: rgba(237, 237, 237, 0.8);
+      box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, .1);
+    }
+  </style>
+<% end %>
+  
+<%= render "layouts/provider/admin/head" %> 
+<%= render "layouts/provider/admin/navbar" %> 
+<%= render "layouts/provider/admin/sidebar", page: 'customer', child: 'index' %>
+
+<% content_for :page_header do %>
+  <h1 class="page-title">企業
+    <small><%= "#{CONSTANTS::LABEL_HEALTH_COMPANY}の#{CONSTANTS::LABEL_PERSON_IN_CHARGE}を管理します。" %></small>  
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-building"></i> 企業</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <a href="/admin/customers">一覧</a>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span> 編集</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <!-- BEGIN ALERT -->
+    <div class="alert alert-success display-hide">
+      <button class="close" data-close="alert"></button>
+      <span></span>
+    </div>
+  
+    <div class="alert alert-danger display-hide">
+      <button class="close" data-close="alert"></button>
+      <span></span>
+    </div>
+  <!-- END ALERT -->
+  
+  <!-- BEGIN FORM CONTENT -->
+    <div class="portlet light bordered" style="display: block">
+      <div class="portlet-title">
+        <div class="caption">
+          <span class="caption-subject bold">企業情報を編集</span>
+          <span class="caption-helper">下記のフォームに企業の情報を入力してください。アスタリスク(*)は入力必須です。</span>
+          <div class="caption-desc"><%= @provider_admin_customer['customer']['name'] %></div>
+        </div>
+      </div>
+  
+      <div class="portlet-body">
+        <!-- BEGIN FORM -->
+        <form method="POST" action="/admin/customers/update" enctype="multipart/form-data">
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+          <input type="hidden" name="uuid" value="<%= @provider_admin_customer['customer']['uuid'] %>">
+          
+          <!-- BEGIN FORM BODY -->
+  
+          <div class="form-body">
+            <% if flash[:errors] %>
+              <div class="alert alert-danger">
+                <button class="close" data-close="alert"></button>
+                <% flash[:errors].each do |error| %>
+                  <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div class="text"><%= error %></div>
+                <% end %>
+              </div>
+            <% end %>
+  
+            <% if(flash[:flash_message_error]) %>
+              <div class="alert alert-danger flash-danger">
+                <button class="close" data-close="alert"></button>
+                <% flash[:flash_message_error].each do |message| %>
+                  <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div><%= message %></div>
+                <% end %>
+              </div>
+            <% end %>
+  
+            <!-- BEGIN ALERT -->
+            <div class="alert alert-success display-hide">
+              <button class="close" data-close="alert"></button>
+              <span></span>
+            </div>
+            <div class="alert alert-danger display-hide">
+              <button class="close" data-close="alert"></button>
+              <span></span>
+            </div>
+            <!-- END ALERT -->
+  
+            <div class="fixed-form-actions">
+              <button id="save" type="submit" class="btn btn-primary btn-lg"><i class="fa fa-save"></i> 変更を保存</button>
+            </div>
+            <!-- プロフィール -->
+            <div class="portlet box blue-soft">
+              <div class="portlet-title" id="profile_panel" style="cursor:pointer;">
+              </div>
+                <div class="portlet-body" style="display:block;" id="profile_panel_body">
+                  <!-- 法人情報 -->
+                  <div class="panel">
+                    <div class="panel-body">
+                      <div class="row">
+                        <div class="col-md-2">
+                          <div class="form-group">
+                            <div class="fileinput fileinput-new" data-provides="fileinput">
+                              <div class="fileinput-new thumbnail" style="width: 100px; height: 100px;">
+                                <img src="<%= @provider_admin_customer['customer']['icon_image'] %>" alt="">
+                              </div>
+                              <div class="fileinput-preview fileinput-exists thumbnail" style="max-width: 100px; max-height: 100px;"> </div>
+                              <div>
+                                <span class="btn default btn-file">
+                                  <span class="fileinput-new"> 画像を選択 </span>
+                                  <span class="fileinput-exists"> 変更 </span>
+                                  <input type="file" name="icon_image">
+                                </span>
+                                <a href="javascript:;" class="btn default fileinput-exists" data-dismiss="fileinput"> 標準画像に戻す </a>
+                              </div>
+                            </div>
+                            <div class="clearfix margin-top-10">
+                              <span class="text-muted text-supplement">選択された画像のサイズが500 x 500を越える場合、自動的に縮小されます。</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-10">
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group form-md-line-input form-md-floating-label">
+                                <div class="input-icon right">
+                                  <input type="text" class="form-control" name="customerName" id="fc_customer_name" value="<%= @provider_admin_customer['customer']['name'] %>">
+                                  <label for="fc_customer_name">担当者名<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group form-md-line-input form-md-floating-label">
+                                <div class="input-icon right">
+                                  <input type="text" class="form-control" name="customerNameFurigana" id="fc_customer_name_furigana" value="<%= @provider_admin_customer['customer']['kana'] %>">
+                                  <label for="fc_customer_name_furigana">担当者フリガナ</label>
+                                  <span class="help-block"></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group form-md-line-input form-md-floating-label">
+                                <div class="input-icon right">
+                                  <input type="text" class="form-control" name="companyName" id="fc_company_name" value="<%= @provider_admin_customer['customer']['provider_customer_name'] %>">
+                                  <label for="fc_company_name">企業名<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group form-md-line-input form-md-floating-label">
+                                <div class="input-icon right">
+                                  <input type="text" class="form-control" name="companyMail" id="fc_company_mail" value="<%= @provider_admin_customer['customer_account']['email'] %>">
+                                  <label for="fc_company_mail">メルアドレス<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group form-md-line-input form-md-floating-label">
+                                <div class="input-icon right">
+                                  <input type="text" class="form-control" name="companyMaxUser" id="fc_company_max_user" value="<%= @provider_admin_customer['customer']['max_user'] %>">
+                                  <label for="fc_company_max_user">最大従業員数<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <div class="form-group form-md-line-input form-md-floating-label">
+                                <div class="input-icon right">
+                                  <input type="text" class="form-control" name="compayProviderCustomerCode" id="fc_company_provider_customer_code" value="<%= @provider_admin_customer['customer']['provider_customer_code'] %>" readonly disabled>
+                                  <label for="fc_company_provider_customer_code">企業番号<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                              </div>
+                            </div>
+                          <div class="col-md-6">
+                            <div class="form-group form-md-line-input form-md-floating-label">
+                              <div class="input-group">
+                                <div class="input-group-control">
+                                  <input type="email" class="form-control" name="customerId" id="fc_customer_id" value="<%= @provider_admin_customer['customer_account']['login_id'] %>" readonly disabled>
+                                  <label for="fc_customer_id">ID<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                                <div class="input-group-btn btn-right">
+                                  <a href="/admin/customers/edit_id?uuid=<%= @provider_admin_customer['customer']['uuid'] %>" class="btn btn-sm green-haze" type="button" id="change_id">ID変更</a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <div class="form-group form-md-line-input form-md-floating-label">
+                              <div class="input-group">
+                                <div class="input-group-control">
+                                  <input type="password" class="form-control" name="password" id="fc_password" value="********" readonly disabled>
+                                  <label for="fc_password">パスワード<span class="required">*</span></label>
+                                  <span class="help-block"></span>
+                                </div>
+                                <div class="input-group-btn btn-right">
+                                  <a href="/admin/customers/edit_password?uuid=<%= @provider_admin_customer['customer']['uuid'] %>" class="btn btn-sm green-haze" type="button" id="change_password">パスワード変更</a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END FORM BODY -->
+        </form>
+        <!-- END FORM -->
+      </div>
+    </div>
+    <!-- END FORM CONTENT -->
+<% end %>
+  
+<% content_for :scripts do %>
+  <%= javascript_include_tag "/assets/custom/scripts/alert-message.js" %>
+  <%= javascript_include_tag "/assets/custom/plugins/magnific-popup/jquery.magnific-popup.js" %>
+  <%= javascript_include_tag "/assets/custom/scripts/expandable-panel.js" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+<script>
+$(document).ready(function() {
+  var validation = function () {
+
+    var handle = function () {
+      var $form = $('form');
+      var $error_flash = $('.flash-danger', $form);
+      var $error = $('.alert-danger', $form);
+      var $success = $('.alert-success', $form);
+
+      $form.validate({
+        errorElement: 'span',
+        errorClass: 'help-block',
+        focusInvalid: false,
+        rules: {
+          customerId: { required: true, email: true },
+          password: { required: true, validatePasswordFormat: true, rangelength: [8,16] },
+          companyName: { required: true, maxlength: 100},
+          customerNameFurigana: { katakana: true, maxlength: 100 },
+          customerName: { required: true, maxlength: 100},
+          companyMail: { required: true, email: true, maxlength: 255 },
+          companyMaxUser: { required: true,  numberAndMin: 1},
+        },
+        messages: {
+          password: { validatePasswordFormat: "半角英小文字または大文字・数字をそれぞれ1文字含めてください。" },
+          customerNameFurigana: { katakana: "全角カタカナで入力してください。", maxlength: "全角カタカナは100文字以内で入力してください。"  },
+          companyMaxUser: { required: "最大従業員数を入力してください。", numberAndMin: "半角数字で1以上の値を入力してください。" },
+          companyName: { required: "企業名を入力してください。" , maxlength: "企業名100文字以内で入力してください。" },
+          customerName: { required: "担当者名を入力してください。", maxlength: "担当者名100文字以内で入力してください。" },
+          companyMail: { required: "メールアドレスを入力してください。", maxlength: "メールアドレスは255文字以内で入力してください。" }
+        },
+        invalidHandler: function(event, validator) {
+          $error.children('span').html(toAlertMessage('fa-exclamation-circle', '赤線部分のエラーを修正してください。'));
+          $error.slideDown('fast');
+          $error_flash.hide();
+          $success.hide();
+          App.scrollTo($error, -200);
+        },
+        highlight: function(element) { $(element).closest('.form-group').addClass('has-error'); },
+        success: function(label) { label.closest('.form-group').removeClass('has-error'); label.remove(); },
+        errorPlacement: function(error, element) {
+          if (element.is(':checkbox')) {
+            error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+          } else if (element.is(':radio')) {
+            error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+          } else {
+            error.insertAfter(element);
+          }
+        },
+        submitHandler: function(form) { form.submit(); }
+      });
+
+      $.validator.addMethod("validatePasswordFormat", function(value) {
+        return /^(?=.*?[a-zA-Z])(?=.*?\d)[!-~]*$/.test(value);
+      });
+
+      $.validator.addMethod("katakana", function (value, element) {
+      return this.optional(element) || /^([ァ-ンー\s]+)$/.test(value);
+      });
+
+      $.validator.addMethod("numberAndMin", function(value, element, min) {
+        if (this.optional(element)) return true;
+        var num = parseInt(value, 10);
+        return !isNaN(num) && num >= min;
+      }, "半角数字で、{0}以上の値を入力してください。");
+
+
+      $('form input').keypress(function(e) {
+        if (e.which == 8) {
+          if ($form.validate().form()) {
+            $form.submit();
+          }
+          return false;
+        }
+      });
+    };
+
+    return { init: function() { handle(); } };
+  }();
+
+  validation.init();
+});
+</script>
+  <% if(flash[:flash_message_success]) %>
+    <script>
+      var $form = $('form');
+      var $error_flash = $('.flash-danger', $form);
+      var $error = $('.alert-danger', $form);
+      var $success = $('.alert-success', $form);
+
+      $success.slideDown('fast');
+      $error_flash.hide();
+      $error.hide();
+
+      var message = '企業情報の変更を保存しました。';
+      $success.children('span').html(toAlertMessage('fa-check', message));
+      App.scrollTo($success, -200);
+    </script>
+  <% end %>
+<% end %>

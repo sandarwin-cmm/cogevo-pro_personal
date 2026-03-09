@@ -1,0 +1,547 @@
+/*****************************************
+ CogEvo Biz Light New UI
+******************************************/
+/* 
+	Global
+*/
+* {
+	font-family: 'Lato', 'Noto Sans JP', sans-serif !important;
+	/* font-family: 'Yu Gothic', 'Open Sans' sans-serif !important; */
+	font-size: 16px;
+}
+
+i {
+	font-family: "Font Awesome 5 Free" !important;
+	font-weight: 900 !important;
+}
+
+body {
+	background: url('/assets/custom/img/bg-high.jpg') center center / cover no-repeat fixed;
+}
+
+/* 
+	Typography
+ */
+
+h1 {
+	font-size: 1.5rem !important;
+	font-weight: 600;
+}
+
+h2 {
+	font-size: 1.25rem !important;
+	font-weight: 600;
+}
+
+h3 {
+	font-size: 1.0rem !important;
+	font-weight: 600;
+}
+
+p.small {
+	font-size: 0.75rem !important;
+}
+
+/* 
+	Text Color
+*/
+
+a {
+	color: #2466D1;
+}
+
+/* 
+	Page 
+*/
+.page-container {
+	max-width: 1366px;
+	display: flex;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/*
+	Sidebar
+*/
+.sidebar {
+	color: white;
+	padding: 10px;
+	background: #2466D1;
+	min-width: 100px;
+	min-height: 100vh;
+	text-align: center;
+}
+
+.sidebar .bland-logo {
+	margin: 20px 0;
+}
+
+.sidebar .sidebar-menu-container {
+	margin-top: 20px !important;
+	margin: 0 auto;
+}
+
+.sidebar .icon-button-container {
+	position: relative;
+}
+
+.sidebar .icon-button-chevron {
+	position: absolute;
+	left: 38px;
+	top: 12px;
+	width: 10px;
+	height: 10px;
+}
+
+.sidebar .menu-selected {
+	position: absolute;
+	left: 58px;
+	top: 0;
+}
+
+.sidebar .icon-button {
+	max-width: 30px;
+	height: auto;
+	margin: 0 0 40px 0;
+}
+
+/* 
+	Main Container
+*/
+.content-container {
+	/* Swiperとの併用なら「flex:1」と「min-width:0」が必須 */
+	flex: 1;
+	min-width: 0;
+	background: #F5F9FC;
+	height: 100%;
+	padding: 20px;
+	border-radius: 20px 0px 0px 20px !important;
+}
+
+
+/* 
+	Heading
+*/
+
+.heading {
+	margin: 15px;
+}
+
+/* 
+	Stampcard 
+*/
+
+.stamp-container {
+	position: relative;
+	background-color: white;
+	margin: 15px;
+	text-align: center;
+	width: auto;
+	border-radius: 8px;
+	box-shadow: 0px 4px 20px #2466D11A;
+}
+
+.stampbox {
+	display: inline-block;
+	width: auto;
+	min-width: 100px;
+	height: 70px;
+	margin-left: -2px;
+	margin-right: -2px;
+}
+
+.stampbox .week {
+	text-align: center;
+}
+
+.stampbox .stamp {
+	width: 38px;
+	height: 38px;
+}
+
+.stampbox .today {
+	position: absolute;
+	height: 5px;
+	width: 100px;
+	border-radius: 0 0 10px 10px;
+	float: initial;
+	background-color: #2466D1;
+}
+
+/* 
+	Task Button
+*/
+
+.start-task {
+	margin: 15px !important;
+	height: 100%;
+}
+
+.start-task .btn.task {
+	/* height: 60px; */
+	padding: 20px;
+	font-size: 1.3rem !important;
+	font-weight: 500 !important;
+}
+
+/*
+	Trend
+*/
+.trend-container {
+	margin: 15px;
+	padding: 20px;
+	background-color: white;
+	border-radius: 8px;
+	box-shadow: 0px 4px 20px #2466D11A !important;
+}
+
+.trend-container button {
+	margin: 0 0 0 auto !important;
+	width: 160px;
+}
+
+.swiper-container {
+	width: 100%;
+	height: 300px;
+}
+
+.swiper-slide {
+	text-align: center;
+	background: white;
+	border: solid 1px #D2E5F7;
+	border-radius: 5px;
+	padding: 10px;
+}
+
+.swiper-slide .content {
+	width: 100%;
+	height: 200px;
+}
+
+.swiper-slide .pic {
+	/* position: relative; */
+	width: 100%;
+	height: 200px;
+}
+
+.swiper-slide .pic img {
+	position: absolute;
+	width: 50%;
+	height: 50%;
+	top: 60%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	-webkit-transform: translate(-50%, -50%);
+	-ms-transform: translate(-50%, -50%);
+}
+
+
+/*  
+	News 
+*/
+.news-container {
+	margin: 15px 0 15px 15px;
+	padding: 20px;
+	background-color: white;
+	border-radius: 8px;
+	box-shadow: 0px 4px 20px #2466D11A !important;
+}
+
+.news-container.right {
+	margin: 15px 15px 15px 0;
+}
+
+.news-container .news {
+	padding: 10px;
+}
+
+.news-date {
+	font-size: 0.9rem !important;
+	margin: 0 0 5px 0;
+}
+
+/*
+	Rightbar
+*/
+.rightbar-container {
+	background: white;
+	width: 260px;
+	min-height: 100vh;
+}
+
+.rightbar-container .profile-box {
+	margin: 15px;
+	text-align: center;
+	/* margin: 0 auto;
+	width: 100%;
+	height: auto; */
+}
+
+.rightbar-container .profile-pic {
+	position: relative;
+	margin: 0 auto;
+	width: 64px;
+	height: 64px;
+	-webkit-border-radius: 50% !important;
+	-moz-border-radius: 50% !important;
+	border-radius: 50% !important;
+	border: 1px solid #2466D1;
+}
+
+
+.rightbar-container .profile-pic img {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 95%;
+	height: 95%;
+	transform: translate(-50%, -50%);
+	border-radius: 50% !important;
+}
+
+
+.rightbar-container .widget {
+	position: relative;
+	margin: 10px;
+	border-radius: 8px;
+	height: 100px;
+	padding: 10px;
+}
+
+.rightbar-container .widget.primary {
+	border: 1px solid #2466D166;
+}
+
+.rightbar-container .widget.success {
+	border: 1px solid #00967866;
+	background-color: #E1F5F1;
+}
+
+.rightbar-container .widget.danger {
+	border: 1px solid #E0275366;
+	background-color: #FFE5F0;
+}
+
+.rightbar-container .widget .widget-heading {
+	font-size: 0.8rem;
+}
+
+.rightbar-container .widget .widget-value {
+	position: absolute;
+	top: 35px;
+	left: 46px;
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+
+.rightbar-container .widget .widget-value.number {
+	font-size: 2rem;
+	font-weight: 700;
+}
+
+.rightbar-container .widget .widget-icon-arrow {
+	position: absolute;
+	top: 40px;
+	left: 140px;
+}
+
+.rightbar-container .widget .widget-icon-arrow img.small {
+	width: 75%;
+}
+
+.rightbar-container .widget .widget-icon-crown {
+	position: absolute;
+	text-align: center;
+	top: 25px;
+	left: 120px;
+}
+
+.rightbar-container .widget .widget-icon-calendar {
+	position: absolute;
+	top: 30px;
+	left: 140px;
+}
+
+.rightbar-container .widget .widget-icon-calendar img {
+	width: 75%;
+}
+
+.rightbar-container .widget.clickable {
+	cursor: pointer;
+}
+
+
+/*
+	Footer
+*/
+.footer {
+	margin-top: 15px;
+	height: 60px;
+	text-align: center;
+}
+
+.footer p {
+	font-size: 0.85rem !important;
+	margin: 0;
+}
+
+.footer a {
+	font-size: 0.85rem !important;
+	margin: 0 5px 0 0;
+}
+
+
+/* 
+	Outline Badge
+*/
+.badge-blue {
+	border: solid 1px #2466D1 !important;
+	color: #2466D1;
+	/* background-color: #2466D1;
+	color: white; */
+}
+
+.badge-green {
+	border: solid 1px #009678 !important;
+	color: #009678;
+	/* background-color: #009678;
+	color: white; */
+}
+
+.badge-red {
+	border: solid 1px #E02753 !important;
+	color: #E02753;
+	/* background-color: #E02753;
+	color: white; */
+}
+
+.badge-gray {
+	border: solid 1px #333D4F !important;
+	color: #333D4F;
+	/* background-color: #333D4F;
+	color: white; */
+}
+
+.badge-purple {
+	border: solid 1px #8D25CE !important;
+	color: #8D25CE;
+	/* background-color: #8D25CE;
+	color: white; */
+}
+
+/* 
+	Notification
+*/
+
+.notification {
+	box-sizing: border-box;
+	padding: 0;
+}
+
+.notification .icon {
+	margin-right: 10px;
+	float: left;
+}
+.notification .text {
+	font-size: 0.9rem !important;
+	margin-right: 10px;
+	overflow: hidden;
+}
+.notification .time {
+	font-size: 0.75rem !important;
+	color: #3399CC;
+	text-align: right;
+	overflow: hidden;
+}
+
+.notification .icon.info {
+	color: #3399CC;
+}
+.notification .icon.warning {
+	color: #E43E50;
+}
+
+.badge.dot {
+	width: 12px;
+	height: 12px;
+	border-radius: 6px;
+	margin-left: -8px;
+	background-color: #fd5d5d;
+}
+
+/* 
+	Swiper Override
+*/
+:root {
+	--swiper-navigation-color: #2466D1;
+	--swiper-pagination-color: #2466D1;
+}
+
+/*
+	Responsive
+*/
+
+/* Mobile Alert */
+.mobile-alert {
+	width: 100%;
+}
+
+@media (max-width: 666px) {
+	.mobile-alert {
+		display: block;
+	}
+}
+
+@media (min-width: 667px) {
+	.mobile-alert {
+		display: none;
+	}
+}
+
+/* Stamp */
+@media (max-width: 812px) {
+	.stampbox {
+		min-width: 70px;
+	}
+
+	.stampbox .today {
+		width: 70px;
+	}
+}
+
+@media (min-width:813px) and (max-width: 1150px) {
+	.stampbox {
+		min-width: 80px;
+	}
+
+	.stampbox .today {
+		width: 80px;
+	}
+}
+
+/* Rightbar */
+/* CE-415
+@media (max-width: 1023px) {
+
+	.rightbar-container {
+		display: none;
+	}
+} */
+
+@media (max-width: 1150px) {
+	.rightbar-container {
+		width: 200px;
+	}
+
+	.rightbar-container .widget .widget-icon-arrow {
+		left: 135px;
+	}
+
+	.rightbar-container .widget .widget-icon-crown {
+		left: 85px;
+	}
+
+	.rightbar-container .widget .widget-icon-calendar {
+		left: 110px;
+	}
+}

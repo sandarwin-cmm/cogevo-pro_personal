@@ -1,0 +1,740 @@
+/*****************************************
+ 脳活の配色
+******************************************/
+
+
+/* 
+背景色 
+*/
+
+.nk-bg {
+    color: white;
+    background-color: black;
+}
+
+
+/* WCAG 2.0 Level AAA */
+
+.nk-bg.blue-aaa {
+    color: white;
+    background-color: #377BAB;
+}
+
+.nk-bg.green-aaa {
+    color: white;
+    background-color: #007845;
+}
+
+.nk-bg.red-aaa {
+    color: white;
+    background-color: #B72B28;
+}
+
+.nk-bg.purple-aaa {
+    color: white;
+    background-color: #874DA1;
+}
+
+.nk-bg.orange-aaa {
+    background-color: #C85208;
+}
+
+.nk-bg.cyan-aaa {
+    color: white;
+    background-color: #4A7070;
+}
+
+.nk-bg.pink-aaa {
+    color: white;
+    background-color: #B74F61;
+}
+
+.nk-bg.grey-aaa {
+    color: white;
+    background-color: #676C6B;
+}
+
+
+/* WCAG 2.0 Level AA */
+
+.nk-bg.blue-aa {
+    color: white;
+    background-color: #3399CC;
+}
+
+.nk-bg.green-aa {
+    color: white;
+    background-color: #29905E;
+}
+
+.nk-bg.red-aa {
+    color: white;
+    background-color: #E43E50;
+}
+
+.nk-bg.purple-aa {
+    color: white;
+    background-color: #996699;
+}
+
+.nk-bg.orange-aa {
+    color: white;
+    background-color: #ED6D00;
+}
+
+.nk-bg.cyan-aa {
+    color: white;
+    background-color: #669999;
+}
+
+.nk-bg.pink-aa {
+    color: white;
+    background-color: #E35394;
+}
+
+.nk-bg.grey-aa {
+    color: white;
+    background-color: #838383;
+}
+
+.nk-bg.blue-theme {
+    color: white;
+    background-color: #2D5F8B;
+}
+
+.nk-bg.yellow-aa {
+    color: white;
+    background-color: #F6Bf00;
+}
+
+.nk-bg.lightgreen-aa {
+    color: white;
+    background-color: #33A964;
+}
+
+
+/* 
+前景色 
+*/
+
+.nk-color {
+    color: white;
+    color: black;
+}
+
+.nk-bg.white-aa {
+    color: black;
+    background-color: #C6C0B3;
+}
+
+/* WCAG 2.0 Level AAA */
+
+.nk-color.blue-aaa {
+    color: white;
+    color: #377BAB;
+}
+
+.nk-color.green-aaa {
+    color: white;
+    color: #007845;
+}
+
+.nk-color.red-aaa {
+    color: white;
+    color: #B72B28;
+}
+
+.nk-color.purple-aaa {
+    color: white;
+    color: #874DA1;
+}
+
+.nk-color.orange-aaa {
+    color: white;
+    color: #ED6D00;
+}
+
+.nk-color.cyan-aaa {
+    color: white;
+    color: #4A7070;
+}
+
+.nk-color.pink-aaa {
+    color: white;
+    color: #B74F61;
+}
+
+.nk-color.grey-aaa {
+    color: white;
+    color: #676C6B;
+}
+
+
+/* WCAG 2.0 Level AA */
+
+.nk-color.blue-aa {
+    color: #00CDAF !important;
+    font-weight: 450;
+}
+
+.nk-color.green-aa {
+    color: white;
+    color: #29905E;
+}
+
+.nk-color.red-aa {
+    color: white;
+    color: #E43E50;
+}
+
+.nk-color.purple-aa {
+    color: white;
+    color: #996699;
+}
+
+.nk-color.orange-aa {
+    color: white;
+    color: #ED6D00;
+}
+
+.nk-color.cyan-aa {
+    color: white;
+    color: #669999;
+}
+
+.nk-color.pink-aa {
+    color: white;
+    color: #E35394;
+}
+
+.nk-color.grey-aa {
+    color: white;
+    color: #838383;
+}
+
+.nk-color.yellow-aa {
+    color: #F6Bf00;
+}
+
+.nk-color.lightgreen-aa {
+    color: #30A86C;
+}
+
+
+/* Generic */
+
+.nk-color.black {
+    color: white;
+    color: #2F353B;
+}
+
+
+/* 
+Bootstrap ボタン
+WCGA 2.0 L-AA 
+ */
+
+.btn-primary {
+    color: #fff !important;
+    background-color: #00CDAF !important;
+    border-color: #229EDF !important;
+}
+
+.btn-primary.active,
+.btn-primary:active,
+.btn-primary:hover,
+.open>.btn-primary.dropdown-toggle {
+    color: #fff !important;
+    background-color: #00CDAF !important;
+    border-color: #229EDF !important;
+}
+
+.btn-success {
+    color: #fff !important;
+    background-color: #29905E !important;
+    border-color: #22754B !important;
+}
+
+.btn-success.active,
+.btn-success:active,
+.btn-success:hover,
+.open>.btn-success.dropdown-toggle {
+    color: #fff !important;
+    background-color: #00CDAF !important;
+    border-color: #229EDF !important;
+}
+
+.btn-warning {
+    color: #fff !important;
+    background-color: #ED6D00 !important;
+    border-color: #D15E00 !important;
+}
+
+.btn-warning.active,
+.btn-warning:active,
+.btn-warning:hover,
+.open>.btn-warning.dropdown-toggle {
+    color: #fff !important;
+    background-color: #D15E00 !important;
+    border-color: #B75200 !important;
+}
+
+.btn-danger {
+    color: #fff !important;
+    background-color: #E43E50 !important;
+    border-color: #C93849 !important;
+}
+
+.btn-danger.active,
+.btn-danger:active,
+.btn-danger:hover,
+.open>.btn-danger.dropdown-toggle {
+    color: #fff !important;
+    background-color: #C93849 !important;
+    border-color: #AF3140 !important;
+}
+.btn-5balance {
+    color: #fff !important;
+    background-color: #3399CC !important;
+    border-color: #2C85B2 !important;
+}
+
+.btn-5balance.active,
+.btn-5balance:active,
+.btn-5balance:hover,
+.open>.btn-5balance.dropdown-toggle {
+    color: #fff !important;
+    background-color: #2C85B2 !important;
+    border-color: #267299 !important;
+}
+
+.btn-5balance:disabled,
+.open>.btn-5balance.dropdown-toggle {
+	box-shadow: none !important;
+    transition: none !important;
+    background-color: #3399CC !important;
+    border-color: #2C85B2 !important;
+}
+
+.btn-2recommended {
+    color: #fff !important;
+    background-color: #2EA877 !important;
+    border-color: #207250 !important;
+}
+
+.btn-2recommended.active,
+.btn-2recommended:active,
+.btn-2recommended:hover,
+.open>.btn-2recommended.dropdown-toggle {
+    color: #fff !important;
+    background-color: #278C62 !important;
+    border-color: #207250 !important;
+}
+
+.btn-2recommended:disabled,
+.open>.btn-2recommended.dropdown-toggle {
+	box-shadow: none !important;
+    transition: none !important;
+    background-color: #2EA877 !important;
+    border-color: #207250 !important;
+}
+
+/* for yellow/white */
+
+.btn-quickcheck {
+    color: #fff !important;
+    background-color: #C28B00 !important;
+    border-color: #8E6300 !important;
+}
+
+.btn-quickcheck.active,
+.btn-quickcheck:active,
+.btn-quickcheck:hover,
+.open>.btn-quickcheck.dropdown-toggle {
+    color: #fff !important;
+    background-color: #A87500 !important;
+    border-color: #8E6300 !important;
+}
+
+.btn-quickcheck:disabled,
+.open>.btn-quickcheck.dropdown-toggle {
+	box-shadow: none !important;
+    transition: none !important;
+    background-color: #C28B00 !important;
+    border-color: #8E6300 !important;
+}
+
+/* for yellow/black */
+
+/* .btn-quickcheck {
+    color: #000 !important;
+    background-color: #FCB413 !important;
+    border-color: #C18E01 !important;
+ }
+
+.btn-quickcheck.active,
+.btn-quickcheck:active,
+.btn-quickcheck:hover,
+.open>.btn-quickcheck.dropdown-toggle {
+    color: #000 !important;
+    background-color: #DBA102 !important;
+    border-color: #C18E01 !important;
+} */
+
+.btn-choose-training {
+    color: #fff !important;
+    background-color: #E43E50 !important;
+    border-color: #C93849 !important;
+}
+
+.btn-choose-training.active,
+.btn-choose-training:active,
+.btn-choose-training:hover,
+.open>.btn-choose-training.dropdown-toggle {
+    color: #fff !important;
+    background-color: #C93849 !important;
+    border-color: #AF3140 !important;
+}
+
+.btn-choose-training:disabled,
+.open>.btn-choose-training.dropdown-toggle {
+	box-shadow: none !important;
+    transition: none !important;
+    background-color: #E43E50 !important;
+    border-color: #C93849 !important;
+}
+
+/* 
+Bootstrap アラート
+WCGA 2.0 L-AA 
+ */
+
+.alert-info {
+    background-color: #d9edf7;
+    border-color: #bcdff1;
+    color: #3399CC;
+}
+
+.alert-success {
+    background-color: #dff0d8;
+    border-color: #d0e9c6;
+    color: #29905E;
+}
+
+.alert-warning {
+    background-color: #fcf8e3;
+    border-color: #faf2cc;
+    color: #ED6D00;
+}
+
+.alert-danger {
+    background-color: #f2dede;
+    border: solid 1px #ebcccc;
+    color: #E43E50;
+}
+
+
+/* 
+Bootstrap テキスト
+WCGA 2.0 L-AA 
+ */
+
+.text-info {
+    color: #3399CC !important;
+}
+
+.text-success {
+    color: #29905E !important;
+}
+
+.text-warning {
+    color: #ED6D00 !important;
+}
+
+.text-danger {
+    color: #E43E50 !important;
+}
+
+
+/* 名札ボタン */
+
+.btn-nameplate {
+    color: #2F353B !important;
+    background: #EFEFEF;
+    /* fallback for old browsers */
+    background: -webkit-linear-gradient(to top, #FFFFFF, #EFEFEF);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to top, #FFFFFF, #EFEFEF);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.btn-nameplate.active,
+.btn-nameplate:active,
+.btn-nameplate:hover,
+.open>.btn-nameplate.dropdown-toggle {
+    background: #E2E2E2;
+    /* fallback for old browsers */
+    -webkit-box-shadow: 3px 5px 20px 1px rgba(45, 95, 139, 0.8) !important;
+    -moz-box-shadow: 3px 5px 20px 1px rgba(45, 95, 139, 0.8) !important;
+    box-shadow: 3px 5px 20px 1px rgba(45, 95, 139, 0.8) !important;
+}
+
+
+/* 
+ナビゲーション系ボタン
+WCGA 2.0 L-AA 
+ */
+
+.btn-navigation {
+    color: #fff !important;
+    background-color: #00CDAF !important;
+    border-color: #00CDAF !important;
+}
+
+.btn-navigation.active,
+.btn-navigation:active,
+.btn-navigation:hover,
+.open>.btn-navigation.dropdown-toggle {
+    color: #fff !important;
+    background-color: #00b89c !important;
+    border-color: #00CDAF !important;
+}
+
+.page-button {
+  display: flex;
+  justify-content: flex-end; /* push children to the right */
+}
+
+/* 
+テンキー 
+WCGA 2.0 L-AA 
+*/
+
+.tenkey-wrapper .verified .fa.success {
+    color: #29905E;
+}
+
+.tenkey-wrapper .verified .fa.fail {
+    color: #E43E50;
+}
+
+
+/* 
+ワンポイント
+WCGA 2.0 L-AA 
+ */
+
+.onepoint-question {
+    background-color: #29905E;
+    color: white !important;
+}
+
+
+/* 
+ポートレットのタブ 
+WCGA 2.0 L-AA 
+*/
+
+.tabbable-line>.nav-tabs>li.active {
+    background: 0 0;
+    border-bottom: 4px solid #29905E;
+    position: relative;
+}
+
+.tabbable-line>.nav-tabs>li.open,
+.tabbable-line>.nav-tabs>li:hover {
+    background: 0 0;
+    border-bottom: 4px solid #29905E;
+}
+
+
+/* 
+トグルボタン 
+WCGA 2.0 L-AA 
+*/
+
+.btn.btn-outline.blue.active,
+.btn.btn-outline.blue:active,
+.btn.btn-outline.blue:active:focus,
+.btn.btn-outline.blue:active:hover,
+.btn.btn-outline.blue:focus,
+.btn.btn-outline.blue:hover {
+    background-color: #3399CC;
+    border-color: #2C85B2;
+    color: #FFF;
+}
+
+
+/* 
+ラジオボタン 
+WCGA 2.0 L-AA 
+*/
+
+.md-radio label>.check {
+    background: #29905E;
+}
+
+
+/* 
+Magnific Popup 
+WCGA 2.0 L-AA 
+*/
+
+.modal-block-info .fa {
+    color: #3399CC;
+}
+
+.modal-block-success .fa {
+    color: #29905E;
+}
+
+.modal-block-warning .fa {
+    color: #ED6D00;
+}
+
+.modal-block-danger .fa {
+    color: #E43E50;
+}
+
+
+/* タスクトグルボタン */
+
+.btn-task {
+    background-color: #F8F8FF !important;
+    border-color: #C7C7CC !important;
+    color: #111 !important;
+}
+
+.btn-task:disabled {
+    background-color: #ddd !important;
+    border-color: #aaa !important;
+    color: #1d2127 !important;
+}
+
+
+/* WCGA 2.0 L-AAA */
+
+.btn.blue-aaa.btn-task:not(.btn-outline).active,
+.open>.btn.blue-aaa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #377BAB !important;
+    border-color: #2F6A91 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.green-aaa.btn-task:not(.btn-outline).active,
+.open>.btn.green-aaa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #007845 !important;
+    border-color: #005E35 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.red-aaa.btn-task:not(.btn-outline).active,
+.open>.btn.red-aaa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #B72B28 !important;
+    border-color: #9B2422 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.grey-aaa.btn-task:not(.btn-outline).active,
+.open>.btn.grey-aaa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #676C6B !important;
+    border-color: #4E5150 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.purple-aaa.btn-task:not(.btn-outline).active,
+.open>.btn.purple-aaa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #874DA1 !important;
+    border-color: #704087 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+
+/* WCGA 2.0 L-AA */
+
+.btn.blue-aa.btn-task:not(.btn-outline).active,
+.open>.btn.blue-aa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #3399CC !important;
+    border-color: #2C85B2 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.green-aa.btn-task:not(.btn-outline).active,
+.open>.btn.green-aa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #29905E !important;
+    border-color: #22754B !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.red-aa.btn-task:not(.btn-outline).active,
+.open>.btn.red-aa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #E43E50 !important;
+    border-color: #C93849 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.grey-aa.btn-task:not(.btn-outline).active,
+.open>.btn.grey-aa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #838383 !important;
+    border-color: #686868 !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+.btn.purple-aa.btn-task:not(.btn-outline).active,
+.open>.btn.purple-aa.btn-task:not(.btn-outline).dropdown-toggle {
+    color: #FFF !important;
+    background-color: #996699 !important;
+    border-color: #7F557F !important;
+    color: #111;
+    -moz-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+    -webkit-box-shadow: inset 1px 2px 2px rgba(000, 000, 000, 0.5);
+}
+
+/*
+かんたん登録
+WCGA 2.0 L-AA 
+*/
+
+.verified .fa.success {
+    color: #29905E;
+}
+
+.verified .fa.fail {
+    color: #E43E50;
+}
+
+
+
+/* 表示確認用 */
+
+.page-content .color-panel {
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+}

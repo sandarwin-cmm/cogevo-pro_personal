@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- BEGIN HEAD -->
+<head>
+  <%= yield :head %>
+  <style>
+    .page-content-wrapper {
+      background-color: #333333 !important;
+    }
+    .page-sidebar{
+      background-color: #333333 !important;
+    }
+    .page_header{
+      background-color: #1f1f1f !important;
+    }
+    .page-footer{
+      background-color: #2b333fd9 !important;
+    }
+  </style>
+</head>
+<!-- END HEAD -->
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-md">
+  <!-- BEGIN PAGE WRAPPER -->
+  <div class="page-wrapper">
+    <!-- BEGIN HEADER -->
+    <%= yield :navbar %>  
+    <!-- END HEADER -->
+    <!-- BEGIN HEADER & CONTENT DIVIDER -->
+    <div class="clearfix"> </div>
+    <!-- END HEADER & CONTENT DIVIDER -->
+    <!-- BEGIN PAGE CONTAINER -->
+    <div class="page-container animsition">
+      <!-- BEGIN SIDEBAR -->
+      <div class="page-sidebar-wrapper">
+        <!-- BEGIN SIDEBAR -->
+        <div class="page-sidebar navbar-collapse collapse">
+          <!-- BEGIN SIDEBAR MENU -->
+          <%= yield :sidebar %>  
+          <!-- END SIDEBAR MENU -->
+        </div>
+        <!-- END SIDEBAR -->
+      </div>
+      <!-- END SIDEBAR -->
+      <!-- BEGIN CONTENT -->
+      <div class="page-content-wrapper">
+        <!-- BEGIN CONTENT BODY -->
+        <div class="page-content">
+          <!-- BEGIN PAGE HEADER-->
+          <!-- BEGIN PAGE TITLE-->
+          <%= yield :page_header %>
+          <!-- END PAGE TITLE-->
+          <!-- BEGIN PAGE BAR -->
+          <%= yield :breadcrumbs %>
+          <!-- END PAGE BAR -->
+          <%= yield :content %>
+        </div>
+        <!-- END CONTENT BODY -->
+      </div>
+      <!-- END CONTENT -->
+    </div>
+    <!-- END PAGE CONTAINER -->
+    <!-- BEGIN FOOTER -->
+    <div class="page-footer">
+      <div class="page-footer-inner">Copyright © 2016-2018 Total Brain Care CO., LTD. & LEDEX Corporation All Rights Reserved.</div>
+      <div class="page-footer-link">
+        <a href="http://tbcare.jp/wp/wp-content/uploads/B010.pdf" target="_blank">利用規約 <i class="fa fa-file-pdf-o"></i></a>
+        <a href="http://tbcare.jp/wp/wp-content/uploads/B006.pdf" target="_blank">当社の個人情報の取り扱いについて <i class="fa fa-file-pdf-o"></i></a>
+        <a href="http://tbcare.jp/wp/wp-content/uploads/B003.pdf" target="_blank">個人情報保護方針 <i class="fa fa-file-pdf-o"></i></a>
+        <a href="http://tbcare.jp/company/" target="_blank">運営会社 <i class="fa fa-external-link"></i></a>
+      </div>
+      <div class="scroll-to-top">
+        <i class="icon-arrow-up"></i>
+      </div>
+    </div>
+    <!-- END FOOTER -->
+  </div>
+  <!-- END PAGE WRAPPER -->
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap/js/bootstrap.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/js.cookie.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery.blockui.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/moment.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/jquery.validate.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/additional-methods.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/localization/messages_ja.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap-daterangepicker/daterangepicker.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/counterup/jquery.waypoints.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/counterup/jquery.counterup.min.js" %>
+    <%= javascript_include_tag "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.1.4/Chart.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/scripts/datatable.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/datatables/datatables.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap-daterangepicker/daterangepicker.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.ja.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/select2/js/select2.full.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery.pulsate.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap-select/js/bootstrap-select.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/scripts/app.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/layouts/layout/scripts/layout.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/layouts/global/scripts/quick-sidebar.min.js" %>
+
+  <script>
+    $.ajaxSetup({
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      }
+    });
+  </script>
+  <!-- BEGIN CUSTOM JS -->
+  <%= yield :scripts %>
+  <!-- END CUSTOM JS -->
+  <%= yield :page_scripts %>
+</body>

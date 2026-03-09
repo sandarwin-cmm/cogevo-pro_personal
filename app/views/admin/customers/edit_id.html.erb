@@ -1,0 +1,229 @@
+<%= content_for :title do %>ID変更<% end %>
+
+<%= content_for :description do %>ID変更<% end %>
+
+<%= content_for :styles do %>
+  <%= render "layouts/style" %>
+  <%= stylesheet_link_tag "/assets/custom/css/nk-color.css" %>
+<% end %>
+
+<%= render "layouts/provider/admin/head" %> 
+<%= render "layouts/provider/admin/navbar" %> 
+<%= render "layouts/provider/admin/sidebar", page: 'customer', child: 'index' %>
+
+<% content_for :page_header do %>
+  <h1 class="page-title">企業員
+    <small><%= "#{CONSTANTS::LABEL_HEALTH_COMPANY}の#{CONSTANTS::LABEL_PERSON_IN_CHARGE}を管理します。" %></small>  
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-users"></i> 企業員</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <a href="/admin/customers/edit?uuid=<%= @data['uuid'] %>"><i class="fa fa-pencil"></i> 編集</a>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span> ID変更</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <!-- BEGIN ALERT -->
+  <div class="alert alert-success display-hide">
+    <button class="close" data-close="alert"></button>
+    <span></span>
+  </div>
+  <div class="alert alert-danger display-hide">
+    <button class="close" data-close="alert"></button>
+    <span></span>
+  </div>
+  <!-- END ALERT -->
+
+  <!-- BEGIN FORM CONTENT -->
+  <div class="portlet light bordered" style="display: block">
+    <div class="portlet-title">
+      <div class="caption">
+        <span class="caption-subject bold">ID変更</span>
+        <span class="caption-helper"></span>
+        <div class="caption-desc"><%= @data['name'] %></div>
+      </div>
+    </div>
+    <div class="portlet-body">
+      <form method="POST" action="/admin/customers/update_id" enctype="multipart/form-data">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+        <input type="hidden" name="uuid" value="<%= @data['uuid'] %>">
+
+        <% if flash[:errors] %>
+          <div class="alert alert-danger">
+            <button class="close" data-close="alert"></button>
+            <% flash[:errors].each do |error| %>
+              <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div class="text"><%= error %></div>
+              <div><%= error %></div>
+            <% end %>
+          </div>
+        <% end %>
+
+        <% if(flash[:flash_message_error]) %>
+          <div class="alert alert-danger">
+            <button class="close" data-close="alert"></button>
+              <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div class="text"><%= flash[:flash_message_error] %></div>
+          </div>
+        <% end %>
+
+        <!-- BEGIN VALIDATION ALERT -->
+        <div class="alert alert-success display-hide">
+          <button class="close" data-close="alert"></button>
+          <span></span>
+        </div>
+        <div class="alert alert-danger display-hide">
+          <button class="close" data-close="alert"></button>
+          <span></span>
+        </div>
+        <!-- END VALIDATION ALERT -->
+
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group form-md-line-input form-md-floating-label">
+              <div class="input-icon right">
+                <input type="email" class="form-control" name="oldId" id="fc_old_id" value="<%= @data['login_id'] %>" readonly disabled>
+                <label for="fc_old_id">現在のID</label>
+                <span class="help-block"></span>
+                <i class="fa fa-envelope"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="form-group form-md-line-input form-md-floating-label">
+              <div class="input-icon right">
+                <input type="email" class="form-control" name="newId" id="fc_new_id"
+                value="<%= @old_data['newId']%>">
+                <label for="fc_new_id">新しいID<span class="required">*</span></label>
+                <span class="help-block"></span>
+                <i class="fa fa-envelope"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="margin-top-10">
+          <button id="submit-pass" type="submit" class="btn blue"> IDを変更 </button>
+          <a href="javascript:window.location.href = '/admin/customers/edit?uuid=<%= @data['uuid'] %>';" class="btn default"> 戻る </a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- END FORM CONTENT -->
+<% end %>
+
+<% content_for :scripts do %>
+  <%= javascript_include_tag "/assets/custom/scripts/alert-message.js" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+<script>
+$(function(){
+  var validation = function () {
+    var handle = function () {
+      var $form = $('form');
+      var $error = $('.alert-danger', $form);
+      var $success = $('.alert-success', $form);
+      
+      $.validator.addMethod("validateid", function (value) {
+        return /^[a-zA-Z0-9\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]+$/.test(value) && /@/.test(value);
+      });
+
+      $form.validate({
+        errorElement: 'span', //default input error message container
+        errorClass: 'help-block', // default input error message class
+        focusInvalid: false, // do not focus the last invalid input
+        rules: {
+          newId: {
+            required: true,
+            validateid: true
+          }
+        },
+        messages: {
+          newId:{ 
+            required: "IDを入力してください。",
+            validateid: "IDには「@」が必要です。"
+          }
+        },
+
+        invalidHandler: function (event, validator) {
+          $error.children('span').html(toAlertMessage('fa-exclamation-circle', '赤線部分のエラーを修正してください。'));
+          $success.hide();
+          $error.slideDown('fast');
+          App.scrollTo($error, -200);
+        },
+
+        // hightlight error inputs
+        highlight: function (element) {
+          // set error class to the control group
+          $(element).closest('.form-group').addClass('has-error');
+        },
+
+        success: function (label) {
+          label.closest('.form-group').removeClass('has-error');
+          label.remove();
+        },
+
+        errorPlacement: function (error, element) {
+          if (element.is(':checkbox')) {
+            error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+          } else if (element.is(':radio')) {
+            error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+          } else {
+            error.insertAfter(element); // for other inputs, just perform default behavior
+          }
+        },
+
+        submitHandler: function (form) {
+          form.submit(); // form validation success, call ajax form submit
+        }
+      });
+
+      $('form input').keypress(function (e) {
+        if (e.which == 13) {
+          if ($form.validate().form()) {
+            $form.submit(); //form validation success, call ajax form submit
+          }
+          return false;
+        }
+      });
+    }
+    return {
+      //main function to initiate the module
+      init: function () {
+        handle();
+      }
+    };
+  }();
+  validation.init();
+
+});
+</script>
+  <% if flash[:flash_message_success] %>
+  <script>
+    var $form = $('form');
+    var $error = $('.alert-danger', $form);
+    var $success = $('.alert-success', $form);
+
+    $success.slideDown('fast');
+    $error.hide();
+
+    var message = 'IDを変更しました。';
+    $success.children('span').html(toAlertMessage('fa-check', message));
+    App.scrollTo($success, -200);
+  </script>
+<% end %>
+
+<% end %>

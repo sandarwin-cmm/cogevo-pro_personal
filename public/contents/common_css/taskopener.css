@@ -1,0 +1,53 @@
+@charset "utf-8";
+
+.taskopen_h1case { width: 100%; position: absolute; top: 0; left: 0; background: #BDDEC3; }
+h1#h1_tasktitle { height: 180px; line-height: 180px; color: #351A1A; font-size: 100px; font-weight: bold; text-align: center; transform-origin: top center; white-space: nowrap }
+.lang_en h1#h1_tasktitle { font-size: 80px; }
+img#img_taskthumbnail { width: 384px; height: 288px; display: block; position: absolute; top: 220px; left: 50px; background: #fff; box-shadow: 1px 1px 8px #999; }
+div#div_taskdescription { width: 530px; height: 280px; position: absolute; top: 220px; left: 474px; font-size: 32px; color: #000; }
+.lang_en div#div_taskdescription { font-size: 28px; }
+
+a { text-decoration: none; }
+a#a_bt_taskstart { width: 192px; height: 192px; border-radius: 96px; background: #4F85F0; position: absolute; top: 556px; left: 416px; color: #FFF; font-size: 60px; line-height: 192px; }
+a#a_bt_taskstart:active { background: #4F85F0; }
+a#a_bt_allabort { width: 154px; height: 154px; border-radius: 77px; background: #B53128; position: absolute; top: 594px; left: 20px; color: #FFF; font-size: 28px; line-height: 154px; }
+a#a_bt_allabort:active { background: #B53128; }
+a#a_bt_moredescription { width: 250px; height: 56px; border-radius: 28px; border: 3px solid #4F85F0; position: absolute; top: 556px; left: 754px; color: #4F85F0; font-size: 30px; line-height: 56px; }
+a#a_bt_moredescription:active { background: #D4F6FF; }
+.lang_en a#a_bt_moredescription { font-size: 18px; }
+
+.div_taskopenerforios { width: 100%; height: 100%; background: rgba(255,255,255,0.85); position: absolute; top: 0; left: 0; }
+.div_taskopenerforios img { display: block; position: absolute; width: 256px; height: 256px; margin: -128px 0 0 -128px; top: 50%; left: 50%; }
+
+img.img_rotatedevice { display: block; position: absolute; width: 192px; height: 192px; top: 556px; left: 416px; }
+p.p_rotatedevice { position: absolute; width: 100%; top: 525px; left: 0; text-align: center; color: #e00; font-size: 1.3em; }
+
+/* タブレット用 */
+@media only screen 
+  and (min-width: 820px) and (max-width: 1200px)
+  {
+    a#a_bt_taskstart { 
+      width: 192px; 
+      height: 192px; 
+      border-radius: 96px; 
+      background: #4F85F0; 
+      position: absolute; 
+      top: 526px; 
+      left: 416px; 
+      color: #FFF; 
+      font-size: 60px; 
+      line-height: 192px; 
+    }
+    a#a_bt_allabort { 
+      width: 154px; 
+      height: 154px; 
+      border-radius: 77px; 
+      background: #B53128; 
+      position: absolute; 
+      top: 564px; 
+      left: 20px; 
+      color: #FFF; 
+      font-size: 28px; 
+      line-height: 154px; 
+    }
+  }

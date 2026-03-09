@@ -1,0 +1,248 @@
+/*****************************************
+ 汎用ページ向けスタイル
+******************************************/
+
+body {
+  background-color: #fff;
+  font-size: 18px !important;
+}
+
+html {
+  font-size: 100% !important;
+}
+
+p {
+  font-size: 1.4rem !important;
+}
+
+span {
+  font-size: 18px !important;
+}
+
+label {
+  font-size: 1.1rem !important;
+}
+
+.general {
+  background-color: white !important;
+}
+
+.general .logo {
+  margin: 0 auto;
+  margin-top: 60px;
+  padding: 15px;
+  text-align: center;
+}
+
+/*.general-content {
+   background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+ }*/
+
+.general .content {
+  background-color: white;
+  -webkit-border-radius: 7px;
+  -moz-border-radius: 7px;
+  -ms-border-radius: 7px;
+  -o-border-radius: 7px;
+  border-radius: 7px;
+  width: 650px;
+  margin: 30px auto 100px auto;
+  padding: 30px 30px 15px 30px;
+  padding-top: 10px;
+  position: relative;
+  border: 2px solid #00CDAF;
+}
+
+.general .content h3 {
+  color: #4db3a5;
+  text-align: left;
+  font-size: 28px;
+  font-weight: 400 !important;
+}
+
+.general .content h4 {
+  color: #555;
+}
+
+.general .content .hint {
+  color: #999;
+  padding: 0;
+  margin: 15px 0 7px 0;
+}
+
+.general .content td:first-child {
+  width: 220px;
+}
+
+/* 同意画面 */
+
+.general .content .confirm-message-wrapper {
+  margin: 30px 15px;
+}
+
+.general .content .confirm-wrapper {
+  margin: 30px 15px 20px 15px;
+  text-align: center;
+}
+
+.general .content .confirm-wrapper a {
+  margin-right: 10px;
+}
+
+.general .content .confirm-form {
+  margin: 30px 15px;
+  text-align: center;
+}
+
+.general .content .confirm-form button {
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.header-text {
+  overflow: hidden;
+  font-weight: bold;
+  font-size: 20px !important;
+}
+
+.score {
+  font-size: 20px !important;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.header-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  float: left;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.alert .icon {
+  margin-right: 10px;
+  /* font-size: 14px; */
+  float: left;
+}
+
+.alert .text {
+  margin-right: 10px;
+  overflow: hidden;
+}
+
+.alert .dev-label {
+  font-size: 11px !important;
+  font-weight: normal !important;
+  margin-right: 5px;
+  float: left;
+}
+
+.alert .dev-text {
+  font-size: 12px !important;
+  overflow: hidden;
+}
+
+.alert-dev {
+  color: #525e64;
+  background-color: #fafafa;
+}
+
+/*iPhone 6 Portrait*/
+@media only screen and (min-device-width: 375px) and (max-device-width: 767px) and (orientation: portrait) {
+  .general .logo {
+    margin-top: 10px;
+  }
+  .general .logo img {
+    height: 40px !important;
+  }
+  .general .content {
+    width: 365px;
+    margin-top: 10px;
+  }
+  .general .content h3 {
+    font-size: 22px;
+  }
+  .general .content h1 {
+    font-size: 31px;
+    padding-top: 5px;
+  }
+  .general .content .back-icon {
+    width: fit-content;
+  }
+  .general .content .title-item {
+    display: inline-block;
+    width: 100%;
+  }
+  .general .content td:first-child {
+    width: 80px;
+  }
+}
+
+/* iPad Air */
+@media only screen and (min-device-width: 768px) and (device-height: 1024px) and (orientation: landscape) {
+  .general .logo {
+    margin-top: 10px;
+  }
+  .general .logo img {
+    height: 50px !important;
+  }
+  .general .content {
+    width: 300px;
+    margin-top: 10px;
+  }
+  .general .content h3 {
+    font-size: 22px;
+  }
+  .general .content td:first-child {
+    width: 80px;
+  }
+}
+
+@media only screen and (max-device-width: 374px) {
+  .general .logo {
+    margin-top: 10px;
+  }
+  .general .logo img {
+    height: 50px !important;
+  }
+  .general .content {
+    width: 280px;
+    margin-top: 10px;
+  }
+  .general .content h3 {
+    font-size: 22px;
+  }
+  .general .content h1 {
+    font-size: 30px;
+    padding-top: 5px;
+  }
+  .general .content .back-icon {
+    width: fit-content;
+  }
+  .general .content .title-item {
+    display: inline-block;
+    width: 100%;
+  }
+  .general .content td:first-child {
+    width: 80px;
+  }
+  .general .content .quick-btn {
+    width: 220px;
+    font-size: 15px !important;
+  }
+}
+
+/* Portrait Warning */
+
+@media screen and (orientation: portrait) {
+  .mobile-alert {
+    display: block;
+  }
+}
+
+@media screen and (orientation: landscape) {
+  .mobile-alert {
+    display: none;
+  }
+}

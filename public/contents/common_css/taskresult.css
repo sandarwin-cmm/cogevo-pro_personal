@@ -1,0 +1,75 @@
+@charset "utf-8";
+
+.result_h1case { position: absolute; width: 100%; background: #BDDEC3; }
+h1#h1_resulttitle { position: absolute; left: 10px; top: 0; height: 50px; text-align: left; font-size: 36px; color: #351A1A; line-height: 50px; transform-origin: top left; }
+p#p_resultdateinfo { position: absolute; width: 250px; left: 100%; margin-left: -260px; font-size: 18px; text-align: right; color: #351A1A; transform-origin: top right; }
+div.div_resultscorescase { width: 950px; margin: 90px auto 0; overflow: visible; }
+div.div_resultscores { width: 460px; height: 230px; border: 4px solid #69f; border-radius: 20px; background: #FFF3F8; text-align: center; position: relative; }
+div.div_resultscores h2 { width: 290px; height: 60px; background: #69f; border: 4px solid #69f; border-radius: 30px; margin: -30px auto 0; color: #fff; font-size: 40px; line-height: 60px; text-align: center; font-weight: bold; box-sizing: border-box; -moz-box-sizing: border-box;  }
+div.div_timeandpastcase { width: 240px; }
+div#div_resulttime { width: 240px; height: 90px; margin-bottom: 10px; border: 3px solid #69f; border-radius: 10px; font-size: 34px; line-height: 38px; color: #777; text-align: center; }
+div#div_resulttime span.title { font-size: 24px; color: #69f; }
+div#div_resulttime span.tm { font-size: 20px; padding-left: 4px; }
+div#div_resultoldkyu { width: 240px; height: 133px; border: 3px solid #B69C82; border-radius: 10px; background: #FFF8D7; position: relative; text-align: center; }
+div#div_resultoldkyu span.title { font-size: 24px; color: #BF8551; }
+div#div_resultmessagetext { width: 690px; height: 233px; border: 3px solid #69f; border-radius: 10px; padding: 10px; font-size: 32px; color: #333; line-height: 1.3em; }
+img#img_resultstars { display: inline-block; width: 370px; height: 174px; margin-top: 10px; }
+img#img_resultstars_recent { width: 185px; height: 87px; margin-top: -3px; }
+p#txt_result_score { font-size: 100px; width: 100%; color: #000; }
+p#txt_result_index{ font-size: 40px; width: 100%; color: #646464; position: absolute; top: 160px; }
+p#txt_result_index span { font-size: 34px; }
+
+a#a_resultbt_next { width: 150px; height: 150px; background: #69f; border-radius: 75px; color: #fff; font-size: 30px; line-height: 150px; margin: 0 30px 0; }
+a#a_resultbt_retry { width: 150px; height: 150px; border: 3px solid #69f; border-radius: 75px; color: #69f; font-size: 24px; line-height: 1.5em; margin: 0 30px 0; padding-top: 38px; }
+
+.arrow_in_bt { display: inline-block; transform: rotate(90deg); }
+a#a_bt_next:after { display: inline-block; margin-left: 10px; margin-right: -10px; transform: rotate(90deg); content: "▲"; }
+
+/* modified  by curations 20250710 start */
+a#a_resultbt_next:after { display: inline-block; margin-left: 10px; margin-right: -10px; transform: rotate(90deg); content: "▲"; }
+/* modified  by curations 20250710 end */
+
+.lang_en div.div_resultscores h2 { font-size: 28px; }
+.lang_en a#a_bt_next { font-size: 24px; }
+/* modified  by curations 20250710 start */
+.lang_en a#a_resultbt_next { font-size: 24px; }
+/* modified  by curations 20250710 end */
+
+.lang_en div#div_resultoldkyu span.title { font-size: 21px; }
+.lang_en div#div_resultmessagetext { font-size: 28px; }
+
+.restype_tri div.div_resultscorescase { margin: 110px auto 0; }
+.restype_tri div#div_resulttime { height: 120px; padding-top: 15px; font-size: 34px; line-height: 38px; }
+.restype_tri div#div_resultmessagetext { height: 120px; }
+
+
+
+.restype_noresult div.div_resultscorescase { margin-top: 90px; padding-top: 90px; }
+.restype_noresult div#div_resultmessagetext { width: 100%; height: 120px; margin-bottom: 90px; }
+
+/* タブレット用 */
+@media only screen 
+  and (min-width: 820px) and (max-width: 1200px)
+  {
+    a#a_resultbt_next { 
+      width: 135px; 
+      height: 135px; 
+      background: #69f; 
+      border-radius: 75px; 
+      color: #fff; 
+      font-size: 30px; 
+      line-height: 140px; 
+      margin: 0 30px 0; 
+    }
+    a#a_resultbt_retry { 
+      width: 135px; 
+      height: 135px; 
+      border: 3px solid #69f; 
+      border-radius: 75px; 
+      color: #69f; 
+      font-size: 24px; 
+      line-height: 1.3em; 
+      margin: 0 30px 0; 
+      padding-top: 38px; 
+    }
+  }

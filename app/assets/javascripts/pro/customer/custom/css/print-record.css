@@ -1,0 +1,147 @@
+ /* 「記録」 印刷スタイル */
+
+ @page {
+   size: A4;
+   /* 210mm x 297mm */
+   margin: 10mm;
+ }
+
+ @media print {
+   /* ページ */
+   .a4page {
+     /* width: 172mm !important;
+    height: 251mm !important; */
+     page-break-after: auto;
+     width: 100% !important;
+     zoom: 80% !important;
+   }
+   /* 非表示クラス */
+   .no-print {
+     display: none;
+   }
+   /* 全般 */
+   html {
+     font-size: 80% !important;
+   }
+   section {
+     margin: 5px !important;
+   }
+   /* Row/Col/Panel系のマージン除去 */
+   div.row>div {
+     display: inline-block;
+     /* border: solid 1px #ccc !important; */
+     border: none !important;
+     padding: 0 !important;
+     margin: 0 !important;
+     vertical-align: top !important;
+   }
+   div.row {
+     display: block !important;
+     padding: 0 !important;
+     margin: 20px 0 !important;
+   }
+   .portlet.light.bordered,
+   .panel.panel-default,
+   .note.note-info,
+   .col-md-12 {
+     margin: 0 !important;
+     padding: 0 !important;
+     border: 0 !important;
+   }
+   /* メダル */
+   .medal {
+     display: none;
+   }
+   /* スター(Font Awesome) */
+   .star:before {
+     color: #f2b33d !important;
+     -webkit-text-stroke-width: 2px !important;
+     -webkit-text-stroke-color: #7c5c20 !important;
+   }
+   .star-off:before {
+     color: white !important;
+     -webkit-text-stroke-width: 2px !important;
+     -webkit-text-stroke-color: #999 !important;
+   }
+   /* 左右のコンテナサイズ */
+   .record-col-left {
+     width: 45% !important;
+   }
+   .record-col-right {
+     width: 45% !important;
+   }
+   .record-col-right .widget {
+     width: 30% !important;
+   }
+   /* レーダーチャート */
+   .radar-chart-wrapper {
+     margin-left: 25px !important;
+     width: 95% !important;
+   }
+   #radar-chart {
+     width: 95% !important;
+     height: 95% !important;
+   }
+   /* ラインチャート */
+   .line-chart-wrapper {
+     margin: 0 !important;
+     width: 98% !important;
+   }
+   #line-chart-category,
+   #line-chart-task {
+     width: 98% !important;
+     height: 98% !important;
+   }
+   /* Firefox */
+   @-moz-document url-prefix() {
+     /* ページ */
+     .a4page {
+       page-break-after: auto;
+       width: 100% !important;
+      -moz-transform: scale(0.8);
+      -moz-transform-origin: 0 0;
+     }
+   }
+   /* Edge */
+   @supports (-ms-ime-align:auto) {
+     /* ページ */
+     .a4page {
+       page-break-after: auto;
+       width: 100% !important;
+       zoom: 70% !important;
+     }
+     /* 全般 */
+     html {
+       font-size: 80% !important;
+     }
+   }
+   /* Safari */
+   _::-webkit-full-page-media,
+   _:future,
+    :root
+   /* ページ */
+   .a4page {
+     page-break-after: auto;
+     width: 100% !important;
+     zoom: 68% !important;
+   }
+   /* 全般 */
+   html {
+     font-size: 85% !important;
+   }
+ }
+ /* IE */
+ /* MEMO: IE は zoom を 100% にしないと横幅いっぱい使われない */
+
+ @media print and (-ms-high-contrast: none) {
+   /* ページ */
+   .a4page {
+     page-break-after: auto;
+     width: 100% !important;
+     zoom: 80% !important;
+   }
+   /* 全般 */
+   html {
+     font-size: 70% !important;
+   }
+ }

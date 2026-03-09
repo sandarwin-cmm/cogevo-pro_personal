@@ -1,0 +1,114 @@
+api_host: <%= ENV['API_HOST'] %>
+app_maintenance: false
+redis:
+  url: <%= ENV['REDIS_URL'] %>
+api:
+  provider:
+    admin:
+      auth:
+        create: '/v1/provider/admin/auth/login'
+        verify_otp: '/v1/provider/admin/auth/verify_otp'
+        mail_send: '/v1/provider/admin/auth/mail_send'
+      password:
+        reminder: '/v1/provider/admin/password/reminder'
+        get_reset: '/v1/provider/admin/password/reset_password'
+        post_reset: '/v1/provider/admin/password/change_password'
+      customer: 
+        index: '/v1/provider/admin/customers'
+        list_customer: '/v1/provider/admin/customers/list_customer'
+        create: '/v1/provider/admin/customers/create'
+        store: '/v1/provider/admin/customers/store'
+        show: '/v1/provider/admin/customers/show'
+        edit: '/v1/provider/admin/customers/edit'
+        update: '/v1/provider/admin/customers/update'
+        edit_id: '/v1/provider/admin/customers/edit_id'
+        update_id: '/v1/provider/admin/customers/update_id'
+        edit_password: '/v1/provider/admin/customers/edit_password'
+        update_password: '/v1/provider/admin/customers/update_password'
+        delete_customer: '/v1/provider/admin/customers/delete_customer'
+        generate_customer_code: '/v1/provider/admin/customers/generate_customer_code'
+        customer_code_exist: '/v1/provider/admin/customers/check_customer_code_exist'
+        id_exist: '/v1/provider/admin/customers/check_id_exist'
+      member:
+        list_member: '/v1/provider/admin/members/list_member'
+        show: '/v1/provider/admin/members/show'
+        edit: '/v1/provider/admin/members/edit'
+        update: '/v1/provider/admin/members/update'
+        edit_password:  '/v1/provider/admin/members/edit_password'
+        update_password:  '/v1/provider/admin/members/update_password'
+        create: '/v1/provider/admin/members/create'
+        store: '/v1/provider/admin/members/store'
+        delete_account: '/v1/provider/admin/members/delete_account'
+        email_exist: '/v1/provider/admin/members/check_email_exist'
+      api:
+        current_administrator_data: 'v1/provider/admin/api/current_administrator_data'
+    customer_admin:
+      auth:
+        login: '/v1/provider/customer_admin/auth/login'
+        create: '/v1/provider/customer_admin/auth/create'
+      password:
+        reminder: '/v1/provider/customer_admin/password/post_email'
+        get_reset: '/v1/provider/customer_admin/password/reset_password'
+        post_reset: '/v1/provider/customer_admin/password/post_reset'
+      user:
+        index: '/v1/provider/customer_admin/users'
+        list_user: '/v1/provider/customer_admin/users/list_user'
+        create: '/v1/provider/customer_admin/users/create'
+        show: '/v1/provider/customer_admin/users/show'
+        store: '/v1/provider/customer_admin/users/store'
+        edit: '/v1/provider/customer_admin/users/edit'
+        update: '/v1/provider/customer_admin/users/update'
+        edit_password: '/v1/provider/customer_admin/users/edit_password'
+        update_password: '/v1/provider/customer_admin/users/update_password'
+        email_exist: '/v1/provider/customer_admin/users/check_email_exist'
+        name_exist: '/v1/provider/customer_admin/users/check_user_name_exist'
+        employee_code_exist: '/v1/provider/customer_admin/users/check_employee_code_exist'
+        download_user_list: '/v1/provider/customer_admin/users/download_user_list'
+        download_csv: '/v1/provider/customer_admin/users/download_csv'
+        delete_user: '/v1/provider/customer_admin/users/delete_user'
+        import_store: '/v1/provider/customer_admin/users/import_store'
+        import_upload_validation: '/v1/provider/customer_admin/users/import_upload_validation'
+        users_count: '/v1/provider/customer_admin/users/users_count'
+        show_remind: '/v1/provider/customer_admin/users/show_remind'
+        create_remind: '/v1/provider/customer_admin/users/create_remind'
+        create_remind_bulk: 'v1/provider/customer_admin/users/create_remind_bulk'
+        generate_employee_code: '/v1/provider/customer_admin/users/generate_employee_code'
+        get_remind_mail_setting: '/v1/provider/customer_admin/users/get_remind_mail_setting'
+      api:
+        current_company_admin_data: 'v1/provider/customer_admin/api/current_company_admin_data'
+    employee:
+      auth:
+        create: '/v1/provider/employee/auth/create'
+      password:
+        reminder: '/v1/provider/employee/password/post_user_code'
+        get_reset: '/v1/provider/employee/password/reset_password'
+        post_reset: '/v1/provider/employee/password/post_reset'
+        complete: '/v1/provider/employee/password/complete'
+      survey:
+        index: '/v1/provider/employee/survey'
+        send_answers: '/v1/provider/employee/survey/send_answers'
+      api:
+        current_provider_employee_data: 'v1/provider/employee/api/current_provider_employee_data'
+    provider_customer:
+      dashboard:
+        dashboard: 'v1/provider/employee/dashboard/dashboard'
+        graph_motivational: '/v1/provider/employee/dashboard/graph_motivational'
+        graph_mental_health: '/v1/provider/employee/dashboard/graph_mental_health'
+        mental_health: '/v1/provider/employee/dashboard/mental_health'
+        motivation: '/v1/provider/employee/dashboard/motivation'
+      task:
+        mental: 'v1/provider/employee/task/mental'
+        motivation_result: '/v1/provider/employee/task/motivation_result'
+        result: '/v1/provider/employee/task/result'
+      task_api:
+        task_init: 'v1/provider/employee/task_api/task_init'
+        task_main: '/v1/provider/employee/task_api/task_main'
+        check_next_task: '/v1/provider/employee/task_api/next_task'
+
+recaptcha:
+  site_key: <%= ENV['RECAPTCHA_SITE_KEY'] %>
+  secret_key: <%= ENV['RECAPTCHA_SECRET_KEY'] %>
+  skip_verify_env: []
+
+user_site_url: <%= ENV['PERSONAL_HOST'] %>
+cloud_url: <%= ENV['CUSTOMER_HOST'] %>/customer

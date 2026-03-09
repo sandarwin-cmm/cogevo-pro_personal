@@ -1,0 +1,112 @@
+/*****************************************
+ iOS/Android ログインページ向けスタイル
+******************************************/
+
+html,
+body {
+  display: flex;
+}
+
+body {
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ecedf0 !important;
+  background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.75);
+  padding: 20px 30px;
+  overflow: hidden;
+}
+
+.content .logo {
+  display: block;
+  margin: 10px auto;
+  text-align: center;
+}
+
+.content .logo img {
+  filter: none !important;
+  height: 50px;
+}
+
+.content .footer-container {
+  display: flex;
+}
+
+.content .footer-container a {
+  flex: 1;
+  margin: 10px 0 10px 0;
+  font-size: 0.9rem !important;
+  text-align: center !important;
+}
+
+.content .trial-container {
+  text-align: center;
+}
+
+.content .trial-container img {
+  width: 25%;
+  margin: 20px 0;
+}
+
+.page-footer {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.page-footer a {
+  margin-right: 10px !important;
+}
+
+@media screen and (min-width: 1024px) {
+  .content .logo img {
+    filter: none !important;
+    height: 80px;
+  }
+}
+
+@media screen and (min-width: 640px) {
+  .content .footer-container a {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+}
+
+
+
+/* .content.app-trial {
+  width: 80%;
+  margin: 30px auto 30px auto;
+  text-align: center;
+} */
+
+/* .page-footer-app {
+  margin-top: 20px;
+	padding: 12px 25px;
+	text-align: center;
+	height: auto;
+	vertical-align: middle;
+}
+
+.page-footer-app a {
+	font-size: 0.8rem !important;
+}
+
+.page-footer-app .page-footer-inner {
+	font-size: 0.8rem !important;
+	float: none;
+	display: inline-block;
+} */
+
+/* .page-footer {
+  margin-top: 100px !important;
+  position: absolute;
+  bottom: 0;
+} */

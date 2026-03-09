@@ -1,0 +1,508 @@
+<% content_for :title do %>従業員を一括登録<% end %>
+
+<% content_for :description do %>従業員を一括登録<% end %>
+
+<% content_for :styles do %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2-bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-select/css/bootstrap-select.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/font-awesome/css/font-awesome.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/magnific-popup/magnific-popup.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/modal.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom-theme.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/nk-color.css" %>
+<% end %> 
+
+<%= render "layouts/provider/customer_admin/head" %>
+<%= render "layouts/provider/customer_admin/navbar" %>
+<%= render "layouts/provider/customer_admin/sidebar", page: 'user', child: 'import' %>
+
+<% content_for :page_header do %>
+  <h1 class="page-title">
+    <%= CONSTANTS::EMPLOYEE %>
+    <small><%= CONSTANTS::LABEL_HEALTH_COMPANY %>の<%= CONSTANTS::EMPLOYEE %>を管理します。</small>
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> 従業員</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span>一括登録</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <!-- BEGIN CONTENT -->
+  <div style="display: block">
+    <div class="portlet light bordered" id="form_wizard_1">
+      <div class="portlet-title">
+        <div class="caption">
+          <span class="caption-subject bold">新しい従業員を一括登録</span>
+          <span class="caption-helper">CSVファイルから新しい従業員を一括登録します。</span>
+        </div>
+      </div>
+      <div class="portlet-body form">
+        <p>「ファイルを選択」をクリックして、従業員の情報が記述されているCSVファイルを選択してください。選択が終わったら「検証」をクリックします。</p>
+        <!-- BEGIN ALERT -->
+        <div class="row">
+          <div class="col-md-12">
+            <div class="alert alert-success display-hide">
+              <button class="close" data-close="alert"></button>
+              <span></span>
+            </div>
+            <div class="alert alert-danger display-hide">
+              <button class="close" data-close="alert"></button>
+              <span></span>
+            </div>
+          </div>
+        </div>
+        <!-- END ALERT -->
+
+        <!-- BEGIN FORM -->
+        <form id="frm_import" method="post" action="/customer_admin/users/import" enctype="multipart/form-data">
+          <!-- BEGIN FORM BODY -->
+          <div class="form-body">
+            <div class="form-group">
+              <!-- <label class="control-label col-md-2">CSVファイル</label> -->
+              <div class="col-md-12">
+                <div class="fileinput fileinput-new" data-provides="fileinput">
+                  <span class="btn green btn-outline btn-file">
+                    <span class="fileinput-new"> ファイルを選択 </span>
+                    <span class="fileinput-exists"> 変更 </span>
+                    <input type="file" id="csvFile" name="upload_file">
+                  </span>
+                  <span class="fileinput-filename" style="margin-left: 15px;"> </span>
+                  <a id="clearFile" href="javascript:hideAlerts;" class="close fileinput-exists" data-dismiss="fileinput"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- END FORM BODY -->
+          <hr/>
+          <div class="form-actions">
+            <a id="validate" class="btn btn-primary btn-lg disabled">検証</a>
+            <a id="createBulk" class="btn btn-primary btn-lg" style="display: none;">一括登録</a>
+          </div>
+        </form>
+        <!-- END FORM -->
+        <div class="alert alert-info">
+          <div class="icon"><i class="fa fa-info-circle"></i></div>
+          <ul class="text">
+            <li>CSVのテンプレートは <a href="/customer_admin/users/template" class="bold">こちら</a> からダウンロードできます。記入例については <a href="/customer_admin/users/usage" class="bold">こちら</a> を参照してください。</li>
+            <li>プロフィール画像は一括登録後に各従業員の編集画面で設定してください。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- END CONTENT -->
+
+    <!-- BEGIN MODAL -->
+    <div id="modalLoading" class="zoom-anim-dialog modal-block modal-block-danger mfp-hide">
+      <section class="panel panel-info">
+        <div class="panel-body">
+          <div class="modal-wrapper">
+            <div class="modal-icon center">
+              <img src="/assets/pro/customer/custom/img/loader.gif" height="80px" />
+            </div>
+            <div class="modal-text text-center">
+              <p>データに不整合がないかどうか検証しています。しばらくお待ちください。</p>
+            </div>
+            <div class="alert alert-dev alert-dismissable no-print">
+              <button class="close" data-close="alert"></button>
+              <div class="dev-label"><span class="label label-dev">開発メモ</span></div>
+              <div class="dev-text">モックアップでは <button class="btn btn-xs btn-primary modal-dismiss">このボタン</button> をクリックして閉じてください。本番アプリでは計算が終わり次第、自動的に閉じられます。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- END MODAL -->
+
+  <input type="hidden" name="key" value="">
+
+  </div>
+<% end %>
+
+<% content_for :scripts do %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/alert-message.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/plugins/magnific-popup/jquery.magnific-popup.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/sidemenu.js" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+  <script>
+    var UIBlockUI = function () {
+      var handle = function () {
+        var $alertSuccess = $('.form .alert-success');
+        var $alertDanger = $('.form .alert-danger');
+
+        // アラート隠す
+        var hideAlerts = function () {
+          $alertSuccess.hide();
+          $alertDanger.hide();
+          $('.form .extra-success').remove();
+        };
+        // 成功アラート表示
+        var showSuccessAlert = function (message) {
+           $('.form .alert-danger').hide()
+          $alertSuccess.children('span').html(toAlertMessage('fa-check', message));
+          $alertSuccess.slideDown('fast');
+        };
+        // 失敗アラート表示
+        var showDangerAlert = function (message) {
+          $('.form .alert-success').hide(); 
+          $alertDanger.children('span').html(toAlertMessage('fa-warning', message));
+          $alertDanger.slideDown('fast');
+        };
+        // コマンドの切り替え
+        var setCommand = function (type) {
+          switch (type) {
+            case 0:
+              $('#validate').show();
+              $('#createBulk').hide();
+              break;
+            case 1:
+              $('#validate').hide();
+              $('#createBulk').show();
+              break;
+            default:
+              break;
+          }
+        };
+        // 拡張子判定
+        var isCsv = function (filename) {
+          // Use a regular expression to trim everything before final dot
+          var extension = filename.replace(/^.*\./, '');
+
+          // Iff there is no dot anywhere in filename, we would have extension == filename,
+          // so we account for this possibility now
+          if (extension == filename) {
+            extension = '';
+          } else {
+            // if there is an extension, we convert to lower case
+            // (N.B. this conversion will not effect the value of the extension
+            // on the file upload.)
+            extension = extension.toLowerCase();
+          }
+          return (extension == 'csv');
+        };
+        // ファイル変更時
+        $('input:file').change(function () {
+          hideAlerts();
+          setCommand(0);
+
+          $('#validate').addClass('disabled');
+          if (this.files.length == 0) {} else {
+            if (isCsv($("input:file").val())) {
+              hideAlerts();
+              $('#validate').removeClass('disabled');
+            } else {
+              hideAlerts();
+              showDangerAlert('CSV形式のファイルを指定してください。');
+            }
+          }
+        });
+        // 同一ファイル選択時でもchangeイベントが発火するように修正
+        $('input:file').on('click', function() {
+          this.value = '';
+        });
+        var check_nickname = ''
+        // 検証クリック時
+        $('#validate').click(function () {
+          $.blockUI.defaults.css = {
+            padding: 30,
+            margin: 0,
+            width: '30%',
+            top: '40%',
+            left: '35%',
+            textAlign: 'center',
+            color: '#000',
+            border: '1px solid #aaa',
+            backgroundColor: '#fff',
+            cursor: 'wait'
+          };
+
+          $.blockUI({
+            baseZ: 9996, // 現在ヘッダー部分が9995
+            message: '<img src="/assets/pro/customer/custom/img/loader.gif" height="40px" /><p>データに不整合がないかどうか検証しています。しばらくお待ちください。</p>',
+          });
+
+          // upload & validation - server
+          var formdata = new FormData($('#frm_import').get(0))
+
+          $.ajax({
+            url: '/customer_admin/users/import_upload_validation',
+            type: "post",
+            contentType: false,
+            dataType: 'json',
+            cache: false,
+            processData: false,
+            data: formdata
+          }).done(function(data, textStatus, jqXHR){
+
+            hideAlerts();
+            if(data.status == 1)
+            {
+              check_nickname = data.message
+              // OK
+              showSuccessAlert('登録の準備ができました。' + data.count + '人の従業員が一括登録されます。「一括登録」をクリックすると処理が始まります。');
+              $('input[name=key]').val(data.key);
+              setCommand(1);
+            }
+            else
+            {
+              showDangerAlert(data.message);
+            }
+            App.unblockUI();
+
+          }).fail(function(jqXHR, textStatus, errorThrown){
+            hideAlerts();
+            showDangerAlert('サーバエラーが発生しました。');
+            App.unblockUI();
+            console.log(jqXHR);
+          });
+        });
+        function update_users_count()
+        {
+          var data = {
+          };
+    
+          $.ajax({
+            url: '/customer_admin/users/users_count',
+            type: "post",
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            dataType: 'json'
+          }).done(function(data, textStatus, jqXHR){
+            if (data.status == 1) {
+              $('.badge.users.badge-info').html(data.users_count);
+            } else {
+              return false;
+            }
+          }).fail(function(jqXHR, textStatus, errorThrown){
+            console.log(jqXHR);
+          });
+        }
+        // 一括登録クリック時
+        $('#createBulk').click(function () {
+          $.blockUI.defaults.css = {
+            padding: 30,
+            margin: 0,
+            width: '30%',
+            top: '40%',
+            left: '35%',
+            textAlign: 'center',
+            color: '#000',
+            border: '1px solid #aaa',
+            backgroundColor: '#fff',
+            cursor: 'wait'
+          };
+          if (check_nickname == '同じニックネームがあります。') {
+            if (!confirm('既に同じ名前の人がいます。名前の最後に記号を入れるなどすると区別しやすくなります。')) {
+              return false
+            } else {
+              $.blockUI({
+                baseZ: 9996, // 現在ヘッダー部分が9995
+                message: '<img src="/assets/pro/customer/custom/img/loader.gif" height="40px" /><p>従業員を一括登録しています。しばらくお待ちください。処理が完了するまではリロードや画面移動をしないでください。</p>',
+              });
+
+              // upload
+              var formdata = new FormData($('#frm_import').get(0))
+
+              $.ajax({
+                url: '/customer_admin/users/import_store',
+                type: "post",
+                contentType: false,
+                dataType: 'json',
+                cache: false,
+                processData: false,
+                data: formdata
+              }).done(function(data, textStatus, jqXHR){
+
+                App.unblockUI();
+                hideAlerts();
+                if(data.status == 1)
+                {
+                  // OK
+                  showSuccessAlert(data.count + '人の従業員を一括登録しました。');
+                  // Mail send
+                  var mailAlert = $(
+                    '<div class="alert alert-success extra-success">' +
+                      '<button class="close" data-close="alert"></button>' +
+                      '<span>' + toAlertMessage('fa-check', data.count + '人のログイン案内のメールを送信されました。') + '</span>' +
+                    '</div>'
+                  );
+
+                  $('.form .alert-success').after(mailAlert);
+                  mailAlert.slideDown('fast');
+                  setCommand(0);
+                  // sidebar
+                  update_users_count()
+                }
+                else
+                {
+                  showDangerAlert(data.message);
+                }
+              }).fail(function(jqXHR, textStatus, errorThrown){
+                hideAlerts();
+                showDangerAlert('サーバエラーが発生しました。');
+                App.unblockUI();
+              });
+            }
+          }
+          else{
+            $.blockUI({
+              baseZ: 9996, // 現在ヘッダー部分が9995
+              message: '<img src="/assets/pro/customer/custom/img/loader.gif" height="40px" /><p>従業員を一括登録しています。しばらくお待ちください。処理が完了するまではリロードや画面移動をしないでください。</p>',
+            });
+
+            // upload
+            var formdata = new FormData($('#frm_import').get(0))
+
+            $.ajax({
+              url: '/customer_admin/users/import_store',
+              type: "post",
+              contentType: false,
+              dataType: 'json',
+              cache: false,
+              processData: false,
+              data: formdata
+            }).done(function(data, textStatus, jqXHR){
+
+              App.unblockUI();
+              hideAlerts();
+              if(data.status == 1)
+              {
+                // OK
+                showSuccessAlert(data.count + '人の従業員を一括登録しました。');
+                // Mail send
+                var mailAlert = $(
+                  '<div class="alert alert-success extra-success">' +
+                    '<button class="close" data-close="alert"></button>' +
+                    '<span>' + toAlertMessage('fa-check', data.count + '人のログイン案内のメールを送信されました。') + '</span>' +
+                  '</div>'
+                );
+
+                $('.form .alert-success').after(mailAlert);
+                mailAlert.slideDown('fast');
+                setCommand(0);
+                // sidebar
+                update_users_count()
+              }
+              else
+              {
+                showDangerAlert(data.message);
+              }
+            }).fail(function(jqXHR, textStatus, errorThrown){
+              hideAlerts();
+              showDangerAlert('サーバエラーが発生しました。');
+              App.unblockUI();
+            });
+          }
+        });
+      }
+
+      return {
+        //main function to initiate the module
+        init: function () {
+          handle();
+        }
+      };
+    }();
+
+    jQuery(document).ready(function () {
+      UIBlockUI.init();
+    });
+  </script>
+  <script>
+    $(function() {
+      // modal user delete, dismiss/submit
+      $(document).on('click', '.modal-dismiss.delete', function(e) {
+        $('#md_name').html('');
+        $('#md_btn_submit').attr('data-uuid', '');
+        $('#md_btn_submit').attr('data-name', '');
+
+        $('.alert-danger-modal>span').html('');
+        $('.alert-danger-modal').hide('fast');
+        $('#password').val('');
+        $('#password').closest('.form-group').removeClass('has-error');
+
+        e.preventDefault();
+        $.magnificPopup.close();
+      });
+
+      $(document).on('click', '.modal-submit.delete', function(e) {
+        var uuid = $(e.target).attr('data-uuid');
+        var name = $(e.target).attr('data-name');
+        var password = $('#password').val();
+        var data = {
+          password: password,
+          uuid: uuid
+        };
+
+        $.ajax({
+          url: '/api/delete_user',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.status == 1)
+          {
+            // OK
+            $('#datatable-user').DataTable().ajax.reload();
+
+            e.preventDefault();
+            $.magnificPopup.close();
+
+            $('.alert-success>span').html(toAlertMessage('fa-check', '従業員' + name + 'を削除しました。'));
+            $('.alert-success').slideDown('fast');
+
+            // sidebar
+            update_users_count();
+          }
+          else
+          {
+            $('.alert-danger-modal>span').html(toAlertMessage('fa-exclamation-circle', '削除用パスワードが一致しません。'));
+            $('.alert-danger-modal').slideDown('fast');
+            $('#password').closest('.form-group').addClass('has-error');
+
+            return false;
+          }
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+
+          e.preventDefault();
+          $.magnificPopup.close();
+          // reload page
+          window.location.reload();
+        });
+
+      });
+
+    });
+  </script>
+  <% if flash[:flash_message_success] %>
+    <script>
+      var $form = $('form');
+      var $error = $('.alert-danger', $form);
+      var $success = $('.alert-success', $form);
+
+      $success.slideDown('fast');
+      $error.hide();
+
+      $success.children('span').html(toAlertMessage('fa-check', '新しい従業員「<%= session[:name]%>」を登録しました。'));
+      App.scrollTo($success, -200);
+    </script>
+  <% end %>
+<% end %>

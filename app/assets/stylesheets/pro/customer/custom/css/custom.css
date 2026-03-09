@@ -1,0 +1,505 @@
+/*****************************************
+ 管理者サイト向けスタイル
+******************************************/
+
+* {
+	text-transform: none !important;
+}
+
+a.disabled{
+    pointer-events: none;
+}
+
+/* ロゴ画像 */
+
+.logo img {
+	filter: drop-shadow(0 0 0.4rem rgba(43, 46, 46, 0.5));
+}
+
+/* メインコンテンツ領域 */
+
+.main-content {
+	max-width: 1240px;
+	/*min-width: 1024px;*/
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 30px;
+}
+
+
+/* 脳活スタート */
+
+.start-nk {
+	background: url('../img/bg-start-nk.jpg') no-repeat;
+	background-size: 100%;
+	padding-top: 30px !important;
+	padding-bottom: 30px !important;
+}
+
+.start-nk-text {
+	color: white;
+	-moz-text-shadow: 0px 0px 14px rgba(0, 0, 0, 0.49);
+	-webkit-text-shadow: 0px 0px 14px rgba(0, 0, 0, 0.49);
+	-ms-text-shadow: 0px 0px 14px rgba(0, 0, 0, 0.49);
+	text-shadow: 0px 0px 14px rgba(0, 0, 0, 0.49);
+}
+
+
+/* アクションメニュー  */
+
+.disabled-menu,
+.disabled-menu>.fa {
+	border: 0px solid transparent !important;
+	color: #ccc !important;
+	background-color: transparent !important;
+	cursor: default !important;
+	pointer-events: none;
+}
+
+
+/* サイドバーヘディング(新設) */
+
+.page-sidebar .page-sidebar-menu>li.heading>.account-info {
+	margin: 30px 0 10px 0 !important;
+}
+
+.page-sidebar-closed .page-sidebar .page-sidebar-menu.page-sidebar-menu-closed>li.heading>.account-info {
+	display: none;
+}
+
+.page-sidebar .page-sidebar-menu>li.heading>.account-info>.cell-img {
+	width: 40px;
+	border-radius: 50%;
+	margin-right: 5px;
+	float: left;
+}
+
+
+/* チャート */
+
+.chart-wrapper {
+	/*width: 100%;
+	height: 100%;*/
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+
+
+/* 文字系  */
+
+span.text-supplement {
+	font-size: 9pt !important;
+	color: #95a5a6;
+}
+
+.header-helper {
+	color: #9eacb4;
+	font-size: 13px;
+}
+
+.record-header {
+	font-size: 22px;
+	font-weight: bold;
+}
+
+.record-desc {
+	font-size: 14px;
+	color: #899899 !important;
+}
+
+.caption-helper {
+	color: #899899 !important;
+}
+
+.transfer-code {
+	font-family: Cousine, monospace;
+}
+
+
+/* 横並びアイコン + 文字  */
+
+.cell-img {
+	width: 22px;
+	border-radius: 50%;
+	margin-right: 5px;
+	float: left;
+}
+
+.cell-web-icon {
+	font-size: 22px;
+	float: left;
+}
+
+.cell-text {
+	/* margin-left: -9px; */
+	margin-left: 1px;
+	overflow: hidden;
+}
+
+.cell-web-icon-left {
+	margin-top: 3px;
+	padding-left: 5px;
+	font-size: 18px;
+	float: left;
+}
+
+.cell-web-icon-right {
+	margin-top: 3px;
+	padding-left: 5px;
+	font-size: 18px;
+	float: right;
+}
+
+.cell-label-left {
+	margin-top: 3px;
+	padding-left: 5px;
+	margin-right: 10px;
+	float: left;
+}
+
+.header-img {
+	width: 50px;
+	border-radius: 50%;
+	margin-right: 10px;
+	float: left;
+}
+
+.header-text {
+	margin-left: -9px;
+	overflow: hidden;
+}
+
+
+/* 調整中 */
+
+.alert .icon {
+	margin-right: 10px;
+	font-size: 14px;
+	float: left;
+}
+
+.alert .text {
+	font-size: 12px !important;
+	margin-right: 15px;
+	overflow: hidden;
+}
+
+.alert .dev-label {
+	font-size: 11px !important;
+	font-weight: normal !important;
+	margin-right: 5px;
+	float: left;
+}
+
+.alert .dev-text {
+	font-size: 12px !important;
+	overflow: hidden;
+}
+
+.alert-dev {
+	color: #525e64;
+	background-color: #fafafa;
+}
+
+.label-dev {
+	color: #fff;
+	background-color: #EF4836;
+}
+
+.alert>ul>li{
+	margin-bottom: 5px;
+}
+
+.alert>ul>li:last-child{
+	margin-bottom: 0px;
+}
+
+.alert-dev>ul>li{
+	margin-left: 50px;
+	margin-bottom:0;
+	/* margin-bottom: 5px; */
+}
+
+
+/* 名札ステッカー */
+
+.sticker {
+	color: white;
+}
+
+.sticker.blue {
+	background-color: #4C87B9;
+}
+
+.sticker.green {
+	background-color: #3FABA4;
+}
+
+.sticker.red {
+	background-color: #D05454;
+}
+
+.sticker.yellow {
+	background-color: #F3C200;
+}
+
+.sticker.orange {
+	background-color: #E87E04;
+}
+
+.sticker.purple {
+	background-color: #8877A9;
+}
+
+.sticker.grey {
+	background-color: #95A5A6;
+}
+
+.sticker.black {
+	background-color: #2F353B;
+}
+
+
+/* 顧客詳細 */
+
+.check-icon.on {
+	cursor: pointer;
+	font-size: 24px;
+	color: #26c281;
+}
+
+.check-icon.off {
+	cursor: pointer;
+	font-size: 24px;
+	color: #bfbfbf;
+}
+
+
+/* スター */
+
+.star {
+	font-size: 2rem;
+	color: #f2b33d;
+	-webkit-text-stroke-width: 2px;
+	-webkit-text-stroke-color: #7c5c20;
+	padding: 2px;
+}
+
+.star-off {
+	font-size: 2rem;
+	color: white;
+	-webkit-text-stroke-width: 2px;
+	-webkit-text-stroke-color: #999;
+	padding: 2px;
+}
+
+.star-sm {
+	font-size: 1.2rem;
+	color: #f2b33d;
+	-webkit-text-stroke-width: 2px;
+	-webkit-text-stroke-color: #7c5c20;
+	padding: 1px;
+}
+
+.star-off-sm {
+	font-size: 1.2rem;
+	color: white;
+	-webkit-text-stroke-width: 2px;
+	-webkit-text-stroke-color: #999;
+	padding: 1px;
+}
+
+.score {
+	font-size: 1.4rem !important;
+	font-weight: bold;
+	margin-right: 10px;
+}
+
+.score:last-child {
+	margin-right: 0;
+}
+
+
+/* メダル */
+
+.medal p {
+	position: absolute;
+	font-size: 16px !important;
+	font-weight: bold;
+	z-index: 700;
+	width: 52px;
+	height: 52px;
+	top: 15px;
+}
+
+.medal.gold p {
+	color: #7C6D07;
+}
+
+.medal.silver p {
+	color: #7A7A7A;
+}
+
+.medal.bronze p {
+	color: #A47622;
+}
+
+.medal.perticipation p {
+	color: #426DC4;
+}
+
+.medal-caption {
+	position: absolute;
+	font-size: 16px !important;
+	font-weight: bold;
+	z-index: 700;
+	width: 72px;
+	top: 60px !important;
+}
+
+.medal {
+	text-align: center;
+	content: "";
+	width: 52px;
+	height: 52px;
+	margin-bottom: 50px;
+	display: inline-block;
+	position: relative;
+	margin-top: 10px;
+	margin-left: 5px;
+	border-radius: 50px;
+	z-index: 500;
+	box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, .1);
+}
+
+.medal:after {
+	content: "";
+	width: 42px;
+	height: 42px;
+	display: block;
+	top: 4px;
+	left: 4px;
+	position: absolute;
+	border-radius: 50px;
+	z-index: 600;
+}
+
+.medal:before {
+	content: "";
+	width: 50px;
+	height: 50px;
+	display: block;
+	position: absolute;
+	border-radius: 50px;
+	z-index: 500;
+}
+
+.gold {
+	background: linear-gradient(45deg, rgba(242, 215, 12, 1) 0%, rgba(255, 255, 255, 1) 56%, rgba(252, 235, 0, 1) 96%);
+}
+
+.gold:before {
+	background: linear-gradient(45deg, rgba(242, 215, 12, 1) 0%, rgba(255, 255, 255, 1) 56%, rgba(252, 235, 0, 1) 96%);
+	border: 1px solid rgba(242, 215, 12, 1);
+}
+
+.gold:after {
+	background: linear-gradient(45deg, rgba(242, 215, 12, 1) 0%, rgba(255, 255, 255, 1) 56%, rgba(252, 235, 0, 1) 96%);
+	border-top: 1px solid rgba(255, 255, 255, 0.3);
+	border-left: 1px solid rgba(255, 255, 255, 0.3);
+	border-bottom: 1px solid rgba(242, 215, 12, 0.3);
+	border-right: 1px solid rgba(242, 215, 12, 0.3);
+	box-shadow: inset 0px 0px 2px 2px rgba(150, 150, 150, .05);
+}
+
+.silver {
+	background: linear-gradient(45deg, rgba(160, 160, 160, 1) 0%, rgba(232, 232, 232, 1) 56%);
+}
+
+.silver:before {
+	background: linear-gradient(45deg, rgba(181, 181, 181, 1) 0%, rgba(252, 252, 252, 1) 56%, rgba(232, 232, 232, 1) 96%);
+	border: 1px solid rgba(181, 181, 181, 1);
+}
+
+.silver:after {
+	background: linear-gradient(45deg, rgba(181, 181, 181, 1) 0%, rgba(252, 252, 252, 1) 56%, rgba(232, 232, 232, 1) 96%);
+	border-top: 1px solid rgba(255, 255, 255, 0.3);
+	border-left: 1px solid rgba(255, 255, 255, 0.3);
+	border-bottom: 1px solid rgba(160, 160, 160, 0.3);
+	border-right: 1px solid rgba(160, 160, 160, 0.5);
+	box-shadow: inset 0px 0px 2px 2px rgba(150, 150, 150, .05);
+}
+
+.bronze {
+	background: linear-gradient(45deg, rgba(223, 182, 103, 1) 0%, rgba(249, 243, 232, 1) 56%, rgba(231, 192, 116, 1) 96%);
+}
+
+.bronze:before {
+	background: linear-gradient(135deg, #d19c35 0%, #f7e6c5 50%, #e8b558 100%);
+	border: 1px solid #e6b86a;
+}
+
+.bronze:after {
+	background: linear-gradient(45deg, rgba(223, 182, 103, 1) 0%, rgba(249, 243, 232, 1) 56%, rgba(231, 192, 116, 1) 96%);
+	border-top: 1px solid rgba(255, 255, 255, 0.3);
+	border-left: 1px solid rgba(255, 255, 255, 0.3);
+	border-bottom: 1px solid rgba(209, 156, 53, 0.3);
+	border-right: 1px solid rgba(209, 156, 53, 0.5);
+	box-shadow: inset 0px 0px 2px 2px rgba(153, 106, 26, .05);
+}
+
+.perticipation {
+	/*background: linear-gradient(45deg, #E0EBF9 0%, rgba(249, 243, 232, 1) 56%, #E0EBF9 96%);*/
+	background: #E0EBF9;
+}
+
+.perticipation:before {
+	/*background: linear-gradient(135deg, #B6CFF1 0%, #f7e6c5 50%, #B6CFF1 100%);*/
+	background: #E0EBF9;
+	border: 1px solid #A0C1ED;
+}
+
+.perticipation:after {
+	/*background: linear-gradient(45deg, #A0C1ED 0%, rgba(249, 243, 232, 1) 56%, #A0C1ED 96%);*/
+	background: #E0EBF9;
+	border-top: 1px solid rgba(255, 255, 255, 0.3);
+	border-left: 1px solid rgba(255, 255, 255, 0.3);
+	border-bottom: 1px solid rgba(117, 166, 228, 0.3);
+	border-right: 1px solid rgba(160, 193, 237, 0.5);
+	box-shadow: inset 0px 0px 2px 2px rgba(153, 106, 26, .05);
+}
+
+/* for DataTables */
+
+.sort-target-value {
+	display: none;
+}
+
+/* アイコン */
+
+.icon-pentagon {
+	margin-left: -18px;
+	width: 100px;
+	height: 100px;
+	background: url('../img/pentagon.svg');
+	background-size: 100%;
+}
+
+/* アニメーション */
+
+.animated.login {
+	-webkit-animation-duration: 1s;
+	animation-duration: 1s;
+	/* -webkit-animation-duration: 4s;
+	animation-delay:4s; */
+	-webkit-animation-iteration-count: 1;
+	animation-iteration-count: 1;
+}
+
+/* バッチ更新日時 */
+
+.batch-execute-date {
+	float: right;
+	margin-top: 15px;
+	color: black !important;
+}

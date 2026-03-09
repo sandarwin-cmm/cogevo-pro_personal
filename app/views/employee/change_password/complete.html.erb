@@ -1,0 +1,26 @@
+<% content_for :title do %>パスワードを変更<% end %>
+
+<% content_for :description do %>パスワードを変更<% end %>
+
+<%= render "layouts/provider/employee/login/style" %>
+
+<%= render "layouts/provider/employee/head_plain", page: 'login', child: 'employee_change_password_complete' %>
+
+<% content_for :class do %>login page-footer-fixed page-md  app-root<% end %>
+
+<% content_for :content do %>
+  <div class="content">
+    <h3 class="form-title">パスワードを変更しました</h3>
+    <div class="form-icon animated login flipInY"><i class="fa fa-check-circle font-green-jungle"></i></div>
+      <p class="form-desc">次回から新しいパスワードで従業員向けサイトへログインできます。</p>
+    <div class="form-actions">
+      <div class="form-group text-center">
+          <a href="/login" class="btn btn-primary">次の画面へ移動</a>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<%= render "layouts/provider/employee/script" %>
+
+<%= render "layouts/provider/employee/body_plain", page: 'password_reset_complete', logolink: true %>

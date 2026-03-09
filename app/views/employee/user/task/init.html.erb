@@ -1,0 +1,33 @@
+<% content_for :content do %>
+  <input type="hidden" name="finished_id" value="<%= @finished_id%>">
+<% end %>
+
+<% content_for :scripts do %>
+  <%= render "layouts/script" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+  <script>
+    $(function(){
+      var finished_id = $("input[name='finished_id']").val();
+      var course_type = "provider";
+      var task_id = "";
+      var current_provider_employee_token = "<%= session[:provider_employee_token] %>";
+
+      // Call the same API your click handler uses
+      $.ajax({
+          url: '/user/task_api/task_init',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify({ course_type: course_type, task_id: task_id , token: current_provider_employee_token, finished: finished_id }),
+          dataType: 'json'
+      }).done(function(data){
+        if(data.info.key){
+          location.href = "/contents/task_" + data.info.tcode + "/task_" + data.info.tcode + ".html?key=" + data.info.key;
+        }
+      }).fail(function(err){
+        console.error("Task init failed", err);
+      });
+    });
+  </script>
+<% end %>

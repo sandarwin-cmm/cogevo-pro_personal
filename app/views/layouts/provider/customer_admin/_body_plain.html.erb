@@ -1,0 +1,46 @@
+<% content_for :body do %>
+  <body class="<%= yield :class %>">
+    <!-- BEGIN LOGO -->
+    <div class="logo">
+    </div>
+    <!-- END LOGO -->
+    <!-- BEGIN CONTENT -->
+    <main class="main-content">
+      <%= yield :content %>
+    </main>
+    <!-- END CONTENT -->
+    <!-- BEGIN FOOTER -->
+    <div class="page-footer">
+      <div class="" style="text-align: center; color: #c9dae9;">Copyright © 2016-2018 Total Brain Care CO., LTD. & LEDEX Corporation All Rights Reserved.</div>
+      <div class="page-footer-link">
+        <% unless ['adminlogin', 'reminder', 'reminder_complete', 'password_reset', 'password_reset_complete'].include?(page) %>
+        <% end %>
+      </div>
+      <div class="scroll-to-top">
+        <i class="icon-arrow-up"></i>
+      </div>
+    </div>
+    <!-- END FOOTER -->
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/bootstrap/js/bootstrap.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/js.cookie.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/jquery.validate.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/additional-methods.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/localization/messages_ja.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/global/scripts/app.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/layouts/layout/scripts/layout.min.js" %>
+    <%= javascript_include_tag "/assets/pro/customer/layouts/global/scripts/quick-sidebar.min.js" %>
+    <script>
+      $.ajaxSetup({
+        headers: {
+          'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+      });
+    </script>
+    <!-- BEGIN CUSTOM JS -->
+    <%= yield :scripts %>
+    <!-- END CUSTOM JS -->
+    <%= yield :page_scripts %>
+  </body>
+<% end %>

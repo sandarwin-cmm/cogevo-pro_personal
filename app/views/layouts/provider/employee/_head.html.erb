@@ -1,0 +1,49 @@
+<% content_for :head do %>
+  <meta charset="utf-8" />
+  <title><%= yield :title %>｜CogEvoプロバイダ健康アプリ</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="<%= yield :description %>｜CogEvoプロバイダ健康アプリ" name="description" />
+  <meta content="" name="author" />
+  <meta name="robots" content="noindex, nofollow">
+  <%= csrf_meta_tags %>
+  <%= yield :manifest %>
+  <%= stylesheet_link_tag "https://fonts.googleapis.com/css?family=Open+Sans:400,700" %>
+  <%= stylesheet_link_tag "https://fonts.googleapis.com/css?family=Cousine:400,700" %>
+  <%= stylesheet_link_tag "/assets/pro/user/global/plugins/bootstrap/css/bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/global/plugins/select2/css/select2.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/global/plugins/select2/css/select2-bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/global/css/components-md.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/global/css/plugins-md.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/layouts/layout/css/layout.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/layouts/layout/css/themes/blue.min.css" %>
+  <!-- BEGIN CUSTOM CSS -->
+  <%= yield :styles %>
+  <!-- END CUSTOM CSS -->
+  <style>
+    .dataTables_wrapper .dataTables_processing {
+      width: 400px !important;
+      margin-left: -200px !important;
+    }
+    .form-group > label {
+      font-weight: 600;
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .form-control.textarea {
+      line-height: 1.3;
+      margin-top: 5px;
+    }
+    .md-radio,
+    .md-checkbox {
+      display: flex;
+      align-items: center;
+      margin: 5px 10px 5px 0;
+    }
+    .survey-btn {
+      margin-top: 30px;
+      margin-bottom: 20px;
+    }
+  </style>
+<% end %>

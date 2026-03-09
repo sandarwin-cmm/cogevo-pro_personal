@@ -1,0 +1,84 @@
+/*****************************************
+ Boostrap 4 Override
+******************************************/
+
+/* 
+	Container
+ */
+.container-fluid {
+	/* background-color: #2466D1; */
+	padding: 0;
+}
+
+
+/* 
+	Button
+ */
+.btn-primary {
+	background-color: #2466D1 !important;
+	border-color: #2466D1 !important;
+}
+
+.btn-primary:active {
+	background-color: #2466D1;
+	border-color: #2466D1;
+}
+
+.btn-primary:hover {
+	background-color: #4E7FCE;
+	border-color: #4E7FCE;
+}
+
+.btn-primary:focus {
+	background-color: #2466D1;
+	border-color: #2466D1;
+}
+
+.btn-toggle {
+	background-color: white;
+	border-color: #2466D1;
+	color: #2466D1;
+}
+
+.btn-toggle.active {
+	background-color: #2466D1;
+	border-color: #2466D1;
+	color: white;
+}
+
+.btn-group.dropright a {
+	cursor: pointer !important;
+}
+
+/* 
+	Text
+*/
+.text-primary {
+	color: #2466D1 !important;
+	font-size: unset;
+}
+
+.text-success {
+	color: #009678 !important;
+	font-size: unset;
+}
+
+.text-danger {
+	color: #E02753 !important;
+	font-size: unset;
+}
+
+/* 
+	Border
+*/
+
+.border-primary {
+	border-color: #2466D1 !important;
+}
+
+/* 
+	Badge
+ */
+.badge {
+	font-weight: 400 !important;
+}

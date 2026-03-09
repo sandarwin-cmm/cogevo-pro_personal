@@ -1,0 +1,223 @@
+<% content_for :navbar do %>
+  <div class="page-header navbar navbar-fixed-top">
+    <!-- BEGIN HEADER INNER -->
+    <div class="page-header-inner ">
+      <!-- BEGIN LOGO -->
+      <div class="page-logo">
+        <% unless current_personal_user["bm_account"] %>
+          <a href="/task">
+            <img src="<%= current_personal_user["logo_image"] %>" height="25px" alt="logo" class="logo-default" />
+          </a>
+        <% else %>
+          <img src="<%= current_personal_user["logo_image"] %>" height="25px" alt="logo" class="logo-default" />
+        <% end %>
+      </div>
+      <!-- END LOGO -->
+      <% unless current_personal_user["bm_account"] %>
+        <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+        <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+          <span></span>
+        </a>
+      <% end %>
+      <!-- END RESPONSIVE MENU TOGGLER -->
+      <!-- BEGIN TOP NAVIGATION MENU -->
+      <div class="top-menu">
+        <% if current_personal_user["bm_account"] %>
+          <ul class="nav navbar-nav pull-right">
+            <li class="dropdown dropdown-user">
+              <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                <!-- TODO -->
+                <img alt="" class="img-circle" src="<%= current_personal_user["icon_image"] %>" width="30px" height="30px" />
+                <!-- TODO -->
+                <span class="username username-hide-on-mobile"> <%= current_personal_user["name"] %> </span>
+                <i class="fa fa-angle-down"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-default">
+                <li>
+                  <a class="btn_logout" href="#"><i class="fa fa-sign-out"></i> ログアウト </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        <% else %>
+          <ul class="nav navbar-nav pull-right">
+            <% unless session[:CGEV_APP_LOGIN_STATUS] %>
+              <% unless current_personal_user["biz_coupon_code"] %>
+                <!-- BEGIN NOTIFICATION DROPDOWN -->
+                <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+                  <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                    <!--<i class="icon-bell"></i>-->
+                    <i class="fa fa-bell"></i>
+                    <!--<span class="badge badge-danger"> {{ count(Auth::user()->notifications()) }} </span>-->
+                    <span class="badge badge-danger"> <%= current_personal_user["notification_count"] %> </span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li class="external">
+                      <span> <%= current_personal_user["notification_count"] %> 件の通知</span>
+                      <a href="javascript:;" class="btn_notify_confirmed" data-datetime="<%= Time.zone.now.strftime("%Y%m%d%H%M%S")%>" style="font-size:14px !important;padding-top: 6px !important;">すべて既読にする</a>
+                    </li>
+                    <% if current_personal_user["notification_count"] == 0 %>
+                      <li>
+                        <ul class="dropdown-menu-list scroller" style="height: 100%;" data-handle-color="#637283">
+                          <li>
+                            <a href="javascript:;">
+                              <span class="details"><span class="nk-blue"><i class="fa fa-info-circle"></i></span>新しいお知らせはありません。</span>
+                            </a>
+                          </li>
+                        </ul>
+                      </li>
+                    <% else %>
+                      <li>
+                        <ul class="dropdown-menu-list scroller" style="height: 100%;" data-handle-color="#637283">
+                          <% if current_personal_user["notifications"] %>
+                            <% current_personal_user["notifications"].each do |noti| %>
+                              <li>
+                                <a href="javascript:;">
+                                  <div class="notification-container">
+                                    <% if noti['type'] == 1 %>
+                                      <div class="box icon nk-color blue-aa"><i class="fa fa-info-circle"></i></span> </div>
+                                    <% else %>
+                                      <div class="box icon nk-color red-aa"><i class="fa fa-warning"></i></span> </div>
+                                    <% end %>
+                                    <div class="box message"><%= noti['message'] %></div>
+                                    <div class="box time"><%= Common.ago_time_stamp(noti['created_at']) %></div>
+                                  </div>
+                                </a>
+                              </li>
+                            <% end %>
+                          <% end %>
+                        </ul>
+                      </li>
+                    <% end %>
+                  </ul>
+                </li>
+                <!-- END NOTIFICATION DROPDOWN -->
+              <% end %>
+            <% end %>
+            <!-- BEGIN RECORD DROPDOWN -->
+            <li class="dropdown dropdown-language pc-menu">
+              <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="false">
+                <i class="fa fa-bar-chart"></i><span class="langname"> 記録 </span>
+                <i class="fa fa-angle-down"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-default">
+                <li> <a href="/task/record"><i class="fa fa-bar-chart"></i> 記録 </a> </li>
+                <li> <a href="/task/record_detail"><i class="fa fa-trophy"></i> 詳しい記録 </a> </li>
+              </ul>
+            </li>
+            <!-- END RECORD DROPDOWN -->
+            <% unless current_personal_user["api_account"] %>
+              <!-- BEGIN SETTINGS DROPDOWN -->
+              <li class="dropdown dropdown-language pc-menu">
+                <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="false">
+                  <i class="fa fa-gear"></i><span class="langname"> 設定 </span>
+                  <i class="fa fa-angle-down"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-default">
+                  <% if current_personal_user["bl_account"] %>
+                    <% if current_personal_user["bl_task_menu"] == 2 %>
+                      <li><a href="/settings/task"><i class="fa fa-flag"></i> タスク設定 </a></li>
+                    <% end %>
+                    <li><a href="/settings/design"><i class="fa fa-desktop"></i> 画面デザイン </a></li>
+                  <% else %>
+                    <% if current_personal_user["biz_coupon_code"] %>
+                      <% if current_personal_user["valid_user"] %>
+                        <li><a href="/settings/task"><i class="fa fa-flag"></i> タスク設定 </a></li>
+                        <li><a href="/settings/design"><i class="fa fa-desktop"></i> 画面デザイン </a></li>
+                      <% end %>
+                    <% else %>
+                      <li><a href="/settings/supporter"><i class="fa fa-users"></i> サポーター管理 </a></li>
+                      <% unless session[:CGEV_APP_LOGIN_STATUS] %>
+                        <li class="divider"> </li>
+                        <li><a href="/settings/payment_history"><i class="fa fa-yen"></i> 支払履歴 </a></li>
+                        <% unless current_personal_user["withdrawal_user"] %>
+                          <li><a href="/settings/payment_setting"><i class="fa fa-credit-card"></i> 支払方法変更 </a></li>
+                          <li><a href="/settings/coupon"><i class="fa fa-barcode"></i> 共通コード管理 </a></li>
+                        <% end %>
+                      <% end %>
+                      <% if current_personal_user["valid_user"] %>
+                        <li class="divider"></li>
+                        <li><a href="/settings/task"><i class="fa fa-flag"></i> タスク設定 </a></li>
+                        <li><a href="/settings/design"><i class="fa fa-desktop"></i> 画面デザイン </a></li>
+                      <% end %>
+                    <% end %>
+                  <% end %>
+                </ul>
+              </li>
+              <!-- END SETTINGS DROPDOWN -->
+            <% else %>
+              <!-- BEGIN SETTINGS DROPDOWN -->
+              <li class="dropdown dropdown-language pc-menu">
+                <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="false">
+                  <i class="fa fa-gear"></i><span class="langname"> 設定 </span>
+                  <i class="fa fa-angle-down"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-default">
+                  <% unless session[:CGEV_APP_LOGIN_STATUS] %>
+                    <li><a href="/settings/payment_history"><i class="fa fa-yen"></i> 支払履歴 </a></li>
+                    <% unless current_personal_user["withdrawal_user"] %>
+                      <li><a href="/settings/payment_setting"><i class="fa fa-credit-card"></i> 支払方法変更 </a></li>
+                    <% end %>
+                  <% end %>
+                  <% if current_personal_user["valid_user"] %>
+                    <% if current_personal_user["api_account_paid"] %>
+                    <!-- {{-- 有料会員の場合のみ --}} -->
+                      <li class="divider"> </li>
+                      <li><a href="/settings/task"><i class="fa fa-flag"></i> タスク設定 </a></li>
+                    <% end %>
+                  <% end %>
+                </ul>
+              </li>
+              <!-- END SETTINGS DROPDOWN -->
+            <% end %>
+            <% unless current_personal_user["biz_coupon_code"] && current_personal_user["api_account"]%>
+              <% if current_personal_user["bl_account"] %>
+              <!-- BEGIN HELP DROPDOWN -->
+                <li class="dropdown dropdown-language pc-menu">
+                  <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="false">
+                    <i class="fa fa-question-circle"></i><span class="langname"> サポート </span>
+                    <i class="fa fa-angle-down"></i>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-default">
+                    <li><a href="/support/faq">よくある質問 </a></li>
+                  </ul>
+                </li>
+              <!-- END HELP DROPDOWN -->
+              <% else %>
+              <!-- BEGIN HELP DROPDOWN -->
+                <li class="dropdown dropdown-language pc-menu">
+                  <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" aria-expanded="false">
+                    <i class="fa fa-question-circle"></i><span class="langname"> サポート </span>
+                    <i class="fa fa-angle-down"></i>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-default">
+                    <li><a href="/support/faq">よくある質問 </a></li>
+                    <li class="divider"> </li>
+                    <li><a href="/support/contact"> お問い合わせ </a></li>
+                  </ul>
+                </li>
+              <!-- END HELP DROPDOWN -->
+              <% end %>
+            <% end %>
+            <!-- BEGIN USER DROPDOWN -->
+            <li class="dropdown dropdown-user">
+              <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+                <img alt="" class="img-circle" src="<%= current_personal_user["icon_image"] %>" width="30px" height="30px" />
+                <span class="username username-hide-on-mobile"> <%= current_personal_user["name"] %> </span>
+                <i class="fa fa-angle-down"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-default">
+                <li><a href="/account"><i class="fa fa-user"></i> プロフィール</a></li>
+                <li class="divider"> </li>
+                <li><a class="btn_logout" href="#"><i class="fa fa-sign-out"></i> ログアウト </a></li>
+              </ul>
+            </li>
+            <!-- END USER DROPDOWN -->
+          </ul>
+        <% end %>
+      </div>
+      <!-- END TOP NAVIGATION MENU -->
+    </div>
+    <!-- END HEADER INNER -->
+  </div>
+<% end %>

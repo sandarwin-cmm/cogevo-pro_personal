@@ -1,0 +1,14 @@
+@charset "utf-8";
+
+div.desc_background { background: #777F84; }
+p.p_description_guide { font-size: 20px; color: #fff; box-sizing: border-box; -moz-box-sizing: border-box; }
+p#p_descguide_toclose { display: block; width: 100%; height: 40px; margin-top: 10px; text-align: right; padding-right: 30px; }
+img#img_descriptionimage { display: block; width: 960px; height: 540px; margin: 0 auto 0; box-shadow: 2px 2px 8px #333; }
+
+a#a_desc_bt_closedescription { width: 400px; height: 80px; margin: 50px auto 0; font-size: 42px; line-height: 80px; border-radius: 40px; color: #fff; background-color: #333; border: 3px solid #fff; }
+a#a_desc_bt_prev, a#a_desc_bt_next { width: 200px; height: 50px; color: #fff; background-color: #333; border: 3px solid #fff; line-height: 50px; border-radius: 25px; font-size: 22px; position: absolute; }
+a#a_desc_bt_prev { border-bottom-right-radius: 0; border-top-right-radius: 0; top: 670px; left: 30px; display: none; }
+a#a_desc_bt_next { border-bottom-left-radius: 0; border-top-left-radius: 0; top: 670px; left: 794px; display: none; }
+p#p_descguide_tonext { position: absolute; width: 100%; position: absolute; top: 635px; padding-right: 30px; text-align: right; display: none; }
+
+.lang_en a#a_desc_bt_closedescription { font-size: 34px; }

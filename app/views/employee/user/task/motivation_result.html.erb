@@ -1,0 +1,134 @@
+<% content_for :title do %><%= t 'messages.Today Results' %><% end %>
+
+<% content_for :description do %><%= t 'messages.Today Results' %><% end %>
+
+<% content_for :styles do %>
+  <%= render "layouts/provider/employee/style" %>
+  <style>
+      .next-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .intro {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        font-size: 10px !important;
+        margin-bottom: 12px;
+      }
+      .content {
+        background-color: white;
+        margin: auto auto 10px auto;
+        padding: 20px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      @media (max-width: 480px) {
+        .record-heading {
+          display: flex;
+          justify-content: start;
+          align-items: start;
+        }
+        .user-header {
+          display: flex;
+          flex-direction: column;
+          justify-content: start;
+        }
+        
+      }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/employee/head" %>
+
+<% content_for :searchbox do %>
+<% end %>
+
+<% content_for :body_class do %>
+  page-header-fixed page-sidebar-closed-hide-logo page-content-white page-full-width page-md app-root
+<% end %>
+
+<% content_for :content do %>
+  <!-- BEGIN CONTENT -->
+<div class="content animsition">
+<!-- BEGIN MOBILE WARNING -->
+
+  <!-- END MOBILE WARNING -->
+  <!-- BEGIN PAGE -->
+  <section class="a4page" style="margin-top: 20px;">
+    <div class="portlet light bordered">
+      <div class="portlet-body" style="margin-top: 0;">
+        <div class="row record-heading" style="margin:10px 0px 30px;">
+          <img alt="" class="header-img" src="<%= @result['icon_image'] %>" />
+          <div class="user-header">
+            <span class="caption-subject header-text bold"><%= t 'messages.〇s results for today', name: @result['name'] %>
+            </span>
+            <span class="score pull-right"><%= t 'messages.Time and date of the result' %>: <%= @result['played_at'] %>
+            </span>
+          </div>
+        </div>
+        <div class="intro">
+          <span><%= t 'messages.Introduction' %>
+          </span>
+        </div>
+        <div class="row">
+          <!-- BEGIN MOTIVATION CHART -->
+          <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+              <div class="caption">
+                <span class="caption-subject"><%= t "messages.Motivation today's practice" %>
+                </span>
+              </div>
+            </div>
+            <div class="portlet-body" style="display: flex; justify-content: center;"><%= image_tag @result['png'], alt: 'motivation keep, up or down' %>
+            </div>
+          </div>
+          <!-- END MOTIVATION CHART -->
+          <!-- BEGIN COMMENT -->
+          <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+              <div class="caption">
+                <span class="caption-subject"><%= t 'messages.Motivation Comments' %>
+                </span>
+              </div>
+            </div>
+            <div class="portlet-body" style="text-align: center;">
+              <div><%= @result['comment'] %>
+              </div>
+            </div>
+          </div>
+          <!-- END COMMENT -->
+        </div>
+        <div class="next-button">
+          <a href="/dashboard"
+            class="btn blue btn-circle btn-panel-title btn-navigation no-print animsition-link"
+            data-placement="bottom"
+            data-original-title=" <%= t 'messages.Look at your records so far' %>">
+            <span>
+              <i class="fa fa-chevron-left"></i><%= t 'messages.Return to dashboard' %>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END PAGE -->
+  <div class="footer mobile-menu no-print" style="margin-bottom:10px;display:none;">
+    <a type="button" class="btn yellow-gold btn-block animsition-link" href="/customer/user/task">
+      <i class="fa fa-home"></i><%= t 'messages.Return to the top page' %>
+    </a>
+  </div>
+</div>
+  <!-- END CONTENT BODY -->
+<% end %>
+<% content_for :scripts do %>
+  <%= render "layouts/provider/employee/script" %>
+<% end %>
+<% content_for :page_scripts do %>
+  <script>
+  </script>
+<% end %>

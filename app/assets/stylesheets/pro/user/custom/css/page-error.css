@@ -1,0 +1,77 @@
+/* error page */
+
+.error-page {
+  overflow: hidden;
+  text-align: center;
+  background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+}
+
+
+/* error logo */
+
+.error-page .logo {
+  margin: 0 auto;
+  margin-top: 40px;
+  padding: 15px;
+  text-align: center;
+}
+
+
+/* content */
+
+.error-page .content {
+  width: 600px;
+  margin: auto auto 10px auto;
+  padding: 30px 30px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.error-page .status-code {
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  letter-spacing: -5px;
+  line-height: 128px !important;
+  font-size: 128px !important;
+  font-weight: 400;
+  padding: 10px;
+}
+
+.error-page .status-desc {
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.75) !important;
+  line-height: 24px !important;
+  font-size: 24px !important;
+  font-weight: 400;
+  padding: 10px;
+}
+
+.error-page .error-title {
+  text-align: center;
+  font-weight: bold;
+}
+
+.error-page .error-details {
+  text-align: left;
+}
+
+.btn {
+  margin: 10px 0;
+}
+
+
+/* responsive */
+
+@media (max-width: 480px) {
+  .error-page .content {
+    width: 320px;
+  }
+  .error-page .logo img {
+    height: 50px !important;
+  }
+}

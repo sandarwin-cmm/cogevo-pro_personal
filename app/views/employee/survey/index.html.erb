@@ -1,0 +1,301 @@
+<% content_for :title do %><%= t 'messages.Employee Survey' %><% end %>
+
+<% content_for :description do %><%= t 'messages.Employee Survey' %><% end %>
+
+<% content_for :styles do %>
+  <%= render "layouts/provider/employee/style" %>
+  <style>
+    .page-header.navbar .couser-logo {
+    	margin: 7px 20px 0 0;
+    	width: 40%;
+    }
+    .couser-logo-default{
+    	width: 	100%;
+    	height: 30px;
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/employee/head" %>
+
+<% content_for :body_class do %>
+  page-sidebar-closed-hide-logo page-content-white page-full-width page-md
+<% end %>
+
+<% content_for :content do %>
+  <div class="general page-md">
+    <div class="content animsition">
+      <div class="container-fluid">
+        <!-- BEGIN FORM -->
+        <form id="survey" method="post" action="" enctype="multipart/form-data">
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+          <input type="hidden" name="customer_id" value="<%= @surveys['customer_id']%>">
+          <input type="hidden" name="user_id" value="<%= @surveys['user_id']%>">
+          <input type="hidden" name="survey_id" value="<%= @surveys['survey']['id']%>">
+          <div class="title-item" style="word-break: break-word;">
+            <h1 class="text-center nk-color blue-aa"> <%= @surveys['survey']['title'] %></h1>
+          </div>
+          <hr style="border: 1px solid #00CDAF; margin-top: 5px; margin-bottom: 30px;">
+          <h4 class="nk-color" style="white-space: pre-wrap; word-break: break-word; margin-bottom: 30px; font-size: 18px; font-weight: 400;"><%= @surveys['survey']['description'] %></h4>
+          <div class="form-body">
+            <div class="row">
+              <% @surveys['survey_questions'].each do |question| %>
+                <% if question['s_question']['question_type'] == 1 %>
+                  <div class="col-md-12">
+                    <div class="form-group form-md-line-input form-md-floating-label tooltips" data-container="#jplife-register" data-placement="bottom"
+                  data-original-title="" >
+                      <div class="input-icon right">
+                        <label for="question_<%= question['s_question']['id'] %>"><%= question['s_question']['question'] %>（<%= question['s_question']['answer_length'] %> 字以下）<% if question['s_question']['is_required'] %><span class="required">*</span><% end %></label><br>
+                        <textarea id="question_<%= question['s_question']['id'] %>" name="free_input_<%= question['s_question']['id'] %>" rows="3"  maxlength="<%= question['s_question']['answer_length'] %>" class='text-left form-control textarea input-g' <% if question['s_question']['is_required'] == true %> required <% end %> value=""></textarea>
+                      </div>
+                    </div>
+                  </div>
+                <% elsif question['s_question']['question_type'] == 2 %>
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label><%= question['s_question']['question'] %>
+                        <% if question['s_question']['is_required'] %><span class="required">*</span>
+                        <% end %>
+                      </label>
+                      <div class="md-radio-inline">
+                        <div class="md-radio">
+                          <input type="radio" id="question-yes-<%= question['s_question']['id'] %>" name="yes_no_<%= question['s_question']['id'] %>" value="1" class="md-radiobtn"
+                            <% if question['s_question']['is_required'] %> required <% end %>>
+                          <label for="question-yes-<%= question['s_question']['id'] %>">
+                            <span class="inc"></span>
+                            <span class="check"></span>
+                            <span class="box"></span> はい
+                          </label>
+                        </div>
+                        <div class="md-radio">
+                          <input type="radio" id="question-no-<%= question['s_question']['id'] %>" name="yes_no_<%= question['s_question']['id'] %>" value="0" class="md-radiobtn"
+                            <% if question['s_question']['is_required'] %> required <% end %>>
+                          <label for="question-no-<%= question['s_question']['id'] %>">
+                            <span class="inc"></span>
+                            <span class="check"></span>
+                            <span class="box"></span> いいえ
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% elsif question['s_question']['question_type'] == 3 %>
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label><%= question['s_question']['question'] %><% if question['s_question']['is_required'] %><span class="required">*</span><% end %></label>
+                      <div class="md-radio-inline">
+                        <% question['s_question_choices'].each do |choice| %>
+                          <div class="md-radio">
+                            <input type="radio" id="choice-<%= choice['id'] %>" name="single_choice_<%= question['s_question']['id'] %>" value="<%= choice['id'] %>" class="md-radiobtn" <% if question['s_question']['is_required'] == true %> required <% end %>>
+                            <label for="choice-<%= choice['id'] %>">
+                              <span class="inc"></span>
+                              <span class="check"></span>
+                              <span class="box"></span> <%= choice['title'] %>
+                            </label>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                <% elsif question['s_question']['question_type'] == 4 %>
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label><%= question['s_question']['question'] %><% if question['s_question']['is_required'] %><span class="required">*</span><% end %></label>
+                      <div class=" md-checkbox-inline">
+                        <% question['s_question_choices'].each do |choice| %>
+                          <div class="md-checkbox">
+                            <input type="checkbox" name="multiple_choice_<%= question['s_question']['id'] %>" id="choice-<%= choice['id'] %>" class="md-check" value="<%= choice['id'] %>" <% if question['s_question']['is_required'] == true %> required <% end %>>
+                            <label for="choice-<%= choice['id'] %>">
+                              <span class="inc"></span>
+                              <span class="check"></span>
+                              <span class="box"></span> <%= choice['title'] %>
+                            </label>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+            <div class="text-center">
+              <button class="btn btn-primary btn-lg survey-btn" id="submitBtn" type='submit' style=""><%= t 'messages.Send Survey Answers' %>
+              </button>
+            </div>
+          </div>
+        </form>
+        <!-- END FORM -->
+      </div>
+    </div>
+    <!-- BEGIN FOOTER -->
+    <!-- END FOOTER -->
+    <%= content_for :scripts do %>
+      <%= render "layouts/provider/employee/script" %>
+    <% end %>
+    <% content_for :page_scripts do %>
+      <script>
+        $.ajaxSetup({
+          headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          }
+          });
+      </script>
+      <script>
+        $(function() {
+          var FormValidation = function () {
+
+            var handleForm = function () {
+
+              var $form = $('form');
+              var $error = $('.alert-danger', $form);
+              var $success = $('.alert-success', $form);
+
+              $form.validate({
+                errorElement: 'span', //default input error message container
+                errorClass: 'help-block', // default input error message class
+                focusInvalid: false, // do not focus the last invalid input
+                rules: {
+                  age: {
+                    required: true,
+                  }
+                },
+
+                // display error alert on form submit
+                invalidHandler: function (event, validator) {
+                  $error.children('span').html(toAlertMessage('fa-exclamation-circle', '<%= t 'messages.Please correct the errors in the sections underlined in red' %>'));
+                  $success.hide();
+                  $error.slideDown('fast');
+                  App.scrollTo($error, -200);
+                },
+
+                // hightlight error inputs
+                highlight: function (element) {
+                  // set error class to the control group
+                  $(element).closest('.form-group').addClass('has-error');
+                },
+
+                success: function (label) {
+                  label.closest('.form-group').removeClass('has-error');
+                  label.remove();
+                },
+
+                errorPlacement: function (error, element) {
+                  if (element.is(':checkbox')) {
+                    error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+                  } else if (element.is(':radio')) {
+                    error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+                  } else {
+                    error.insertAfter(element); // for other inputs, just perform default behavior
+                  }
+                },
+
+                submitHandler: function (form) {
+                  $error.hide();
+
+                  // build FormData
+                  var formData = new FormData(form);
+                  var formValues = {};
+                  for (var [key, value] of formData.entries()) {
+                    if (key.indexOf('multiple_choice') !== -1) {
+                      if (!formValues[key]) {
+                        formValues[key] = [];
+                      }
+                      formValues[key].push(value);
+                    } else {
+                      formValues[key] = value;
+                    }
+                  }
+
+                  // send via AJAX
+                  $.ajax({
+                    url: '/survey/send_answers',
+                    type: 'post',
+                    contentType: 'application/json',
+                    data: JSON.stringify(formValues),
+                    dataType: 'json',
+                  }).done(function(data) {
+                    if (data.status == 'success') {
+                      window.location.replace('/survey/complete?finished=' + data.id);
+                    }
+                  });
+                }
+              });
+            }
+
+            return {
+              //main function to initiate the module
+              init: function () {
+                handleForm();
+              }
+            };
+          }();
+
+          jQuery(document).ready(function () {
+            FormValidation.init();
+          });
+
+          var BulkOperationSelect2 = function () {
+
+            var handleBulkOperation = function () {
+            }
+
+            return {
+              //main function to initiate the module
+              init: function () {
+                handleBulkOperation();
+              }
+            };
+
+          }();
+
+          if (App.isAngularJsApp() === false) {
+            jQuery(document).ready(function () {
+              BulkOperationSelect2.init();
+            });
+          }
+        });
+
+        $(document).ready(function() {
+          // Enable or disable the submit button on form_load
+          checkRequiredFields();
+
+          // Function to check if all required fields are filled
+          function checkRequiredFields() {
+            // Check radio buttons
+            var isValid = true;
+            $('input[type="radio"][required]').each(function() {
+              var name = $(this).attr('name');
+              if ($('input[name="' + name + '"]:checked').length === 0) {
+                isValid = false;
+              }
+            });
+
+            // Check checkboxes
+            $('input[type="checkbox"][required]').each(function() {
+              var name = $(this).attr('name');
+              if ($('input[name="' + name + '"]:checked').length === 0) {
+                isValid = false;
+              }
+            });
+
+            // Check textarea
+            $('textarea[required]').each(function() {
+              if ($(this).val().trim() === '') {
+                isValid = false;
+              }
+            });
+
+            // Enable or disable the submit button based on allFilled
+            $('#submitBtn').prop('disabled', !isValid);
+          }
+
+          // Event listener for form submission
+          // Trigger checkInputs whenever any input changes
+          $('input[type="radio"][required]').on('input', checkRequiredFields);
+          $('input[type="checkbox"][required]').on('input', checkRequiredFields);
+          $('textarea[required]').on('input', checkRequiredFields);
+        });
+
+      </script>
+    <% end %>
+<% end %>

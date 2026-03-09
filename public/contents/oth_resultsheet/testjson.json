@@ -1,0 +1,57 @@
+[
+	{
+		"username": "雲天丈二",
+		"usernickname": "ドライビング★ジョージ",
+		"recorddate": "2022-11-5 23:2",
+		"recordtype": "Driving Cogevo",
+		"drawchart": true,
+		"lang": "ja",
+		"records": [
+			{"category": 2, "taskcode": "honey", "rank": 2, "index": 102.1, "score": 123, "time": "02:53", "index_ave": 100.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 2, "taskcode": "listenpic", "rank": 0, "index": 123.4, "score": 123, "time": "02:51", "index_ave": 110.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 認知機能のうち空間認識力が良いですね。得意なタスクはジャストフィットですね。 「2種おすすめ」でいろいろなタスクにトライしましょう。"},
+			{"category": 4, "taskcode": "fruit", "rank": 1, "index": 90.4, "score": 123, "time": "02:52", "index_ave": 90.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "}
+		]
+	},
+	{
+		"username": "脳活太郎",
+		"usernickname": "ろーたー",
+		"recorddate": "2021-5-17 23:2",
+		"recordtype": "5種バランスチェック",
+		"drawchart": true,
+		"lang": "ja",
+		"records": [
+			{"category": 3, "taskcode": "lights", "rank": 2, "index": 102.1, "score": 123, "time": "02:53", "index_ave": 100.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 1, "taskcode": "kentoshiki", "rank": 0, "index": 123.4, "score": 123, "time": "02:51", "index_ave": 110.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 認知機能のうち空間認識力が良いですね。得意なタスクはジャストフィットですね。 「2種おすすめ」でいろいろなタスクにトライしましょう。"},
+			{"category": 2, "taskcode": "trail", "rank": 1, "index": 90.4, "score": 123, "time": "02:52", "index_ave": 90.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 4, "taskcode": "route", "rank": 4, "index": 160.7, "score": 123, "time": "02:54", "index_ave": 120.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 5, "taskcode": "justfit", "rank": 5, "index": 85.3, "score": 123, "time": "02:55", "index_ave": 80.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "}
+		]
+	},
+	{
+		"username": "脳活花子",
+		"usernickname": "はにゃこ",
+		"recorddate": "2019-12-31 23:59",
+		"recordtype": "クイックチェック",
+		"drawchart": false,
+		"lang": "ja",
+		"records": [
+			{"category": 3, "taskcode": "step", "rank": 2, "index": 67.1, "score": 5432, "time": "01:43", "index_ave": 80.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 5, "taskcode": "numstep", "rank": 5, "index": 89.3, "score": 7654, "time": "01:45", "index_ave": 60.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "}
+		]
+	},
+	{
+		"username": "UserName-001",
+		"usernickname": "まう",
+		"recorddate": "2019-12-31 23:59",
+		"recordtype": "5種バランスチェック",
+		"drawchart": true,
+		"lang": "ja",
+		"records": [
+			{"category": 3, "taskcode": "lights", "rank": 0, "index": 12.1, "score": 3456, "time": "02:53", "index_ave": 100.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 1, "taskcode": "kentoshiki", "rank": 0, "index": 47.4, "score": 1234, "time": "02:51", "index_ave": 110.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 認知機能のうち空間認識力が良いですね。得意なタスクはジャストフィットですね。 「2種おすすめ」でいろいろなタスクにトライしましょう。"},
+			{"category": 2, "taskcode": "trail", "rank": 5, "index": 87.4, "score": 2345, "time": "02:52", "index_ave": 90.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 4, "taskcode": "route", "rank": 5, "index": 54.7, "score": 4567, "time": "02:54", "index_ave": 120.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "},
+			{"category": 5, "taskcode": "justfit", "rank": 3, "index": 85.3, "score": 5678, "time": "02:55", "index_ave": 80.0, "comment": "いろいろな種類のタスクにチャレンジすると、認知機能の傾向がわかってきます。 認知機能全般にわたり非常にバランスよく整っているようです。 "}
+		]
+	}
+]

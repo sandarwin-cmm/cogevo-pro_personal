@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <%= yield :head %>
+    <style>
+      .main-content {
+        flex: 1 0 auto;
+        padding: 1rem;
+      }
+
+      .dashboard-header-banner {
+        display: block;
+        background-color: #00CDAF !important;
+        color: white !important;
+        text-align: center;
+        font-weight: bold;
+        font-size: 18px;
+        padding: 13px 0;
+      }
+
+      .dashboard-user-info {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        background-color: white !important;
+        width: 100%;
+        padding: 12px 24px;
+        box-sizing: border-box;
+      }
+      .dashboard-user-info span {
+        display: inline-block;
+        font-size: 15px;
+      }
+
+      .page-content {
+        position: relative;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+      }
+
+      .page-content > * {
+        position: relative;
+        padding: 15px !important;
+        background-color: white;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 0 !important;
+      }
+
+      .page-content > *::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #00CDAF;
+      }
+
+      .dashboard-page-footer {
+        flex-shrink: 0;
+        background-color: #00CDAF !important;
+        color: white !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 1px 0;
+        font-size: 13px;
+      }
+
+      #dashboard-logout.dashboard-logout-link {
+        text-decoration: none !important;
+        font-weight: bold;
+        font-size: 18px !important;
+        color: white;
+      }
+
+      @media (max-width: 767px) {
+        .page-content-wrapper .page-content {
+            padding: 0px 10px 10px !important;
+            overflow: hidden;
+        }
+      }
+
+
+      @media (max-width: 480px) {
+        .task-button {
+          font-size: 18px !important;
+          padding: 10px 32px;
+        }
+         .page-content {
+          min-height: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="<%= yield :body_class %>">
+    <div class="dashboard-header-banner"><%= t 'messages.Dashboard header' %></div>
+
+    <div class="dashboard-user-info">
+      <span><%= yield :user_name %></span>
+      <span><%= yield :user_date %></span>
+    </div>
+
+    <div class="dashboard-page-wrapper main-content">
+      <%= yield :content %>
+    </div>
+
+    <div class="dashboard-page-footer">
+      <%= link_to '/logout', id: 'dashboard-logout', class: 'dashboard-logout-link' do %>
+        <%= t 'messages.logout' %>
+      <% end %>
+      <div class="dashboard-page-footer-inner">運営会社： <%= CONSTANTS::MANAGE_COMPANY_NAME %></div>
+      <div class="dashboard-page-footer-inner">
+        © Total Brain Care Co., Ltd. All rights reserved.
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/bootstrap/js/bootstrap.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/js.cookie.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-validation/js/jquery.validate.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-validation/js/additional-methods.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-validation/js/localization/messages_ja.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/scripts/app.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/layouts/layout/scripts/layout.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/layouts/global/scripts/quick-sidebar.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/select2/js/select2.full.min.js" %>
+    <%= yield :scripts %>
+    <%= yield :page_scripts %>
+  </body>
+</html>

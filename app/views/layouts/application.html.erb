@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title><%= yield :title %></title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="" name="description" />
+    <meta content="" name="author" />
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <style>
+      .dataTables_wrapper .dataTables_processing {
+        width: 500px !important;
+        margin-left: -250px !important;
+      }
+    </style>
+  <%= yield :styles %>
+</head>
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white page-full-width page-md">
+  <div class="page-wrapper">
+    <%= yield :navbar %>
+    <div class="clearfix"> </div>
+      <div class="page-container animsition">
+        <div class="page-content-wrapper">
+          <div class="page-content">
+          <%= yield :breadcrumbs %>
+          <!-- BEGIN MOBILE WARNING -->
+          <div class="alert alert-danger mobile-alert no-print">
+            <div class="icon"><i class="fa fa-warning"></i></div>
+          </div>
+          <!-- END MOBILE WARNING -->
+          <%= yield :content %>  
+        </div>
+      </div>
+    </div>
+    <%= yield :footer %>  
+  </div>
+  <audio id="o_narration"></audio>
+  <%= yield :scripts %>
+  <script>
+    $.ajaxSetup({
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      }
+    });
+  </script>
+  <script>
+    $(function() {
+      $(document).on('click', '.btn_notify_confirmed', function(e) {
+        notify_confirmed($(this).attr('data-datetime'));
+      });
+
+      <% if session[:CGEV_APP_LOGIN_STATUS] %>
+        $(document).on('click', '.btn_logout', function(e) {
+          if(window.webkit && window.webkit.messageHandlers)
+            {
+              var data = {type: 'logout'};
+              var json = JSON.stringify(data);
+              webkit.messageHandlers.cordova_iab.postMessage(json);
+            }
+          });
+      <% else %>
+        $(document).on('click', '.btn_logout', function(e) {
+          location.href = '/logout';
+        });
+      <% end %>
+    });
+    function notify_confirmed(datetime)
+      {
+        var data = {
+          datetime: datetime
+        };
+        $.ajax({
+          url: '/api/confirm_notification',
+          type: "post",
+          contentType: 'application/json',
+          data: JSON.stringify(data),
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.status == 1)
+          {
+            location.reload();
+          }
+          else
+          {
+          }
+          e.preventDefault();
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+        });
+      return false;
+    }
+  </script>
+  <script>
+    // footer link
+    $(function(){
+      <% if session[:CGEV_APP_LOGIN_STATUS] %>
+        $(document).on('click', '.btn_link', function(e) {
+          var url = $(this).attr('href');
+          if(window.webkit && window.webkit.messageHandlers)
+          {
+            var data = {type: 'systembrowser', url: url};
+            var json = JSON.stringify(data);
+            webkit.messageHandlers.cordova_iab.postMessage(json);
+            return false;
+          }
+          return false;
+        });
+      <% else %>
+        $(document).on('click', '.btn_link', function(e) {
+          var url = $(this).attr('href');
+          window.open(url, '_blank');
+          return false;
+        });
+      <% end %>
+    });
+  </script>
+  <%= yield :page_scripts %>
+</body>
+</html>

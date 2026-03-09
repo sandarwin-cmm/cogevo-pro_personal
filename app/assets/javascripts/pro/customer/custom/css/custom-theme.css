@@ -1,0 +1,339 @@
+/*****************************************
+ METRONIC MATERIAL DESIGN のカスタマイズ
+******************************************/
+
+
+/* フローティング ラベル */
+
+.form-group.form-md-line-input.form-md-floating-label .form-control~label {
+	font-size: 14px;
+}
+
+
+/* ボタン */
+
+.btn {
+	font-size: 14px !important;
+}
+
+
+/* Bootstrap ボタン */
+
+
+/* .btn-default {
+	font-size: 14px !important;
+} */
+
+.btn-primary {
+	/* font-size: 14px !important; */
+	color: #fff !important;
+	background-color: #3598dc !important;
+	border-color: #3087C1 !important;
+}
+
+.btn-primary.active,
+.btn-primary:active,
+.btn-primary:hover,
+.open>.btn-primary.dropdown-toggle {
+	color: #fff !important;
+	background-color: #3087C1 !important;
+	border-color: #2A75A8 !important;
+}
+
+.btn-success {
+	/* font-size: 14px !important; */
+	color: #fff !important;
+	background-color: #1BBC9B !important;
+	border-color: #18A083 !important;
+}
+
+.btn-success.active,
+.btn-success:active,
+.btn-success:hover,
+.open>.btn-success.dropdown-toggle {
+	/* font-size: 14px !important; */
+	color: #fff !important;
+	background-color: #18A083 !important;
+	border-color: #14876E !important;
+}
+
+.btn-warning {
+	/* font-size: 14px !important; */
+	color: #fff !important;
+	background-color: #E87E04 !important;
+	border-color: #CC6E04 !important;
+}
+
+.btn-warning.active,
+.btn-warning:active,
+.btn-warning:hover,
+.open>.btn-warning.dropdown-toggle {
+	color: #fff !important;
+	background-color: #CC6E04 !important;
+	border-color: #B26003 !important;
+}
+
+.btn-danger {
+	/* font-size: 14px !important; */
+	color: #fff !important;
+	background-color: #E43A45 !important;
+	border-color: #C9343E !important;
+}
+
+.btn-danger.active,
+.btn-danger:active,
+.btn-danger:hover,
+.open>.btn-danger.dropdown-toggle {
+	color: #fff !important;
+	background-color: #C9343E !important;
+	border-color: #AF2D36 !important;
+}
+
+.text-danger {
+	color: #E43A45 !important;
+}
+
+/* ウィジェット */
+
+.dashboard-stat {
+	width: 100% !important;
+}
+
+.dashboard-stat-v2>.details>.number.user {
+	width: 130px !important;
+	padding-right: 2px;
+	font-size: 1.5rem !important;
+	overflow: hidden !important;
+	white-space: nowrap !important;
+	text-overflow: ellipsis !important;
+}
+.dashboard-stat-v2>.details>.number.user.level {
+	font-size: 2.0rem !important;
+	font-weight: bold;
+}
+
+.dashboard-stat-v2>.details>.desc.user {
+	font-size: 1.5rem !important;
+}
+
+@media screen and (min-width: 320px) and (max-width: 991px) {
+	.dashboard-stat-v2>.details>.number.user {
+		min-width: 120px !important;
+		width: 100% !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+	}
+}
+
+.dashboard-stat-v2>.details>.number.small {
+	font-size: 2.4rem !important;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1160px) {
+	.dashboard-stat-v2>.details>.number.small {
+		font-size: 1.8rem !important;
+	}
+}
+
+@media screen and (min-width: 320px) and (max-width: 991px) {
+	.dashboard-stat-v2>.details>.number.small {
+		font-size: 3rem !important;
+	}
+}
+
+@media screen and (min-width: 992px) and (max-width: 1160px) {
+	.dashboard-stat-v2>.details>.desc.small {
+		font-size: 1.4rem !important;
+	}
+}
+
+@media screen and (min-width: 320px) and (max-width: 991px) {
+	.dashboard-stat-v2>.details>.desc.small {
+		font-size: 1.6rem !important;
+	}
+}
+
+
+/* ヘッダー  */
+
+.page-header.navbar .page-logo .logo-default {
+	margin: 12px 0 0 !important;
+}
+
+.page-header.navbar .top-menu .navbar-nav>li.dropdown-extended .dropdown-menu {
+	max-width: 400px;
+	width: 400px;
+}
+
+
+/* サイドバー  */
+
+.page-sidebar .page-sidebar-menu>li.heading>h3,
+.page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu>li.heading>h3 {
+	color: white;
+}
+
+.page-sidebar .page-sidebar-menu>li.active.open>a,
+.page-sidebar .page-sidebar-menu>li.active>a,
+.page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu>li.active.open>a,
+.page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu>li.active>a {
+	background: #5C9BD1;
+	border-top-color: transparent;
+	color: #fff;
+}
+
+.page-sidebar .page-sidebar-menu>li.active.open>a:hover,
+.page-sidebar .page-sidebar-menu>li.active>a:hover,
+.page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu>li.active.open>a:hover,
+.page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover .page-sidebar-menu>li.active>a:hover {
+	background: #5C9BD1;
+}
+
+.page-sidebar .badge {
+	font-size: 14px !important;
+	line-height: 14px !important;
+	height: 22px;
+	margin-top: 3px !important;
+	margin-right: 20px !important;
+}
+
+
+/* フッター */
+
+.page-footer {
+	padding: 12px 25px !important;
+	text-align: left;
+	height: auto;
+	vertical-align: middle;
+	background-color: rgba(56, 100, 139, 0.85) !important;
+}
+
+.page-footer .page-footer-inner {
+	float: none;
+	display: inline-block;
+}
+
+.page-footer-link {
+	float: right;
+}
+
+.page-footer a {
+	color: #fafafa;
+	margin-right: 15px;
+	/* font-size: 0.9rem !important; */
+}
+
+.page-footer a:last-child {
+	margin-right: 0px;
+}
+
+@media screen and (min-width: 320px) and (max-width: 1200px) {
+	.page-footer {
+		text-align: center;
+	}
+	.page-footer-link {
+		float: none;
+	}
+}
+
+
+/* ユーザーボックスのドロップダウン */
+
+.page-header.navbar .top-menu .navbar-nav>li.dropdown-user>.dropdown-menu {
+	width: auto;
+	padding: 5px;
+}
+
+
+/* アラート  */
+
+.alert-success {
+	color: #3c763d;
+	border: solid 1px #d0e9c6;
+	background-color: #dff0d8;
+}
+
+.alert-info {
+	color: #31708f;
+	border: solid 1px #bcdff1;
+	background-color: #D9EDF7;
+}
+
+.alert-warning {
+	color: #8a6d3b;
+	border: solid 1px #faf2cc;
+	background-color: #FCF8E3;
+}
+
+.alert-danger {
+	color: #a94442;
+	border: solid 1px #ebcccc;
+	background-color: #F2DEDE;
+}
+
+
+/* コントロール  */
+
+button {
+	font-weight: normal !important;
+	font-size: normal !important;
+}
+
+a {
+	font-weight: normal !important;
+}
+
+td button {
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+
+
+/* td a {
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+} */
+
+.btn.disabled,
+.btn[disabled] {
+	opacity: .30 !important;
+}
+
+.btn-toggle {
+	/* width: 70px; */
+	text-transform: none !important;
+	font-weight: normal !important;
+}
+
+
+/* .btn-toggle.user-filter {
+	width: 110px;
+} */
+
+
+/* ラベル */
+
+.label-ja {
+	font-size: 11px !important;
+	font-weight: normal !important;
+}
+
+input:disabled,
+select:disabled {
+	color: #999 !important;
+}
+
+
+/* ポートレット */
+
+.portlet.light>.portlet-title>.caption>.caption-subject {
+	font-size: 20px;
+	font-weight: normal;
+}
+
+
+/* ツールチップ */
+
+.tooltip>.tooltip-inner {
+	font-family: "Open Sans", Arial, sans-serif;
+}

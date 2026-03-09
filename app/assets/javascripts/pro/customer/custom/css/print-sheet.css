@@ -1,0 +1,94 @@
+ /* お家でログインシートの印刷スタイル */
+
+ #printRecord {
+   margin-bottom: 20px;
+ }
+
+ .portlet>.portlet-title>.actions {
+	margin-top: 12px;
+}
+ .info-box {
+   margin-bottom: 30px;
+   text-align: center;
+   font-size: medium;
+ }
+
+ .info-box .avatar {
+   width: 100px;
+   border-radius: 100%;
+ }
+
+ .qr-code img {
+   width: 3cm;
+   height: 3cm;
+ }
+
+ .info-box p {
+   line-height: 1;
+ }
+
+ .info-box .code {
+   font-family: Cousine, monospace;
+ }
+
+ @page {
+   size: A4;
+   /* 210mm x 297mm */
+   margin: 10mm;
+ }
+
+ @media print {
+
+   /* ページ */
+   .page {
+     /* width: 172mm !important;
+    height: 251mm !important; */
+     page-break-after: always;
+     width: 100%;
+     zoom: 100%;
+   }
+
+   /* 最後の空白ページ対策 */
+   .page:last-child {
+     page-break-after: avoid;
+   }
+
+   /* 非表示クラス */
+   .no-print {
+     display: none;
+   }
+
+   /* 全般 */
+   html {
+     font-size: 100%;
+   }
+
+   /* Edge */
+   @supports (-ms-ime-align:auto) {
+
+     /* ページ */
+     .page {
+       zoom: 70%;
+     }
+
+     /* 全般 */
+     html {
+       font-size: 80%;
+     }
+   }
+
+   /* Safari */
+
+   _::-webkit-full-page-media,
+   _:future,
+   :root
+
+   /* ページ */
+   .page {
+     display: flex;
+     justify-content: stretch;
+     align-items: stretch;
+     flex-direction: column;
+     height: calc(100dvh- 20dvh);
+   }
+ }

@@ -1,0 +1,157 @@
+<%= content_for :title do %>メンバー詳細<% end %>
+
+<%= content_for :description do %>メンバー詳細<% end %>
+
+<%= content_for :styles do %>
+  <%= render "layouts/style" %>
+  <style>
+    /* Display-only input styling */
+    .readonly-input {
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0;
+      border-bottom: 1px solid #cccccc !important;
+      font-size: 1.65rem !important;
+      color: #495057 !important;
+      padding:5px 0 !important;
+      cursor: not-allowed !important;
+      box-shadow: none !important;
+      margin-bottom: 0 !important;
+      white-space: normal !important;   /* wrap lines */
+      word-break: break-word !important; /* break long words/URLs */
+    }
+
+    .readonly-label {
+      font-weight: 500 !important;
+      font-size: 1.5rem !important;
+      color: rgb(136, 136, 136) !important;
+      margin-bottom: 0.20rem !important;
+      display: block !important;
+    }
+
+    .info-row {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .info-row .col-md-6 {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .readonly-input {
+      flex: 1;
+    }
+
+    .profile-thumbnail {
+      width: 150px !important;
+      height: 150px !important;
+      object-fit: cover !important;
+      border-radius: 4px !important;
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/admin/head" %> 
+<%= render "layouts/provider/admin/navbar" %> 
+<%= render "layouts/provider/admin/sidebar", page: 'member', child: 'show' %> 
+
+<% content_for :page_header do %>
+  <h1 class="page-title"> メンバー
+    <small><%= "#{CONSTANTS::LABEL_HEALTH_COMPANY}の#{CONSTANTS::LABEL_MEMBER}を管理します。" %></small>  
+  </h1>
+<% end %>
+
+  <% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> メンバー</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <a href="/admin/members">一覧</a>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span> 詳細</span>
+      </li>
+    </ul>
+  </div>
+  <% end %>
+
+<% content_for :content do %>
+  <!-- BEGIN CONTENT -->
+  <div class="portlet light bordered" style="display: block">
+    <div class="portlet-title">
+      <div class="caption">
+      </div>
+    </div>
+    <div class="portlet-body">
+      <!-- BEGIN FORM BODY -->
+      <div class="form-body">
+        <!-- BEGIN PROFILE -->
+        <div class="row">
+          <!-- BEGIN LEFT AREA -->
+          <div class="col-md-4">
+            <div class="form-group">
+              <div class="fileinput fileinput-new" data-provides="fileinput">
+                <div class="fileinput-new thumbnail" style="width: 150px; height: 150px;">
+                  <% if @data['icon_image'] && @data['icon_image']['url'].present? %>
+                    <img src="<%= @data['icon_image']['url'] %>" alt="">
+                  <% else %>
+                    <img src="/assets/custom/img/default-user.png" alt="">
+                  <% end %>
+                </div>
+                <div class="fileinput-preview fileinput-exists thumbnail" style="max-width: 150px; max-height: 150px;"> </div>
+                <div>
+                  <small class="text-muted d-block">
+                    プロフィール画像
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END LEFT AREA -->
+
+          <!-- BEGIN RIGHT AREA -->
+          <div class="col-md-8">
+            <div class="row info-row">
+              <div class="col-md-6">
+                <label class="readonly-label">氏名</label>
+                <div class="readonly-input form-control"><%= @data['name'] %></div>
+              </div>
+              <div class="col-md-6">
+                <label class="readonly-label">所属</label>
+                <div class="readonly-input form-control"><%= @data['organization'] %></div>
+              </div>
+            </div>
+
+            <div class="row info-row">
+              <div class="col-md-6">
+                <label class="readonly-label">メールアドレス</label>
+                <div class="readonly-input form-control"><%= @data['email'] %></div>
+              </div>
+              <div class="col-md-6">
+                <label class="readonly-label">パスワード</label>
+                <div class="readonly-input form-control">********</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- END RIGHT AREA -->
+        </div>
+        <!-- END PROFILE -->
+      </div>
+      <!-- END FORM BODY -->
+      <hr/>
+      <!-- END FORM -->
+    </div>
+  </div>
+  <!-- END CONTENT -->
+<% end %>
+
+<% content_for :scripts do %>
+  <%= javascript_include_tag "/assets/custom/scripts/alert-message.js" %>
+<% end %>

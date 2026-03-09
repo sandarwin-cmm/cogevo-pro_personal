@@ -1,0 +1,26 @@
+<% content_for :title do %>パスワードを再設定<% end %>
+
+<% content_for :description do %>パスワードを再設定<% end %>
+
+<%= render "layouts/provider/admin/login_style" %>
+
+<%= render "layouts/provider/admin/head_plain", page: 'login' %> 
+
+<% content_for :class do %>login page-footer-fixed page-md<% end %>
+
+<% content_for :content do %>
+  <div class="content">
+    <h3 class="form-title">メールを送信しました</h3>
+    <div class="form-icon animated login flipInY"><i class="fa fa-check-circle font-green-jungle"></i></div>
+    <p class="form-desc">メールに記載された手順に従って 10 分以内に手続きを完了させてください。</p>
+    <div class="form-actions">
+      <div class="form-group text-center">
+        <a href="/admin/login" class="btn default">ログイン画面へ戻る</a>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<%= render "layouts/provider/admin/script" %>
+
+<%= render "layouts/provider/admin/body_plain", page: 'reminder_complete', logolink: true %>

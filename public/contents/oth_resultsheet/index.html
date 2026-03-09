@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title class="trans-tgt" data-transkey="_SHEET_TITLE"></title>
+<link rel="stylesheet" href="jscss/uikit.min.css" />
+<link rel="stylesheet" href="jscss/uikit-rtl.min.css" />
+<link rel="stylesheet" href="jscss/resultsheet.css?v=20220608" />
+<script src="jscss/jquery-3.4.1.min.js"></script>
+<script src="jscss/jquery.qrcode.min.js"></script>
+<script src="jscss/uikit.min.js"></script>
+<script src="jscss/uikit-icons.min.js"></script>
+<script src="jscss/resultsheet.js?v=20220608"></script>
+<script src="jscss/sheet_trans.js?v=20220608"></script>
+</head>
+
+<body>
+
+	<div class="functioncase no_print">
+		<div class="flexcase flexcase_center">
+			<label id="lab_draw_ave" class="lab_dispchecks"><input class="uk-checkbox" type="checkbox" id="bt_draw_ave" checked> <span class="trans-tgt" data-transkey="_SHEET_YOURTREND"></span></label>
+			<label id="lab_tanoqr" class="lab_dispchecks"><input class="uk-checkbox" type="checkbox" id="chk_tanoqr"> TANO QR</span></label>
+			<button class="uk-button trans-tgt" id="bt_bigsmall" onClick="changeSheetSize();" data-transkey="_SHEET_SCALE"></button>
+			<button class="uk-button uk-button-primary trans-tgt" onClick="printSheets();" data-transkey="_SHEET_PRINT"></button>
+			<button class="uk-button trans-tgt" onClick="closeSheetWindow();" data-transkey="_SHEET_CLOSE"></button>
+		</div>
+	</div>
+	
+	
+	<div class="sheetcase" id="div_sheetcase">
+		<div class="a4portrait div_thumbnail" id="div_printmodel1">
+			<div class="pagecontentcase">
+				<img src="img/dum_trans.png" class="img_dummyback" />
+				
+				<!-- ヘッダセクション -->
+				<div id="div_username" class="posab div_headlineblock div_username"></div>
+				<img src="img/img_logo.png" class="posab img_headlogo" />
+				<p class="posab p_printtime"><span class="trans-tgt-sheet" data-transkey="_SHEET_PRTTIME"></span>：<span class="printtime"></span></p>
+
+				<!-- 左上情報セクション -->
+				<table class="posab tbl_info">
+					<tr>
+						<th class="trans-tgt-sheet" data-transkey="_SHEET_RECDATE"></th>
+						<td class="recorddate"></td>
+					</tr>
+					<tr>
+						<th class="trans-tgt-sheet" data-transkey="_SHEET_NAME"></th>
+						<td><span class="username"></span></td>
+					</tr>
+					<tr>
+						<th class="trans-tgt-sheet" data-transkey="_SHEET_TYPE"></th>
+						<td class="recordtype"></td>
+					</tr>
+					<tr class="tr_evaluation">
+						<th class="trans-tgt-sheet" data-transkey="_SHEET_ALLEVAL"></th>
+						<td class="evaluation"></td>
+					</tr>
+					<tr class="tr_additionalinfo">
+						<td class="additionalinfo noborder" colspan="2"></td>
+					</tr>
+				</table>
+
+				<!-- QRセクション -->
+				<div class="qr_ininfocase posab flexcase flexcase_right"></div>
+
+				<!-- レーダーチャートセクション	-->
+				<div class="posab div_chartcase">
+					<h2 class="trans-tgt-sheet" data-transkey="_SHEET_BALANCE"></h2>
+					<div class="div_chartcanvascase">
+						<object class="svg_thechart" data="" type="image/svg+xml"></object>
+					</div>
+				</div>
+				<p class="posab p_chartlegend balance5 kentoshiki">
+					<span class="category trans-tgt-sheet" data-transkey="_SHEET_ORIENTATION"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend balance5 chui">
+					<span class="category trans-tgt-sheet" data-transkey="_SHEET_ATTENTION"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend balance5 kioku">
+					<span class="category trans-tgt-sheet" data-transkey="_SHEET_MEMORY"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend balance5 keikaku">
+					<span class="category trans-tgt-sheet" data-transkey="_SHEET_PLAN"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend balance5 kukan">
+					<span class="category trans-tgt-sheet" data-transkey="_SHEET_SPACE"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend driving3 honey">
+					<span class="category trans-tgt-sheet" data-transkey="_TSK_HONEY"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend driving3 listenpic">
+					<span class="category trans-tgt-sheet" data-transkey="_TSK_LISTENPIC"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+				<p class="posab p_chartlegend driving3 fruit">
+					<span class="category trans-tgt-sheet" data-transkey="_TSK_FRUIT"></span><br>
+					<span class="now"></span>
+					<span class="ave"></span>
+				</p>
+
+				<!-- 各タスクセクション	-->
+				<div class="posab div_alltaskcase"></div>
+
+				<!-- フッタセクション　-->
+				<div class="posab div_footer">
+					&copy; Total Brain Care CO., LTD. &amp; LEDEX Corporation All Rights Reserved.
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+	
+	
+</body>
+</html>

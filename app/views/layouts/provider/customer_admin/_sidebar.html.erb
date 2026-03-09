@@ -1,0 +1,57 @@
+<% content_for :sidebar do %>
+	<ul class="page-sidebar-menu page-header-fixed" data-keep-expanded="true" data-auto-scroll="true" data-slide-speed="200" style="padding-top: 20px">
+    <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+    <li class="sidebar-toggler-wrapper hide">
+      <div class="sidebar-toggler">
+        <span></span>
+      </div>
+    </li>
+    <!-- END SIDEBAR TOGGLER BUTTON -->
+    <!-- BEGIN HEADING -->
+    <li class="heading">
+      <h3>企業管理者向けサイト</h3>
+      <div class="account-info d-flex align-items-center">
+        <% if current_provider_company_admin_user["icon_image"].present? && current_provider_company_admin_user["icon_image"]["url"].present? %>
+          <img alt="" class="cell-img" src="<%= current_provider_company_admin_user["icon_image"]["url"] %>">
+        <% else %>
+          <img alt="" class="cell-img" src= '/assets/custom/img/default-customer.png'>
+        <% end %>
+        <span class="cell-text desc">
+        <span class="font-white"><%= current_provider_company_admin_user["name"] %></span><br/>
+          <span class="font-grey-silver"> <%= current_provider_company_admin_user["provider_customer_code"] %></small></span><br>
+        </span>
+      </div>
+    </li>
+    <!-- END HEADING -->
+    <!-- BEGIN USER -->
+    <li class="nav-item <% if page =='user' %>start active open <% end %>" style="display:block;">
+      <a href="javascript:;" class="nav-link nav-toggle">
+        <i class="fa fa-user"></i>
+        <span class="title">従業員</span>
+        <span class="badge users badge-info"><%= current_provider_company_admin_user["users_count"] %></span>
+        <span class="arrow"></span>
+      </a>
+      <ul class="sub-menu">
+        <li class="nav-item <% if page =='user' && child =='index' %> start active open <% end %>" style="display:block;">
+          <a href="/customer_admin/users" class="nav-link">
+            <i class="fa fa-list"></i>
+            <span class="title">一覧</span>
+          </a>
+        </li>
+        <li class="nav-item <% if page =='user' && child =='create' %> start active open <% end %>" style="display:block;">
+          <a href="/customer_admin/users/create" class="nav-link">
+            <i class="fa fa-plus"></i>
+            <span class="title">新規登録</span>
+          </a>
+        </li>
+        <li class="nav-item <% if page =='user' && child =='import' %> start active open <% end %>" style="display:block;">
+          <a href="/customer_admin/users/import" class="nav-link">
+            <i class="fa fa-upload"></i>
+            <span class="title">一括新規登録</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <!-- END USER -->
+	</ul>
+<% end %>

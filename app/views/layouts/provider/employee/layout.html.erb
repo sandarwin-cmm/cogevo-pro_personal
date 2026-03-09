@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <%= yield :head %>
+    <%= stylesheet_link_tag "/assets/provider/employee/custom/css/custom.css" %>
+  </head>
+
+  <body class="<%= yield :body_class %>">
+    <div class="header-banner"><%= t 'messages.Dashboard header' %></div>
+
+    <div class="breadcrumbs-container">
+      <%= yield :breadcrumbs %>
+    </div>
+
+    <div class="main-content">
+      <%= yield :content %>
+    </div>
+
+    <div class="page-footer">
+      <%= link_to '/logout', id: 'logout', class: 'logout-link' do %>
+        <%= t 'messages.logout' %>
+      <% end %>
+      <div class="page-footer-inner">運営会社： <%= CONSTANTS::MANAGE_COMPANY_NAME %></div>
+      <div class="page-footer-inner">
+        © Total Brain Care Co., Ltd. All rights reserved.
+      </div>
+    </div>
+    <!-- JAVASCRIPT -->
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/bootstrap/js/bootstrap.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/js.cookie.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-validation/js/jquery.validate.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-validation/js/additional-methods.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/jquery-validation/js/localization/messages_ja.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/scripts/app.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/layouts/layout/scripts/layout.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/layouts/global/scripts/quick-sidebar.min.js" %>
+    <%= javascript_include_tag "/assets/pro/user/global/plugins/select2/js/select2.full.min.js" %>
+    <%= yield :scripts %>
+    <%= yield :page_scripts %>
+  </body>
+</html>

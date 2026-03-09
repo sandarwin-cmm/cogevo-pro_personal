@@ -1,0 +1,11 @@
+/* iPhone Plus */
+
+/* 横向き対応 */
+@media screen and (max-width:928px) and (orientation: landscape) {
+  h1 {
+    font-size: 30px !important;
+  }
+  .confirm-message-wrapper {
+    font-size: 1.0rem !important;
+  }
+}

@@ -1,0 +1,33 @@
+version: 0.0  # 0.0固定
+os: linux     # デプロイ先サーバーのOS
+files:        # アプリケーションの配置場所
+  - source: /
+    destination: /var/apps/cogevo-provider
+permissions:  # 配置ディレクトリのパーミッション
+  - object: /var/apps/cogevo-provider
+    owner: ec2-user #{ユーザー名}
+    group: ec2-user #{ユーザーグループ名}
+    pattern: "**"
+    mode: 775
+    type:
+      - file
+      - directory
+hooks:        # デプロイのライフサイクルイベント
+  ApplicationStop:
+    - location: deploy/01_stop_application.sh
+      runas: root
+  BeforeInstall:
+    - location: deploy/02_remove_old_files.sh
+      runas: root
+  AfterInstall:
+    - location: deploy/03_make_sockets_directory.sh
+      runas: root
+    - location: deploy/04_install_gems.sh
+      runas: root
+    - location: deploy/05_settings.sh
+      runas: root
+    - location: deploy/06_run_precompile.sh
+      runas: root
+  ApplicationStart:
+    - location: deploy/07_start_application.sh
+      runas: root

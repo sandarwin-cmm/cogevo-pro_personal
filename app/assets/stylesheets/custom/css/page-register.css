@@ -1,0 +1,251 @@
+/*****************************************
+ 登録フォーム向けスタイル
+******************************************/
+
+.register {
+  background-color: #ecedf0 !important;
+  background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+}
+
+.register .logo {
+  margin: 0 auto;
+  margin-top: 60px;
+  padding: 15px;
+  text-align: center;
+}
+
+
+/*.register-content {
+   background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+ }*/
+
+.register .content {
+  background-color: white;
+  -webkit-border-radius: 7px;
+  -moz-border-radius: 7px;
+  -ms-border-radius: 7px;
+  -o-border-radius: 7px;
+  border-radius: 7px;
+  width: 750px;
+  margin: 40px auto 100px auto;
+  padding: 30px 30px 15px 30px;
+  padding-top: 10px;
+  position: relative;
+}
+
+.register .content h3 {
+  color: #4db3a5;
+  text-align: left;
+  font-size: 28px;
+  font-weight: 400 !important;
+}
+
+.register .content h4 {
+  color: #555;
+}
+
+.register .content .hint {
+  color: #999;
+  padding: 0;
+  margin: 15px 0 7px 0;
+}
+
+.register .content td:first-child {
+  width: 220px;
+}
+
+/* 同意画面 */
+
+.register .content .confirm-message-wrapper {
+  margin: 30px 15px;
+}
+
+.register .content .confirm-wrapper {
+  margin: 30px 15px 20px 15px;
+  text-align: center;
+}
+
+.register .content .confirm-wrapper a {
+  margin-right: 10px;
+}
+
+.register .content .confirm-form {
+  margin: 30px 15px;
+  text-align: center;
+}
+
+.register .content .confirm-form button {
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+.register .content .form-icon {
+  font-size: 80px;
+  margin: 10px 0;
+  text-align: center;
+  color: #95a5a6;
+}
+
+.credit-image-section {
+  margin: 20px;
+}
+
+
+/* iPad */
+
+@media (max-width: 768px) {
+  .register .logo {
+    margin-top: 10px;
+  }
+  .register .logo img {
+    height: 50px !important;
+  }
+  .register .content {
+    width: 550px;
+    margin-top: 10px;
+  }
+  .register .content h3 {
+    font-size: 22px;
+  }
+  .register .content td:first-child {
+    width: 80px;
+  }
+}
+
+
+/* iPhone Plus */
+
+@media (max-width: 480px) {
+  .register .logo {
+    margin-top: 10px;
+  }
+  .register .logo img {
+    height: 40px !important;
+  }
+  .register .content {
+    width: 350px;
+    margin-top: 10px;
+  }
+  .register .content h1 {
+    font-size: 30px !important;
+  }
+  .register .content h3 {
+    font-size: 22px !important;
+  }
+  .register .content td:first-child {
+    width: 80px;
+  }
+  /* .title {
+    font-size: 30px !important;
+  }
+  .sub-title {
+    font-size: 1.0rem !important;
+  } */
+  .mt-element-step .step-line .mt-step-col {
+    padding: 10px 0 !important;
+    text-align: center;
+  }
+
+  .font-highlight {
+    font-size: 1.0rem !important;
+  }
+
+  .register .content p {
+    font-size: 1.0rem !important;
+  }
+  .form-group.form-md-line-input {
+    margin-bottom: 40px;
+  }
+
+  /* credit */
+  .credit-image-section {
+    margin: 20px 0 20px 0;
+  }  
+  .credit-image {
+    width: 100%;
+  }
+  .credit-card-description {
+    font-size: 1.0rem !important;
+  }
+
+  /* code */
+  .note {
+    padding: 15px 15px 15px 15px;
+  }
+  
+  /* confirm */
+  .confirm tr td {
+    font-size: 1.0rem !important;
+  }
+  .confirm-message-wrapper {
+    font-size: 1.0rem !important;
+  }
+  .wordwrap {
+    display: flex;
+  }
+  .topspace {
+    margin-top: 15px;
+  }
+  .questionnaire_input {
+    margin-top: 18px !important;
+  }
+}
+
+/* 横向き対応 */
+@media screen and (max-width:928px) and (orientation: landscape) {
+  .register .logo {
+    margin-top: 10px;
+  }
+  .register .logo img {
+    height: 40px !important;
+  }
+  .register .content {
+    margin-top: 10px;
+  }
+  .register .content h1 {
+    font-size: 30px !important;
+  }
+  .register .content h3 {
+    font-size: 22px !important;
+  }
+  .register .content td:first-child {
+    width: 80px;
+  }
+  /* .title {
+    font-size: 30px !important;
+  }
+  .sub-title {
+    font-size: 1.0rem !important;
+  } */
+  .mt-element-step .step-line .mt-step-col {
+    padding: 10px 0 !important;
+    text-align: center;
+  }
+
+  .font-highlight {
+    font-size: 1.0rem !important;
+  }
+
+  .register .content p {
+    font-size: 1.0rem !important;
+  }
+  .form-group.form-md-line-input {
+    margin-bottom: 40px;
+  }
+
+  /* credit */
+  .credit-card-description {
+    font-size: 1.0rem !important;
+  }
+
+  /* confirm */
+  .confirm tr td {
+    font-size: 1.0rem !important;
+  }
+  .confirm-message-wrapper {
+    font-size: 1.0rem !important;
+  }
+  .topspace {
+    margin-top: 15px;
+  }
+}

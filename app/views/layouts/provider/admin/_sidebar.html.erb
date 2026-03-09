@@ -1,0 +1,75 @@
+<% content_for :sidebar do %>
+	<ul class="page-sidebar-menu page-header-fixed" data-keep-expanded="true" data-auto-scroll="true" data-slide-speed="200" style="padding-top: 20px;">
+   <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+    <li class="sidebar-toggler-wrapper hide">
+      <div class="sidebar-toggler">
+        <span></span>
+      </div>
+    </li>
+    <!-- END SIDEBAR TOGGLER BUTTON -->
+    <!-- BEGIN HEADING -->
+    <li class="heading">
+      <h3>管理者サイト</h3>
+      <div class="account-info d-flex align-items-center">
+        <% if current_provider_administrator["icon_image"].present? && current_provider_administrator["icon_image"]["url"].present? %>
+          <img alt="" class="cell-img" src="<%= current_provider_administrator["icon_image"]["url"] %>">
+        <% else %>
+          <img alt="" class="cell-img" src="/assets/custom/img/default-user.png">
+        <% end %>
+        <span class="cell-text desc">
+        <% if provider_administrator_logged_in? %>
+          <span class="font-white"><%= current_provider_administrator["name"] %></span> <i class="fa fa-lock font-yellow-crusta"></i> <br/>
+          <span class="font-grey-silver"><small><%= current_provider_administrator["organization"] %></small></span>
+        <% end %>
+        </span>
+      </div>
+    </li>
+    <!-- END HEADING -->
+    <!-- BEGIN USER -->
+    <li class="nav-item <% if page == 'customer' %> start active open <% end %>" style="display:block;">
+      <a href="/admin/customers" class="nav-link">
+        <i class="fa fa-building"></i>
+        <span class="title">企業</span>
+        <span class="arrow"></span>
+      </a>
+      <ul class="sub-menu">
+        <li class="nav-item <% if page =='customer' && child =='index' %> start active open <% end %>" style="display:block;">
+          <a href="/admin/customers" class="nav-link">
+            <i class="fa fa-list"></i>
+            <span class="title">一覧</span>
+          </a>
+        </li>
+        <li class="nav-item <% if page =='customer' && child =='create' %> start active open <% end %>" style="display:block;">
+          <a href="/admin/customers/create" class="nav-link">
+            <i class="fa fa-plus"></i>
+            <span class="title">登録</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <!-- END USER -->
+    <!-- MEMBER -->
+    <li class="nav-item <% if page == 'member' %> start active open <% end %>" style="display:block;">
+      <a href="/admin/members" class="nav-link">
+        <i class="fa fa-user"></i>
+        <span class="title">メンバー</span>
+        <span class="arrow"></span>
+      </a>
+      <ul class="sub-menu">
+        <li class="nav-item <% if page =='member' && child =='index' %> start active open <% end %>" style="display:block;">
+          <a href="/admin/members" class="nav-link">
+            <i class="fa fa-list"></i>
+            <span class="title">一覧</span>
+          </a>
+        </li>
+        <li class="nav-item <% if page =='member' && child =='create' %> start active open <% end %>" style="display:block;">
+          <a href="/admin/members/create" class="nav-link">
+            <i class="fa fa-plus"></i>
+            <span class="title">登録</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <!-- END MEMBER -->
+	</ul>
+<% end %>

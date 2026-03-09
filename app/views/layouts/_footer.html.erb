@@ -1,0 +1,31 @@
+<% content_for :footer do %>
+  <% if current_personal_user.present? ? (current_personal_user["api_account"].present? ? true : false) : false %>
+    <div class="page-footer">
+      <div class="page-footer-inner">Copyright © 2016 Total Brain Care CO., LTD. & LEDEX Corporation All Rights Reserved.</div>
+      <div class="page-footer-link">
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B047.pdf" target="_blank">利用規約 <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B006.pdf" target="_blank">当社の個人情報の取り扱いについて <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B003.pdf" target="_blank">個人情報保護方針 <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B019.pdf" target="_blank">特定商取引法に基づく表示 <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/company/" target="_blank">運営会社 <i class="fa fa-external-link"></i></a>
+      </div>
+      <div class="scroll-to-top">
+        <i class="icon-arrow-up"></i>
+      </div>
+    </div>
+  <% else %>
+    <div class="page-footer">
+      <div class="page-footer-inner">Copyright © 2016 Total Brain Care CO., LTD. & LEDEX Corporation All Rights Reserved.</div>
+      <div class="page-footer-link">
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B014.pdf" target="_blank">利用規約 <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B006.pdf" target="_blank">当社の個人情報の取り扱いについて <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B003.pdf" target="_blank">個人情報保護方針 <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/wp/wp-content/uploads/B019.pdf" target="_blank">特定商取引法に基づく表示 <i class="fa fa-file-pdf-o"></i></a>
+        <a class="btn_link" href="http://tbcare.jp/company/" target="_blank">運営会社 <i class="fa fa-external-link"></i></a>
+      </div>
+      <div class="scroll-to-top">
+        <i class="icon-arrow-up"></i>
+      </div>
+    </div>
+  <% end %>
+<% end %>

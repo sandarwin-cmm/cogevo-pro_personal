@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title><%= yield :title %></title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="" name="description" />
+  <meta content="" name="author" />
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <style>
+    .dataTables_wrapper .dataTables_processing {
+      width: 500px !important;
+      margin-left: -250px !important;
+    }
+  </style>
+  <%= yield :styles %>
+</head>
+<body class="<%= yield :class %>">
+  <div class="logo">
+    <a href="#">
+      <% if personal_host? %>
+        <img src="/assets/custom/img/logo-light.png" alt="" height="60px" />
+      <% else %>
+        <img src="/assets/pro/customer/custom/img/logo-light.png" alt="" height="60px" />
+      <% end %>
+    </a>
+  </div>
+
+  <% if session[:flash_message] %>
+    <div class="alert alert-success">
+      <%= flash[:flash_message]%>
+    </div>
+  <% end %>
+  <%= yield :content %>
+  <%= yield :footer %>
+  <%= yield :scripts %>
+  <script>
+    $.ajaxSetup({
+      headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+      }
+    });
+  </script>
+  <script>
+    // footer link
+    $(function(){
+      <% if(session[:CGEV_APP_LOGIN_STATUS]) %> 
+        $(document).on('click', '.btn_link', function(e) {
+          var url = $(this).attr('href');
+          if(window.webkit && window.webkit.messageHandlers)
+          {
+            var data = {type: 'systembrowser', url: url};
+            var json = JSON.stringify(data);
+            webkit.messageHandlers.cordova_iab.postMessage(json);
+            return false;
+          }
+          return false;
+        });
+      <% else %>
+        $(document).on('click', '.btn_link', function(e) {
+          var url = $(this).attr('href');
+          window.open(url, '_blank');
+          return false;
+        });
+      <% end %>
+    });
+  </script>
+  <%= yield :page_scripts %>
+</body>
+</html>

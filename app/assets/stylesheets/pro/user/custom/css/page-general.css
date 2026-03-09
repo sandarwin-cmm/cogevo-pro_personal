@@ -1,0 +1,124 @@
+/*****************************************
+ 汎用ページ向けスタイル
+******************************************/
+
+.general {
+  background-color: #ecedf0 !important;
+  background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+}
+
+.general .logo {
+  margin: 0 auto;
+  margin-top: 60px;
+  padding: 15px;
+  text-align: center;
+}
+
+
+/*.general-content {
+   background: url('../img/bg-high.jpg') center center / cover no-repeat fixed;
+ }*/
+
+.general .content {
+  background-color: white;
+  -webkit-border-radius: 7px;
+  -moz-border-radius: 7px;
+  -ms-border-radius: 7px;
+  -o-border-radius: 7px;
+  border-radius: 7px;
+  width: 650px;
+  margin: 40px auto 100px auto;
+  padding: 30px 30px 15px 30px;
+  padding-top: 10px;
+  position: relative;
+}
+
+.general .content h3 {
+  color: #4db3a5;
+  text-align: left;
+  font-size: 28px;
+  font-weight: 400 !important;
+}
+
+.general .content h4 {
+  color: #555;
+}
+
+.general .content .hint {
+  color: #999;
+  padding: 0;
+  margin: 15px 0 7px 0;
+}
+
+.general .content td:first-child {
+  width: 220px;
+}
+
+/* 同意画面 */
+
+.general .content .confirm-message-wrapper {
+  margin: 30px 15px;
+}
+
+.general .content .confirm-wrapper {
+  margin: 30px 15px 20px 15px;
+  text-align: center;
+}
+
+.general .content .confirm-wrapper a {
+  margin-right: 10px;
+}
+
+.general .content .confirm-form {
+  margin: 30px 15px;
+  text-align: center;
+}
+
+.general .content .confirm-form button {
+  margin-top: 10px;
+  margin-right: 10px;
+}
+
+
+/* iPad */
+
+@media (max-width: 768px) {
+  .general .logo {
+    margin-top: 10px;
+  }
+  .general .logo img {
+    height: 50px !important;
+  }
+  .general .content {
+    width: 550px;
+    margin-top: 10px;
+  }
+  .general .content h3 {
+    font-size: 22px;
+  }
+  .general .content td:first-child {
+    width: 80px;
+  }
+}
+
+
+/* iPhone Plus */
+
+@media (max-width: 414px) {
+  .general .logo {
+    margin-top: 10px;
+  }
+  .general .logo img {
+    height: 40px !important;
+  }
+  .general .content {
+    width: 280px;
+    margin-top: 10px;
+  }
+  .general .content h3 {
+    font-size: 22px;
+  }
+  .general .content td:first-child {
+    width: 80px;
+  }
+}

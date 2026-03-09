@@ -1,0 +1,28 @@
+<% content_for :head do %>
+  <meta charset="utf-8" />
+  <title><%= yield :title %>｜CogEvoプロバイダ健康アプリ</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="<%= yield :description %>｜CogEvoプロバイダ健康アプリ" name="description" />
+  <meta content="" name="author" />
+  <meta name="robots" content="noindex, nofollow">
+  
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+    <% if page == 'login' %>
+      <link rel="manifest" href="/assets/pro/customer/manifest.json">
+    <% end %>
+  <%= stylesheet_link_tag "https://fonts.googleapis.com/css?family=Open+Sans:400,700" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap/css/bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/css/components-md.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/css/plugins-md.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/layouts/layout/css/layout.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/layouts/layout/css/themes/blue.min.css" %>
+  <%= yield :styles %>
+  <style>
+    .dataTables_wrapper .dataTables_processing {
+      width: 400px !important;
+      margin-left: -200px !important;
+    }
+  </style>
+<% end %>

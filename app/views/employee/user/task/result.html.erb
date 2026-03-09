@@ -1,0 +1,292 @@
+<% content_for :title do %><%= t 'messages.Today Results' %><% end %>
+<% content_for :description do %><%= t 'messages.Today Results' %><% end %>
+<% content_for :styles do %>
+  <%= render "layouts/provider/employee/style" %>
+  <style>
+      .next-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .intro {
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        font-size: 10px !important;
+        margin-bottom: 12px;
+      }
+      .portlet-body {
+        margin-top: 50px;
+      }
+      .cup-container {
+        text-align: center;
+        position: relative;
+        display: inline-block;
+      }
+      .cup {
+        position: relative;
+        width: 134px;
+        height: 124px;
+        border: 10px solid #00c2a8;
+        border-radius: 0 0 60px 60px;
+        background: white;
+      }
+      .inner {
+        position: absolute;
+        top: 0;
+        left: 1px;
+        right: 1px;
+        bottom: 2px;
+        border-radius: 0 0 50px 50px;
+        overflow: hidden;
+        z-index: 1;
+        background: white;
+      }
+      .liquid {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0;
+        background: #00c2a8;
+        border-bottom-left-radius: 45px;
+        border-bottom-right-radius: 45px;
+        transition: height 0.6s ease, background 0.6s ease;
+        z-index: 1;
+      }
+      .value {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 22px;
+        font-weight: bold;
+        color: magenta;
+        z-index: 2;
+      }
+      .handle {
+       position: absolute;
+        right: -29px;
+        top: 25px;
+        width: 35px;
+        height: 45px;
+        border: 6px solid #00c2a8;
+        border-radius: 50%;
+        background: transparent;
+      }
+      .liquid.special {
+        background: yellow;
+      }
+      .value.special {
+        color: magenta;
+      }
+      .flag {
+        display: none;
+        position: absolute;
+        top: -72px;
+        right: -16px;
+        width: 80px;
+        height: 80px;
+        transform: rotate(25deg);
+        transform-origin: bottom left;
+        z-index: 3;
+      }
+      .flag::before {
+        content: "";
+        position: absolute;
+        left: 38px;
+        bottom: 0;
+        width: 4px;
+        height: 80px;
+        background: yellow;
+      }
+      .flag::after {
+        content: "";
+        position: absolute;
+        left: 39px;
+        top: 0;
+        width: 54px;
+        height: 34px;
+        background: #F6F404;
+        clip-path: polygon(0 0, 100% 20%, 85% 50%, 100% 80%, 0 100%);
+        border-radius: 2px;
+      }
+      .content {
+        background-color: white;
+        margin: auto auto 10px auto;
+        padding: 20px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      @media (max-width: 480px) {
+        .record-heading {
+          display: flex;
+          justify-content: start;
+          align-items: start;
+        }
+        .user-header {
+          display: flex;
+          flex-direction: column;
+          justify-content: start;
+        }
+        
+      }
+  </style>
+<% end %>
+<%= render "layouts/provider/employee/head" %>
+<% content_for :searchbox do %>
+<% end %>
+<% content_for :body_class do %>
+  page-header-fixed page-sidebar-closed-hide-logo page-content-white page-full-width page-md app-root
+<% end %>
+<% content_for :content do %>
+<!-- BEGIN CONTENT -->
+<div class="content animsition">
+  <!-- BEGIN MOBILE WARNING -->
+
+  <!-- END MOBILE WARNING -->
+  <!-- BEGIN PAGE -->
+  <section class="a4page" style="margin-top: 20px;">
+    <div class="portlet light bordered">
+      <div class="portlet-body" style="margin-top: 0;">
+        <div class="row record-heading" style="margin:10px 0px 30px;">
+          <img alt="" class="header-img" src="
+            <%= @result['icon_image'] %>" />
+            <div class="user-header">
+              <span class="caption-subject header-text bold"><%= t 'messages.〇s results for today', name: @result['name'] %>
+              </span>
+              <span class="score pull-right"><%= t 'messages.Time and date of the result' %>: <%= @result['played_at'] %>
+              </span>
+            </div>
+          <div class="intro">
+            <span><%= t 'messages.Introduction' %>
+            </span>
+          </div>
+          <div class="row">
+            <!-- BEGIN SCORE GRAPH -->
+            <div class="portlet light bordered">
+              <div class="portlet-title tabbable-line">
+                <div class="caption">
+                  <span class="caption-subject"><%= t "messages.Mental today's practice" %>
+                  </span>
+                </div>
+              </div>
+              <div class="portlet-body">
+                <div class="tab-content">
+                  <div class="tab-pane active" id="chart1">
+                    <div class="row" style="display: flex; justify-content: center;">
+                      <div class="cup-container">
+                        <div class="cup" id="cup">
+                          <div class="inner">
+                            <div class="liquid" id="liquid"></div>
+                          </div>
+                          <div class="value" id="value"></div>
+                        </div>
+                        <div class="handle"></div>
+                        <div class="flag" id="flag"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- END SCORE GRAPH -->
+            <!-- BEGIN COMMENT -->
+            <div class="portlet light bordered">
+              <div class="portlet-title tabbable-line">
+                <div class="caption">
+                  <span class="caption-subject"><%= t 'messages.Mental Comments' %>
+                  </span>
+                </div>
+              </div>
+              <div class="portlet-body" style="text-align: center;">
+                <div id="comment"></div>
+              </div>
+            </div>
+            <!-- END COMMENT -->
+          </div>
+          <div class="next-button">
+            <a href="/user/task/motivation_result?key=<%= @result['session'] %>" class="btn blue btn-circle btn-panel-title btn-navigation no-print animsition-link" data-placement="bottom" data-original-title=" <%= t 'messages.Look at your records so far' %>">
+              <span>
+                <i class="fa fa-arrow-right"></i><%= t 'messages.To the Next' %>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END PAGE -->
+  <!-- END CONTENT -->
+</div>
+<% end %>
+<% content_for :scripts do %>
+  <%= render "layouts/provider/employee/script" %>
+<% end %>
+<% content_for :page_scripts do %>
+  <script>
+    (function () {
+      function updateCup(score, isFlag, commentText) {
+        const maxScore = <%= CONSTANTS::CUP_MAX_SCORE %>;
+        const liquidEl = document.getElementById('liquid');
+        const valueEl  = document.getElementById('value');
+        const flagEl   = document.getElementById('flag');
+        const comment = document.getElementById("comment");
+
+        comment.innerHTML += commentText;
+        if (!liquidEl || !valueEl) return;
+        valueEl.textContent = score;
+        if (isFlag) {
+          liquidEl.style.height = '100%';
+          liquidEl.style.background = 'yellow';
+          if (flagEl) flagEl.style.display = 'block';
+        } else {
+          if (flagEl) flagEl.style.display = 'none';
+          const clamped = Math.max(0, Math.min(score, maxScore));
+          liquidEl.style.height = (clamped / maxScore * 100) + '%';
+          liquidEl.style.background = '#00CDAF';
+        }
+      }
+
+      function mental() {
+        var data = {
+          key: <%== (@result['session'] || "").to_json %>,
+          locale: <%== (session['employee_language'] || "").to_json %>
+        };
+
+        $.ajax({
+          url: '/user/task/mental',
+          type: 'get',
+          data: data,
+          dataType: 'json'
+        }).done(function(resp) {
+          const score = Number(resp['mental_performance'] || 0);
+          const isFlag = resp['flag_status'] === true || resp['flag_status'] === 1 || resp['flag_status'] === '1' || resp['flag_status'] === 'true';
+          const commentText = resp['comment'] || "";
+          updateCup(score, isFlag, commentText);
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+          console.error('mental ajax failed', textStatus, errorThrown);
+        });
+      }
+
+      function init() {
+      const cup = document.getElementById('cup');
+      if (cup) {
+        mental();
+      } else {
+        console.warn('cup not found in DOM yet');
+      }
+    }
+    if (!window.mentalInitBound) {
+      document.addEventListener("DOMContentLoaded", init);
+      window.mentalInitBound = true;
+    }
+
+    })();
+  </script>
+<% end %>
+
+

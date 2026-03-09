@@ -1,0 +1,57 @@
+<% content_for :navbar do %>
+  <div class="page-header navbar navbar-fixed-top">
+    <!-- BEGIN HEADER INNER -->
+    <div class="page-header-inner ">
+      <!-- BEGIN LOGO -->
+      <div class="page-logo">
+        <a href="/admin/customers"><img src="/assets/pro/customer/custom/img/logo-light.png" height="26px" alt="logo" class="logo-default" /> </a>
+        <div class="menu-toggler sidebar-toggler">
+          <span></span>
+        </div>
+      </div>
+      <!-- END LOGO -->
+      <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+      <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+        <span></span>
+      </a>
+      <!-- END RESPONSIVE MENU TOGGLER -->
+      <!-- BEGIN TOP NAVIGATION MENU -->
+      <div class="top-menu">
+        <ul class="nav navbar-nav pull-right">
+          <!-- BEGIN USER LOGIN DROPDOWN -->
+          <li class="dropdown dropdown-user">
+            <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+              <% if current_provider_administrator["icon_image"].present? && current_provider_administrator["icon_image"]["url"].present? %>
+                <img alt="" class="cell-img" src="<%= current_provider_administrator["icon_image"]["url"] %>">
+              <% else %>
+                <img alt="" class="cell-img" src="/assets/custom/img/default-user.png">
+              <% end %>
+              <i class="fa fa-angle-down"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-default">
+              <li>
+                <a id="logout" href='/admin/logout'><i class="fa fa-sign-out"></i> ログアウト </a>
+              </li>
+            </ul>
+          </li>
+          <!-- END USER LOGIN DROPDOWN -->
+        </ul>
+      </div>
+      <!-- END TOP NAVIGATION MENU -->
+    </div>
+    <!-- END HEADER INNER -->
+  </div>
+<% end %>
+<% content_for :page_scripts do %>
+  <script type="text/javascript">
+    var license = window.localStorage.getItem('noukatsu_customer_license');
+    $('#logout').click(function(e) {
+      // clear all local storage
+      window.localStorage.clear()
+      // set noukatsu_customer_license
+      if(('localStorage' in window) && (window.localStorage !== null)){
+        window.localStorage.setItem('noukatsu_customer_license', license);
+      }
+    });
+  </script>
+<% end %>

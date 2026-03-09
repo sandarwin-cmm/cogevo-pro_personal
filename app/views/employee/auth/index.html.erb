@@ -1,0 +1,29 @@
+<% content_for :styles do %>
+  <%= render "layouts/provider/employee/login/style" %>
+  <style>
+    @media (max-width: 480px) {
+      .content {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/employee/top_page_head_plain", page: 'login' %>
+
+<% content_for :class do %>login page-footer-fixed page-md app-root<% end %>
+  <% content_for :content do %>
+    <div class="content text-center" style="margin-top:10px; margin-bottom:58px;max-width: 900px; width: 100%;">
+      <p class="form-desc">CogEvoプロバイダ健康アプリ従業員向けサイトへようこそ</p>
+        <% target_path =
+            (provider_employee_user_logged_in? && current_provider_employee_token.present?) ?
+              "/dashboard" :
+              "/login"
+        %>
+        <a href="<%= target_path %>" class="btn btn-primary" style="display:inline-block; margin-bottom:30px;">
+          ログインして従業員向けサイトへ移動
+        </a>
+    </div>
+  <% end %>
+<%= render "layouts/provider/employee/body_plain", page: 'login' %>

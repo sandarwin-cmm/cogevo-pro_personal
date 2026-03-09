@@ -1,0 +1,359 @@
+<%= content_for :title do %>メンバー編集<% end %>
+
+<%= content_for :description do %>メンバー編集<% end %>
+
+<% content_for :styles do %>
+  <%= render "layouts/style" %>
+  <style>
+    /* アラートメッセージのスタイル統一 */
+    .alert .icon {
+        float: left;
+        margin-right: 10px;
+        font-size: 14px; /* アイコンサイズを統一 */
+    }
+    .alert .text {
+        font-size: 12px !important;
+        margin-right: 15px;
+        overflow: hidden;
+        display: block;
+    }
+    .alert .close {
+        margin-top: -2px;
+        float: right;
+        padding:0;
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/admin/head" %> 
+<%= render "layouts/provider/admin/navbar" %> 
+<%= render "layouts/provider/admin/sidebar", page: 'member', child: 'index' %> 
+
+<% content_for :page_header do %>
+  <h1 class="page-title"> メンバー
+    <small><%= "#{CONSTANTS::LABEL_HEALTH_COMPANY}の#{CONSTANTS::LABEL_MEMBER}を管理します。" %></small>  
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+   <ul class="page-breadcrumb">
+    <li>
+     <span><i class="fa fa-user"></i> メンバー</span>
+      <i class="fa fa-angle-right"></i>
+    </li>
+    <li>
+     <a href="/admin/members">一覧</a>
+     <i class="fa fa-angle-right"></i>
+    </li>
+    <li>
+     <span> 編集</span>
+    </li>
+   </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+<!-- BEGIN CONTENT -->
+<div class="portlet light bordered">
+  <div class="portlet-title">
+    <div class="caption">
+      <span class="caption-subject bold">メンバーを編集</span>
+      <span class="caption-helper">下記のフォームにメンバーの情報を入力してください。アスタリスク(*)は入力必須です。</span>
+    </div>
+  </div>
+  <div class="portlet-body">
+    <!-- BEGIN FORM -->
+    <form method="POST" id="form-edit-id" action="/admin/members/update" enctype="multipart/form-data">
+      <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+      <input type="hidden" name="uuid" value="<%= @data['uuid'] %>">
+
+      <% if flash[:errors] %>
+        <div class="alert alert-danger flash-danger">
+          <button class="close" data-close="alert"></button>
+          <% flash[:errors].each do |error| %>
+            <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div><%= error %></div>
+          <% end %>
+        </div>
+      <% end %>
+      <% if(flash[:flash_message_error]) %>
+        <div class="alert alert-danger flash-danger">
+          <button class="close" data-close="alert"></button>
+          <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div><%= flash[:flash_message_error] %></div>
+        </div>
+      <% end %>
+      <% if(flash[:flash_message_success]) %>
+        <div class="alert alert-success">
+          <button class="close" data-close="alert"></button>
+          <div class="icon"><i class="fa fa-check"></i></div><div class="text">変更を保存しました。</div>
+        </div>
+      <% end %>
+
+      <!-- BEGIN ALERT -->
+      <div class="alert alert-success display-hide">
+        <button class="close" data-close="alert"></button>
+        <span></span>
+      </div>
+      <div class="alert alert-danger display-hide">
+        <button class="close" data-close="alert"></button>
+        <span></span>
+      </div>
+      <!-- END ALERT -->
+      <!-- BEGIN FORM BODY -->
+      <div class="form-body">
+        <!-- BEGIN PROFILE -->
+        <div class="row">
+          <!-- BEGIN LEFT AREA -->
+          <div class="col-md-4">
+            <div class="form-group">
+              <div class="fileinput fileinput-new" data-provides="fileinput">
+                <div class="fileinput-new thumbnail" style="width: 150px; height: 150px;">
+                  <img src="<%= @data['icon_image'] %>" alt="">
+                </div>
+                <div class="fileinput-preview fileinput-exists thumbnail" style="max-width: 150px; max-height: 150px;"> </div>
+                <div>
+                  <span class="btn default btn-file">
+                    <span class="fileinput-new"> 画像を選択 </span>
+                    <span class="fileinput-exists"> 変更 </span>
+                    <input type="file" name="icon_image">
+                  </span>
+                  <a href="javascript:;" class="btn default fileinput-exists" data-dismiss="fileinput"> 標準画像に戻す </a>
+                </div>
+              </div>
+              <div class="clearfix margin-top-10">
+                <span class="text-muted text-supplement">選択された画像のサイズが500 x 500を越える場合、自動的に縮小されます。</span>
+              </div>
+            </div>
+          </div>
+          <!-- END LEFT AREA -->
+
+          <!-- BEGIN RIGHT AREA -->
+          <div class="col-md-8">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group form-md-line-input form-md-floating-label">
+                  <div class="input-icon right">
+                    <input type="text" class="form-control" name="person" id="form_control_person" value="<%= @old_data['person'].presence || @data['name'] %>">
+                    <label for="form_control_person">氏名<span class="required">*</span></label>
+                    <span class="help-block"></span>
+                    <i class="fa fa-user"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group form-md-line-input form-md-floating-label">
+                  <div class="input-icon right">
+                    <input type="text" class="form-control" name="company" id="form_control_company" value="<%= @old_data['company'].presence || @data['organization'] %>">
+                    <label for="form_control_company">所属</label>
+                    <span class="help-block"></span>
+                    <i class="fa fa-user"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group form-md-line-input form-md-floating-label">
+                  <div class="input-icon right">
+                    <input type="email" class="form-control" name="email" id="form_control_email" value="<%= @old_data['email'].presence || @data['email'] %>">
+                    <label for="form_control_email">メールアドレス<span class="required">*</span></label>
+                    <span class="help-block"></span>
+                    <i class="fa fa-envelope"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group form-md-line-input form-md-floating-label">
+                  <div class="input-group">
+                    <div class="input-group-control">
+                      <input type="password" class="form-control edited" name="password" id="fc_password" value="********" readonly="" disabled="">
+                      <label for="fc_password">パスワード<span class="required" aria-required="true">*</span></label>
+                      <span class="help-block"></span>
+                    </div>
+                    <div class="input-group-btn btn-right">
+                      <a href="/admin/members/edit_password?uuid=<%= @data['uuid'] %>" class="btn btn-sm green-haze" type="button" id="change_password">パスワード変更</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="alert alert-info">
+                  <div class="icon"><i class="fa fa-info-circle"></i></div>
+                  <span class="text">メールアドレスとパスワードがこのメンバーのログイン情報になります。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END RIGHT AREA -->
+        </div>
+        <!-- END PROFILE -->
+      </div>
+      <!-- END FORM BODY -->
+      <hr/>
+      <div class="form-actions">
+        <button id="save" type="submit" class="btn btn-primary">変更を保存</button>
+      </div>
+    </form>
+    <!-- END FORM -->
+  </div>
+</div>
+  <!-- END CONTENT -->
+<% end %>
+<%= content_for :scripts do %>
+  <%= render "layouts/member/script" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/alert-message.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/select2-group.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/sidemenu.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/global/plugins/jquery-validation/js/jquery.validate.min.js" %>
+<% end %>
+<% content_for :page_scripts do %>
+  <script>
+    var FormValidation = function () {
+      var handleForm = function () {
+        var $form = $('form');
+        var $error_flash = $('.flash-danger', $form);
+        var $error = $('.alert-danger', $form);
+        var $success = $('.alert-success', $form);
+
+        $form.validate({
+          errorElement: 'span', //default input error message container
+          errorClass: 'help-block', // default input error message class
+          focusInvalid: false, // do not focus the last invalid input
+          rules: {
+            person: {
+              required: true,
+              maxlength: 100
+            },
+            email: {
+              required: true,
+              email: true,
+              maxlength: 255
+            },
+            company: {
+              maxlength: 100,
+            }
+          },
+          messages: {
+            // personFurigana: {
+            //     hiragana: "全角ひらがなで入力してください。"
+            // },
+            // companyFurigana: {
+            //     hiragana: "全角ひらがなで入力してください。"
+            // },
+            person: { required: "氏名を入力してください。", maxlength: "氏名100文字以内で入力してください。" },
+            company: { maxlength: "所属100文字以内で入力してください。" },
+            email: {
+                required: "メールアドレスを入力してください。",
+                email: "有効なメールアドレスを入力してください。",
+                maxlength: "メールアドレス255文字以内で入力してください。" 
+              },
+          },
+
+          // display error alert on form submit
+          invalidHandler: function (event, validator) {
+            $error.children('span').html(toAlertMessage('fa-exclamation-circle', '赤線部分のエラーを修正してください。'));
+            $error.slideDown('fast');
+            $error_flash.hide();
+            $success.hide();
+            App.scrollTo($error, -200);
+          },
+
+          // hightlight error inputs
+          highlight: function (element) {
+            // set error class to the control group
+            $(element).closest('.form-group').addClass('has-error');
+            $(element).next('.select2-container').addClass('has-error');
+          },
+
+          success: function (label) {
+            label.closest('.form-group').removeClass('has-error');
+            label.remove();
+          },
+
+          errorPlacement: function (error, element) {
+            if (element.is(':checkbox')) {
+              error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+            } else if (element.is(':radio')) {
+              error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+            } else {
+              error.insertAfter(element); // for other inputs, just perform default behavior
+            }
+          },
+
+          submitHandler: function (form) {
+            $error.hide();
+            $error_flash.hide();
+
+            // Prevent double submission
+            if ($form.data('submitting')) return false;
+            $form.data('submitting', true);
+
+            var email = $('#form_control_email').val().trim();
+            var uuid  = $('input[name="uuid"]').val();
+            var hasErrors = false;
+
+            // First check basic validations
+            if (!$form.valid()) {
+              $form.data('submitting', false);
+              return false;
+            }
+
+            $.ajax({
+              url: '/admin/members/check_email_exist',
+              contentType: 'application/json',
+              data: {email: email, uuid: uuid},
+              dataType: 'json',
+              async: false
+            }).done(function(data) {
+              if(data.counts > 0) {
+                $error.children('span').html(toAlertMessage('fa-exclamation-circle text-danger', 'メールアドレスは既に存在します。'));
+                $success.hide();
+                $error.slideDown('fast');
+                $('#form_control_email').closest('.form-group').addClass('has-error');
+                App.scrollTo($error, -200);
+                hasErrors = true;
+              }
+            }).fail(function() {
+              hasErrors = true;
+            });
+
+            if (!hasErrors) {
+              form.submit(); // finally submit
+            } else {
+              $form.data('submitting', false);
+            }
+
+            return false;
+          }
+
+        });
+        // $.validator.addMethod("hiragana", function (value, element) {
+        //     return this.optional(element) || /^([ぁ-んー\s]+)$/.test(value);
+        // });
+        $.validator.addMethod("validatePasswordFormat", function (value) {
+          return /^(?=.*?[a-zA-Z])(?=.*?\d)[!-~]*$/.test(value);
+        });
+
+        $('form input').keypress(function (e) {
+          if (e.which == 13) {
+            if ($form.validate().form()) {
+              $form.submit(); //form validation success, call ajax form submit
+            }
+            return false;
+          }
+        });
+      }
+
+      return {
+        //main function to initiate the module
+        init: function () {
+          handleForm();
+        }
+      };
+
+    }();
+    jQuery(document).ready(function() {
+      FormValidation.init();
+    });
+  </script>
+<% end %>

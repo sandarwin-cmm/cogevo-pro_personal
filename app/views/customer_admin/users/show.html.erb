@@ -1,0 +1,195 @@
+<% content_for :title do %>従業員詳細<% end %>
+
+<% content_for :description do %>従業員の詳細情報を表示します。<% end %>
+
+<% content_for :styles do %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2-bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-select/css/bootstrap-select.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/font-awesome/css/font-awesome.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/magnific-popup/magnific-popup.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/modal.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom-theme.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/nk-color.css" %>
+
+  <style>
+    .readonly-field {
+      border-bottom: 1px solid #EEEEEE;
+      padding-bottom: 0.5rem;
+      background-color: transparent;
+      margin-bottom: 2rem;
+      font-size: 1.65rem;
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      color: #495057;
+      /* Wrapping long text */
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    
+    .form-label {
+      font-weight: 500;
+      font-size: 1.5rem;
+      color: rgb(136, 136, 136);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .password_border {
+      border: 1px solid #bbb;
+    }
+
+    .margin_overwrite {
+      margin-bottom: 15px;
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/customer_admin/head" %>
+<%= render "layouts/provider/customer_admin/navbar" %>
+<%= render "layouts/provider/customer_admin/sidebar", page: 'user', child: 'show' %>
+
+<% content_for :page_header do %>
+  <h1 class="page-title">
+    <%= CONSTANTS::EMPLOYEE %>
+    <small><%= CONSTANTS::LABEL_HEALTH_COMPANY %>の<%= CONSTANTS::EMPLOYEE %>を管理します。</small>
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li>
+        <span><i class="fa fa-user"></i> 従業員</span>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <%= link_to "一覧", "/customer_admin/users" %>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span>詳細</span>
+      </li>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <div class="container-fluid py-3 panel panel-primary">
+    <div class="card shadow-sm">
+      <div class="card-body panel-body">
+        <div class="row g-3 d-flex align-items-stretch">
+          <!-- Profile Image -->
+          <div class="col-12 col-md-3 text-start margin_overwrite h-100">
+            <div class="mb-2">
+              <img src="<%= @results['icon_image'].presence || asset_path('user/icon/default-user.png') %>"
+                   alt="Profile"
+                   class="img-thumbnail"
+                   style="width:150px; height:150px;">
+            </div>
+            <small class="text-muted d-block mt-2 mb-3">
+              プロフィール画像
+            </small>
+          </div>
+
+          <!-- Profile Info -->
+          <div class="col-12 col-md-8 text-start h-100">
+
+            <!-- Row 1: Labels (Name & Furigana) -->
+            <div class="row g-3 mb-1">
+              <div class="col-12 col-md-6">
+                <label class="form-label">氏名</label>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">ふりがな</label>
+              </div>
+            </div>
+
+            <!-- Row 2: Values (Name & Furigana) -->
+            <div class="row g-3 mb-3 align-items-stretch">
+            <div class="col-12 col-md-6">
+              <div class="readonly-field" style="height:100%;"><%= @results['name'] %></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="readonly-field" style="height:100%;"><%= @results['kana'] %> </div>
+            </div>
+          </div>
+
+            <!-- Row 3: Labels (Gender & Birthday) -->
+            <div class="row g-3 mb-1">
+              <div class="col-12 col-md-6">
+                <label class="form-label">性別</label>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">生年月日</label>
+              </div>
+            </div>
+
+            <!-- Row 4: Values (Gender & Birthday) -->
+            <div class="row g-3 mb-3 align-items-stretch">
+              <div class="col-12 col-md-6">
+                <div class="readonly-field" style="height:100%;"><%= case @results['gender'].to_i
+                      when 1 then '女性'
+                      when 2 then '男性'
+                      when 3 then 'その他'
+                      else '未設定'
+                      end %></div>
+              </div>
+              <div class="col-12 col-md-6 d-flex">
+                <div class="readonly-field flex-fill"><%= Date.parse(@results['birthday']).strftime("%Y年%m月%d日") %></div>
+              </div>
+            </div>
+            
+            <!-- Row 7: Labels (Employee Code & Email) -->
+            <div class="row g-3 mb-1">
+              <div class="col-12 col-md-6">
+                <label class="form-label">従業員番号</label>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">メールアドレス</label>
+              </div>
+            </div>
+
+            <!-- Row 8: Values (Employee Code & Email) -->
+            <div class="row g-3 mb-3 d-flex align-items-stretch">
+              <div class="col-12 col-md-6 d-flex">
+                <div class="readonly-field flex-fill"><%= @results['provider_company_user_code'] %></div>
+              </div>
+              <div class="col-12 col-md-6 d-flex">
+                <div class="readonly-field flex-fill"><%= @results['email'] %></div>
+              </div>
+            </div>
+
+            <!-- Row 5: Labels (Launguage & Password) -->
+            <div class="row g-3 mb-1">
+              <div class="col-12 col-md-6">
+                <label class="form-label">言語</label>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label">パスワード</label>
+              </div>
+            </div>
+
+            <!-- Row 6: Values (Launguage & Password) -->
+            <div class="row g-3 mb-3 d-flex align-items-stretch">
+              <div class="col-12 col-md-6 d-flex">
+                <div class="readonly-field flex-fill"><%= @results['language_name'] %> </div>
+              </div>
+              <div class="col-12 col-md-6 d-flex">
+                <div class="readonly-field flex-fill">********</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :scripts do %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/alert-message.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/select2-group.js" %>
+  <%= javascript_include_tag "/assets/pro/customer/custom/scripts/sidemenu.js" %>
+<% end %>

@@ -1,0 +1,831 @@
+<% content_for :title do %><%= t 'messages.Dashboard' %><% end %>
+<% content_for :description do %><%= t 'messages.Dashboard' %><% end %>
+<% content_for :styles do %>
+  <%= render "layouts/provider/employee/style" %>
+  <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" %>
+  <%= stylesheet_link_tag "/assets/pro/user/custom/css/print-record.css" %>
+  <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css", integrity: "sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH", crossorigin: "anonymous" %>
+  <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" %>
+
+ <style>
+     body {
+      background-color: white !important;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .app-root {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+
+    .button-wrapper {
+      text-align: center;
+    }
+
+    .task-button {
+      background-color: #00CDAF !important;
+      color: white !important;
+      font-size: 20px !important;
+      padding: 12px 48px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .task-button:hover {
+      text-decoration: none;
+    }
+
+    .stamp {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 60% 0 60% 0;
+      font-weight: bold;
+      font-size: 14px;
+      text-align: center;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .stamp.filled {
+      background-color: #1abc9c;
+      color: white;
+    }
+    .stamp.empty {
+      border: 2px solid #1abc9c;
+      color: #1abc9c;
+      background-color: transparent;
+    }
+
+    .top-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+      row-gap: 5px;
+      align-items: start;
+    }
+
+    .status-text {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+      color: #00CDAF;
+      font-size: 18px;
+    }
+
+    .cup-wrapper {
+      grid-column: 2 / 3;
+      text-align: center;
+    }
+
+    .cup-text {
+      margin-bottom: 50px;
+      color: #00CDAF;
+      font-size: 18px;
+    }
+
+    .cup-img {
+      width: 60px;
+      height: auto;
+    }
+
+    .motivation-wrapper {
+      grid-column: 3 / 4;
+      text-align: center;
+    }
+
+    .motivation-text {
+      margin-bottom: 5px;
+      color: #00CDAF;
+      font-size: 18px;
+    }
+
+    .motivation-img {
+      width: 100px;
+      height: auto;
+    }
+
+    .custom-legend{
+      margin-left: 80px;
+      width: 75%;
+    }
+    .legend-box {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      margin-right: 2px;
+      vertical-align: middle;
+    }
+    .removePadding{
+      backgroundColor:black;
+    }
+    .cup-container {
+      text-align: center;
+      position: relative;
+      display: inline-block;
+    }
+
+    .cup {
+      position: relative;
+      width: 134px;
+      height: 124px;
+      border: 10px solid #00c2a8;
+      border-radius: 0 0 60px 60px;
+      background: white;
+    }
+
+    .inner {
+      position: absolute;
+      top: 0;
+      left: 1px;
+      right: 1px;
+      bottom: 2px;
+      border-radius: 0 0 50px 50px;
+      overflow: hidden;
+      z-index: 1;
+      background: white;
+    }
+
+    .liquid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0;
+      background: #00c2a8;
+      border-bottom-left-radius: 45px;
+      border-bottom-right-radius: 45px;
+      transition: height 0.6s ease, background 0.6s ease;
+      z-index: 1;
+    }
+
+    .value {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 22px;
+      font-weight: bold;
+      color: magenta;
+      z-index: 2;
+    }
+
+    .handle {
+      position: absolute;
+      right: -35px;
+      top: 25px;
+      width: 35px;
+      height: 45px;
+      border: 6px solid #00c2a8;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .liquid.special {
+      background: yellow;
+    }
+
+    .value.special {
+      color: magenta;
+    }
+
+    .chart-container {
+      max-width: 700px; 
+      width: 100%; 
+      margin: auto; 
+      height: 300px; 
+      padding-bottom:40px;
+    }
+
+    .flag {
+      display: none;
+      position: absolute;
+      top: -72px;
+      right: -16px;
+      width: 80px;
+      height: 80px;
+      transform: rotate(25deg);
+      transform-origin: bottom left;
+      z-index: 3;
+    }
+
+    .flag::before {
+      content: "";
+      position: absolute;
+      left: 38px;    /* move pole */
+      bottom: 0;
+      width: 4px;    /* pole thickness */
+      height: 80px;  /* pole height */
+      background: yellow;
+    }
+
+    .flag::after {
+      content: "";
+      position: absolute;
+      left: 39px;   /* adjust to attach neatly to pole */
+      top: 0;
+      width: 54px;   /* make larger like your design */
+      height: 34px;
+      background: #ffeb3b; /* solid yellow */
+      clip-path: polygon(0 0, 100% 20%, 85% 50%, 100% 80%, 0 100%);
+      border-radius: 2px;
+    }
+
+    .graph-flag {
+      width: 50px;
+      height: 50px;
+      top: -50px;
+      right: -12px;
+      z-index: 10;
+    }
+
+    .graph-flag::before {
+      left: 24px;
+      height: 50px;
+      width: 3px;
+    }
+
+    .graph-flag::after {
+      left: 25px;
+      width: 34px;
+      height: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .task-button {
+        font-size: 18px !important;
+        padding: 10px 32px;
+      }  
+      .stamp {
+        width: 45px;
+        height: 45px;
+        font-size: 12px;
+      }
+
+      .cup {
+        width: 105px;
+        height: 100px;
+      }
+
+      .handle {
+        top: 15px;
+      }
+
+      .motivation-img {
+        width: 90px;
+        height: auto;
+      }
+
+      .chart-container {
+        height: 200px;
+      }
+    }
+  </style>
+<% end %>
+<%= render "layouts/provider/employee/head" %>
+<% content_for :header_right_menu do %>
+<% end %>
+<% content_for :searchbox do %>
+<% end %>
+<% content_for :body_class do %>
+  page-sidebar-closed-hide-logo page-content-white page-full-width page-md app-root
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <%= t 'messages.Dashboard' %>
+<% end %>
+
+<% content_for :user_name do %>
+  <span style="font-size: 18px; padding-left: 20px;">
+    <%= t 'messages.〇', nickname: @record["name"] %>
+  </span>
+<% end %>
+
+<% content_for :user_date do %>
+  <span style="font-size: 18px;">
+    <% if @record["locale"] == 'ja' %>
+      <% japanese_days = { "Sun" => "日", "Mon" => "月", "Tue" => "火", "Wed" => "水", "Thu" => "木", "Fri" => "金", "Sat" => "土" } %>
+      <% day_of_week = japanese_days[Time.zone.now.strftime("%a")] %>
+      <%= Time.zone.now.strftime("%Y年%-m月%-d日（#{day_of_week}）") %>
+    <% else %>
+      <%= Time.zone.now.strftime("%B %-d, %Y (%a)") %>
+    <% end %>
+  </span>
+<% end %>
+
+<% content_for :content do %>
+  <div class="page-container animsition">
+    <div class="page-content-wrapper">
+      <div class="page-content">
+
+        <!-- motivation block -->
+        <div class="top-section">
+          <!-- Left: status text -->
+          <div class="status-text">
+            <%= t 'messages.Dashboard status' %>
+            <div id="taskdate" style="font-size: 14px;"></div>
+          </div>
+
+          <!-- Middle: cup -->
+          <div class="cup-wrapper">
+            <div class="cup-text">COCORo</div>
+            <div class="cup-container mt-3">
+              <div class="cup" id="cup">
+                <div class="inner">
+                  <div class="liquid" id="liquid"></div>
+                </div>
+                <div class="value" id="value"></div>
+                <div class="handle"></div>
+                <div class="flag" id="flag"></div>
+              </div>
+            </div>
+            <div id="comment" style="text-align:center; color:#888; margin-top: 10px;"></div>
+          </div>
+
+          <!-- Right: motivation -->
+          <div class="motivation-wrapper">
+            <div class="motivation-text">motivation</div>
+            <img id="motivation-image"
+                src="/assets/provider/employee/custom/img/motivation/keep.png"
+                alt="Motivation Image"
+                class="motivation-img">
+          </div>
+        </div>
+
+        <!-- Stamp block -->
+        <div class="stamp-section" style="text-align: center; margin-bottom: 10px;">
+          <div style="font-size: 18px; color: #1abc9c; margin-bottom: 10px;"><%= t 'messages.Dashboard stamp' %></div>
+          <div class="stamp-wrapper" style="display: flex; justify-content: center; gap: 10px;">
+            <% (1..5).each do |day| %>
+              <% is_filled = @record['stamps']&.include?(day) %>
+              <div class="stamp <%= is_filled ? 'filled' : 'empty' %>"><%= day %></div>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Stamp End -->
+        <!-- Button block -->
+        <div class="button-wrapper">
+          <%= link_to  t('messages.Dashboard button'), survey_index_path(step: 'initial'), class: 'task-button' %>
+        </div>
+
+        <div class="removePadding">
+          <div class="text-start" style="color:#00cdaf; font-size: 18px;"><%= t 'messages.Dashboard graph title' %></div>
+            <div class="chart-container" >
+            <canvas id="motivationChart" height="350"></canvas>
+            <div class="d-flex justify-content-center">
+              <div class="custom-legend d-flex justify-content-start gap-3 text-sm">
+                <div style="color:#229edf;"><span class="legend-box" style="background-color:#229edf;"></span>Up</div>
+                <div style="color:#00cdaf;"><span class="legend-box" style="background-color:#00cdaf;"></span>Keep</div>
+                <div style="color:#CB6CE6;"><span class="legend-box" style="background-color:#CB6CE6;"></span>Down</div>
+                <div style="color:#00cdaf;"><span class="legend-box" style="border-color:#229edf; border: 1px solid #00cdaf;"></span>Pass</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+<% content_for :scripts do %>
+  <%= render "layouts/provider/employee/script" %>
+  <%= javascript_include_tag src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js" %>
+  <%= javascript_include_tag src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@0.5.7/chartjs-plugin-annotation.min.js" %>
+  <%= javascript_include_tag src="/assets/pro/user/custom/scripts/nk-chart-color.js" %>
+<% end %>
+
+<% content_for :page_scripts do %>
+  <!--motivation image fetch script-->
+  <script>
+    function fetchMotivation() {
+      $.ajax({
+        url: '/task/motivation',
+        method: 'GET',
+        dataType: 'json',
+        success: function(data) {
+          const motivation = data?.motivation || "keep";
+          let imageName;
+
+          switch (motivation) {
+            case "up":
+              imageName = "up.png";
+              break;
+            case "down":
+              imageName = "down.png";
+              break;
+            default:
+              imageName = "keep.png";
+          }
+
+          const imgElement = document.getElementById('motivation-image');
+          if (imgElement) {
+            imgElement.src = `/assets/provider/employee/custom/img/motivation/${imageName}`;
+          }
+        },
+        error: function(err) {
+          console.error("Failed to fetch motivation:", err);
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", fetchMotivation);
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const motivationData = [];
+    const motivationGraphData = [];
+    graph_mental_health()
+    function graph_mental_health()
+      {
+        var data = {
+          locale: "ja"
+        };
+
+        $.ajax({
+          url: '/task/graph_mental_health',
+          type: "get",
+          contentType: 'application/json',
+          data: data,
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.length > 0) {
+            motivationData.push(...data);
+            drawChart();
+          } else {
+            console.log(jqXHR);
+          }
+
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+        });
+    }
+
+    graph_motivational()
+    function graph_motivational()
+      {
+        var data = {
+          locale: "ja"
+        };
+
+        $.ajax({
+          url: '/task/graph_motivational',
+          type: "get",
+          contentType: 'application/json',
+          data: data,
+          dataType: 'json'
+        }).done(function(data, textStatus, jqXHR){
+          if(data.length > 0) {
+            motivationGraphData.push(...data);
+            drawChart();
+
+          } else {
+            console.log(jqXHR);
+          }
+
+        }).fail(function(jqXHR, textStatus, errorThrown){
+          console.log(jqXHR);
+        });
+      }
+
+    const statusColorMap = {
+      up: '#229EDF',
+      keep: '#00CDAF',
+      down: '#CB6CE6',
+      pass: '#ffffff',
+    };
+
+    const ctx = document.getElementById('motivationChart').getContext('2d');
+    let motivationChart;
+
+    const colorBoxPlugin = {
+      id: 'colorBoxPlugin',
+      afterDraw(chart) {
+        const { ctx, chartArea: { bottom, left, right }, scales: { x } } = chart;
+        const boxHeight = 36;
+        const dataCount = motivationGraphData.length;
+
+        // Calculate width based on distance between ticks to fill gaps exactly
+        // Get distance between first two ticks as reference
+        const firstTickX = x.getPixelForTick(0);
+        const secondTickX = x.getPixelForTick(1);
+        let boxWidth = secondTickX - firstTickX;
+
+        // For last box (or if only one tick), fallback to equal spacing
+        if (dataCount < 2) {
+          boxWidth = (right - left) / dataCount;
+        }
+
+        const yPos = bottom + 10;
+
+        ctx.save();
+        ctx.font = boxWidth < 40 ? '12px Arial' : '14px Arial';
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+
+        motivationGraphData.forEach((point, i) => {
+          // Center box on the tick's pixel position
+          const xCenter = x.getPixelForTick(i);
+          const xPos = xCenter - boxWidth / 2;
+
+          // Draw box connected (no gaps)
+          ctx.fillStyle = statusColorMap[point.motivation] || '#fff';
+          ctx.strokeStyle = '#ccc';
+          ctx.lineWidth = 1;
+          ctx.fillRect(xPos, yPos, boxWidth, boxHeight);
+          ctx.strokeRect(xPos, yPos, boxWidth, boxHeight);
+
+          // Draw the date text inside the box
+          // const dt = new Date(point.date);
+          const dateText = point.date;
+          const isWhite = point.motivation === "Pass";
+          ctx.fillStyle = isWhite ? '#00CDAF' : '#fff';
+
+          const textX = xPos + boxWidth / 2;
+          const textY = yPos + boxHeight / 2;
+
+          ctx.fillText(dateText, textX, textY);
+        });
+
+        ctx.restore();
+      }
+    };
+
+    const labelsPlugin = {
+      id: 'labelsPlugin',
+      afterDraw(chart) {
+        const { ctx, chartArea: { bottom, left }, scales: { x } } = chart;
+        ctx.save();
+
+        const upperLineY = bottom;
+        const lowerLineY = bottom + 5;
+        const lineStartX = Math.max(left - 220, 0);
+        const lineEndX = x.getPixelForTick(x.ticks.length - 1) + 70;
+        const cocoroText = "COCORo";
+        const motivationText = "motivation";
+
+        ctx.strokeStyle = '#66e0d6';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(lineStartX, upperLineY);
+        ctx.lineTo(lineEndX, upperLineY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(lineStartX, lowerLineY);
+        ctx.lineTo(lineEndX, lowerLineY);
+        ctx.stroke();
+
+        const isMobile = window.innerWidth <= 480;
+        const labelFontSize = isMobile ? 12 : 16;
+
+        ctx.fillStyle = '#66e0d6';
+        ctx.font = `bold ${labelFontSize}px Arial`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(cocoroText, lineStartX, upperLineY - 5);
+        ctx.textBaseline = 'top';
+        ctx.fillText(motivationText, lineStartX, lowerLineY + 5);
+
+
+        ctx.restore();
+      }
+    };
+
+    const flagPlugin = {
+      id: 'flagPlugin',
+      afterDatasetsDraw(chart) {
+        const canvas = chart.canvas;
+        const { x, y } = chart.scales;
+        const dataset = chart.data.datasets[0];
+
+        if (!dataset || !dataset.data || dataset.data.length === 0) return;
+
+        document.querySelectorAll('.chart-flag').forEach(el => el.remove());
+
+        dataset.data.forEach((score, index) => {
+          const alert = motivationData[index]?.alert;
+          const shouldShowFlag = alert === 1;
+
+          if (shouldShowFlag) {
+            const xPos = x.getPixelForValue(index);
+            const yPos = y.getPixelForValue(score);
+
+            const flag = document.createElement('div');
+            flag.className = 'chart-flag flag graph-flag';
+            flag.style.display = 'block';
+            flag.style.position = 'absolute';
+            flag.style.left = `${canvas.offsetLeft + xPos - 20}px`;
+            flag.style.top = `${canvas.offsetTop + yPos - 65}px`;
+            flag.style.zIndex = '10';
+            flag.style.pointerEvents = 'none';
+
+            canvas.parentNode.appendChild(flag);
+          }
+        });
+      }
+    };
+
+
+
+   function drawChart() {
+  const labels = motivationGraphData.map(d => {
+    const dt = new Date(d.date);
+    return (dt.getMonth() + 1) + '/' + dt.getDate();
+  });
+  const scores = motivationData.map(d => d.score);
+  const pointColors = motivationData.map(d => d.score !== null ? '#00bfa5' : 'transparent');
+
+  if (motivationChart) motivationChart.destroy();
+
+  // ✅ Dynamically adjust padding for mobile
+  const screenWidth = window.innerWidth;
+  const isMobile = screenWidth <= 480;
+  const chartPadding = {
+    top: 20,
+    bottom: 50,
+    right: isMobile ? 40 : 45,
+    left: isMobile ? 90 : 155
+  };
+
+  const verticalDashedPlugin = {
+    id: 'verticalDashedPlugin',
+    beforeDatasetsDraw(chart, args, options) {
+      const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+      if (!x || !x.ticks) return;
+
+      ctx.save();
+      ctx.setLineDash(options.dash || [6, 4]);
+      ctx.lineWidth = options.lineWidth || 1;
+      ctx.strokeStyle = options.color || '#66e0d6';
+
+      const skipFirst = !!options.skipFirst;
+      const skipLast = !!options.skipLast;
+      const tickCount = x.ticks.length;
+
+      for (let i = 0; i < tickCount; i++) {
+        if ((i === 0 && skipFirst) || (i === tickCount - 1 && skipLast)) continue;
+        const xPos = x.getPixelForTick(i);
+        ctx.beginPath();
+        ctx.moveTo(xPos, top);
+        ctx.lineTo(xPos, bottom);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+  };
+
+  motivationChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Motivation',
+        data: scores,
+        borderColor: '#00bfa5',
+        borderWidth: 2,
+        backgroundColor: 'transparent',
+        tension: 0,
+        pointRadius: 5,
+        pointBackgroundColor: pointColors,
+        spanGaps: true,
+        segment: {
+          borderColor: ctx => {
+            const i = ctx.p0DataIndex;
+            const p1 = motivationData[i];
+            const p2 = motivationData[i + 1];
+            if (!p1 || !p2) return '#00cdaf';
+            return '#00bfa5';
+          },
+          borderDash: ctx => {
+            const i = ctx.p0DataIndex;
+            const p1 = motivationData[i];
+            const p2 = motivationData[i + 1];
+            if (!p1 || !p2 || p1.score === null || p2.score === null) {
+              return [4, 4];
+            }
+            return undefined;
+          }
+        }
+      }]
+    },
+    options: {
+      layout: {
+        padding: chartPadding
+      },
+      plugins: {
+        verticalDashedPlugin: {
+          color: '#66e0d6',
+          dash: [6, 4],
+          lineWidth: 1,
+          skipFirst: false,
+          skipLast: false
+        },
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const val = ctx.raw;
+              return val !== null ? `Score: ${val}` : 'No data';
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: {
+            display: false,
+            color: '#66e0d6',
+            borderDash: [6, 4],
+            lineWidth: 1,
+            drawTicks: false,
+            drawBorder: false,
+            drawOnChartArea: true
+          },
+          ticks: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { display: false },
+          grid: {
+            display: false,
+          }
+        }
+      },
+      responsive: true,
+      maintainAspectRatio: false
+    },
+    plugins: [verticalDashedPlugin, colorBoxPlugin, labelsPlugin, flagPlugin]
+  });
+}
+
+
+    // Draw the chart
+    drawChart();
+    // Redraw chart on window resize
+    window.addEventListener('resize', () => {
+      drawChart(); // This will destroy and re-create the chart, including the flag
+    });
+
+  </script>
+  <script>
+    (function () {
+      function updateCup(score, isFlag, commentText, taskDate) {
+        const maxScore = <%= CONSTANTS::CUP_MAX_SCORE %>;
+        const liquidEl = document.getElementById('liquid');
+        const valueEl  = document.getElementById('value');
+        const flagEl   = document.getElementById('flag');
+        const comment = document.getElementById("comment");
+        const task_date = document.getElementById('taskdate');
+        comment.innerHTML += commentText;
+        task_date.innerHTML +=  taskDate || "<%= t('messages.Task date null') %>";
+
+        if (!liquidEl || !valueEl) return;
+        valueEl.textContent = score;
+        if (isFlag) {
+          liquidEl.style.height = '100%';
+          liquidEl.style.background = 'yellow';
+          if (flagEl) flagEl.style.display = 'block';
+        } else {
+          if (flagEl) flagEl.style.display = 'none';
+          const clamped = Math.max(0, Math.min(score, maxScore));
+          liquidEl.style.height = (clamped / maxScore * 100) + '%';
+          liquidEl.style.background = '#00CDAF';
+        }
+      }
+      function mental() {
+        $.ajax({
+          url: '/task/mental_health',
+          type: 'get',
+          dataType: 'json'
+        }).done(function(resp) {
+          const score = Number(resp['mental_value'] || 0);
+          const isFlag = resp['flag'] === true || resp['flag'] === 1 || resp['flag'] === '1' || resp['flag'] === 'true';
+          const commentText = resp['comment'] || "";
+          const taskDate = resp['task_date'] || "";
+          updateCup(score, isFlag, commentText, taskDate);
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+          console.error('mental ajax failed', textStatus, errorThrown);
+        });
+      }
+      function init() {
+      const cup = document.getElementById('cup');
+      if (cup) {
+        mental();
+      } else {
+        console.warn('cup not found in DOM yet');
+      }
+    }
+    document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+<% end %>

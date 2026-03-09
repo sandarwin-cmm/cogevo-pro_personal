@@ -1,0 +1,435 @@
+<% content_for :title do %>従業員編集<% end %>
+
+<% content_for :description do %>従業員編集<% end %>
+
+<% content_for :styles do %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/select2/css/select2-bootstrap.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/global/plugins/bootstrap-select/css/bootstrap-select.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/font-awesome/css/font-awesome.min.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/plugins/magnific-popup/magnific-popup.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/modal.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom-theme.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/custom.css" %>
+  <%= stylesheet_link_tag "/assets/pro/customer/custom/css/nk-color.css" %>
+
+  <style>
+    @media screen and (min-width: 991.5px) {
+      .list-arrows-top { margin-top: 300px; }
+      .caret-down { margin-top: 10px; }
+      .list-up-down-arrow { display: none; }
+    }
+    @media screen and (max-width: 991.5px) {
+      .list-left-right-arrow { display: none; }
+      .listed-box { margin-top: 20px; }
+    }
+    input[type="password"]::-ms-reveal { display: none; }
+
+    .readonly_field {
+      border: 1px solid black; /* focus color */
+      padding-bottom: 0.5rem;
+      min-height: 2.5rem;
+      background-color: transparent;
+      margin-bottom: 2rem;
+      font-size: 1.65rem;
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      color: #495057;
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/customer_admin/head" %> 
+<%= render "layouts/provider/customer_admin/navbar" %> 
+<%= render "layouts/provider/customer_admin/sidebar", page: 'user', child: 'create' %>
+
+<% content_for :page_header do %>
+  <h1 class="page-title">
+    <%= CONSTANTS::EMPLOYEE %>
+    <small><%= CONSTANTS::LABEL_HEALTH_COMPANY %>の<%= CONSTANTS::EMPLOYEE %>を管理します。</small>
+  </h1>
+<% end %>
+
+<% content_for :breadcrumbs do %>
+  <div class="page-bar">
+    <ul class="page-breadcrumb">
+      <li><span><i class="fa fa-user"></i> 従業員</span><i class="fa fa-angle-right"></i></li>
+      <li>
+        <%= link_to "一覧", "/customer_admin/users" %>
+        <i class="fa fa-angle-right"></i>
+      </li>
+      <li>
+        <span>編集</span>
+    </ul>
+  </div>
+<% end %>
+
+<% content_for :content do %>
+  <div>
+    <div class="portlet light bordered">
+      <div class="portlet-title">
+        <div class="caption">
+          <span class="caption-subject bold">従業員を編集</span>
+          <span class="caption-helper">下記のフォームに従業員の情報を入力してください。アスタリスク(*)は入力必須です。</span>
+        </div>
+      </div>
+      <div class="portlet-body">
+        <form method="post" action="/customer_admin/users/update" enctype="multipart/form-data"> 
+          <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+          <input type="hidden" name="id" value="<%= @results['id'] %>">
+          <input type="hidden" name="uuid" value="<%= @results['uuid'] %>">
+          <input type="hidden" name="provider_company_user_code" value="<%= @results['provider_company_user_code'] %>">
+
+          <% if flash[:flash_message_error].present? %>
+            <div class="alert alert-danger flash-danger">
+              <button class="close" data-close="alert"></button>
+              <% Array(flash[:flash_message_error]).each do |message| %>
+                <div class="icon"><i class="fa fa-exclamation-circle"></i></div><div><%= message %></div>
+              <% end %>
+            </div>
+          <% end %>
+
+          <% if flash[:flash_message_success].present? %>
+            <div class="alert alert-success">
+              <button class="close" data-close="alert"></button>
+              <div><i class="fa fa-check" style="margin-right:8px;"></i><span  style="font-size:12px;"><%= flash[:flash_message_success] == true ? "  従業員の情報を変更しました。" : flash[:flash_message_success] %></span></div>
+            </div>
+          <% end %>
+
+          <div class="alert alert-danger" style="display:none;">
+            <button class="close" data-close="alert"></button>
+            <span id="form-error-message">
+                
+            </span>
+          </div>
+
+          <div class="form-body">
+            <div class="panel panel-primary">
+              <div class="panel-heading">
+                <div class="caption">
+                  <span class="caption-subject bold">プロフィール</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <div class="fileinput fileinput-new" data-provides="fileinput">
+                        <div class="fileinput-new thumbnail" style="width: 150px; height: 150px;">
+                          <img src="<%= @results['icon_image'] %>" alt=""/> 
+                        </div>
+                        <div class="fileinput-preview fileinput-exists thumbnail" style="max-width: 150px; max-height: 150px;"> </div>
+                        <div>
+                          <span class="btn default btn-file">
+                            <span class="fileinput-new"> 画像を選択 </span>
+                            <span class="fileinput-exists"> 変更 </span>
+                            <input type="file" name="icon_image">
+                          </span>
+                          <a href="javascript:;" class="btn default fileinput-exists" data-dismiss="fileinput"> 標準画像に戻す </a>
+                        </div>
+                        <div class="clearfix margin-top-10">
+                          <span class="text-muted text-supplement">選択された画像のサイズが500 x 500を越える場合、自動的に縮小されます。</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-8">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <div class="input-icon right">
+                            <input type="text" class="form-control" name="name" id="name" value="<%= @results['name'] %>">
+                            <label for="name">氏名<span class="required">*</span></label>
+                            <i class="fa fa-user"></i>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <div class="input-icon right">
+                            <input type="text" class="form-control" name="furigana" id="furigana" value="<%= @results['kana'] %>">
+                            <label for="furigana">ふりがな</label>
+                            <i class="fa fa-user"></i>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="form-group form-md-radios">
+                          <label>性別</label>
+                          <div class="md-radio-inline">
+                            <div class="md-radio">
+                              <input type="radio" id="gender-male" name="gender" value="2" class="md-radiobtn" <%= "checked" if @results['gender'] == 2 %>>
+                              <label for="gender-male"><span class="inc"></span><span class="check"></span><span class="box"></span> 男性 </label>
+                            </div>
+                            <div class="md-radio">
+                              <input type="radio" id="gender-female" name="gender" value="1" class="md-radiobtn" <%= "checked" if @results['gender'] == 1 %>>
+                              <label for="gender-female"><span class="inc"></span><span class="check"></span><span class="box"></span> 女性 </label>
+                            </div>
+                            <div class="md-radio">
+                              <input type="radio" id="gender-other" name="gender" value="3" class="md-radiobtn" <%= "checked" if @results['gender'] == 3 %>>
+                              <label for="gender-other"><span class="inc"></span><span class="check"></span><span class="box"></span> その他 </label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- BIRTHDAY -->
+                    <div class="row">
+                      <!-- Year -->
+                      <div class="col-md-4">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <select class="form-control" id="birthyear" name="birthyear">
+                            <option value=""></option>
+                            <% @results['gengous'].each do |gengou| %>
+                              <% next if gengou[1].blank? %>
+                              <option value="<%= gengou[0] %>" <%= "selected" if @results['birthyear'].to_s == gengou[0].to_s %>>
+                                <%= gengou[1] %>
+                              </option>
+                            <% end %>
+                          </select>
+                          <label for="birthyear">生年月日<span class="required">*</span></label>
+                        </div>
+                      </div>
+
+                      <!-- Month -->
+                      <div class="col-md-4">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <select class="form-control" id="birthmonth" name="birthmonth">
+                            <option value=""></option>
+                            <% (1..12).each do |m| %>
+                              <option value="<%= "%02d" % m %>" <%= "selected" if @results['birthmonth'].to_i == m %>>
+                                <%= m %>月
+                              </option>
+                            <% end %>
+                          </select>
+                          <label for="birthmonth"><span class="required">*</span></label>
+                        </div>
+                      </div>
+
+                      <!-- Day -->
+                      <div class="col-md-4">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <select class="form-control" id="birthdate" name="birthdate">
+                            <option value=""></option>
+                            <% (1..31).each do |d| %>
+                              <option value="<%= "%02d" % d %>" <%= "selected" if @results['birthdate'].to_i == d %>>
+                                <%= d %>日
+                              </option>
+                            <% end %>
+                          </select>
+                          <label for="birthdate"><span class="required">*</span></label>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="row">
+                      <!-- 従業員番号 -->
+                      <div class="col-md-6">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <div class="input-icon right">
+                            <input type="text" class="form-control" name="provider_company_user_code" id="provider_company_user_code" value="<%= @results['provider_company_user_code'] %>" readonly>
+                            <label for="provider_company_user_code">従業員番号<span class="required">*</span></label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- EMAIL -->
+                      <div class="col-md-6">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <div class="input-icon right">
+                            <input type="email" class="form-control" name="email" id="email" value="<%= @results['email'] %>">
+                            <label for="email">メールアドレス<span class="required">*</span></label>
+                            <i class="fa fa-envelope"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <!-- LANGUAGE -->
+                      <div class="col-md-6">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <select class="form-control" id="language" name="language">
+                            <% @results["languages"].each do |language| %>
+                              <% next if language['name'].blank? %>
+                              <option value="<%= language['id'] %>" <%= "selected" if @results['language_id'] == language['id'] %>><%= language['name'] %></option>
+                            <% end %>
+                          </select>
+                          <label for="language">言語</label>
+                        </div>
+                      </div>
+
+                      <!-- PASSWORD -->
+                      <div class="col-md-6">
+                        <div class="form-group form-md-line-input form-md-floating-label">
+                          <div class="input-group">
+                            <div class="input-group-control">
+                              <input type="password" class="form-control edited readonly_field" name="password" id="fc_password" value="********" readonly="" disabled="">
+                              <label for="fc_password">パスワード<span class="required" aria-required="true">*</span></label>
+                              <span class="help-block"></span>
+                            </div>
+                            <div class="input-group-btn btn-right">
+                              <a href="/customer_admin/users/edit_password?uuid=<%= @results['uuid'] %>" class="btn btn-sm green-haze" type="button" id="change_password">パスワード変更</a>
+                            </div>
+                          </div>
+									      </div>
+						    		</div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr/>
+          <div class="form-actions">
+            <button id="update" type="submit" class="btn btn-primary">従業員を更新</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% content_for :page_scripts do %>
+<script>
+  var FormValidation = function () {
+    var handleForm = function () {
+      var $form = $('form');
+      var $error_flash = $('.flash-danger', $form);
+      var $error = $('.alert-danger', $form);
+      var $success = $('.alert-success', $form);
+
+      $form.validate({
+        errorElement: 'span',
+        errorClass: 'help-block',
+        focusInvalid: false,
+        rules: {
+          name: { required: true, maxlength: 100 },
+          furigana: { hiragana: true },
+          birthyear: { required: true },
+          birthmonth: { required: true },
+          birthdate: { required: true },
+          email: { required: true, email: true }
+        },
+        messages: {
+          name: { required: "氏名を入力してください。", maxlength: "氏名は100文字以内で入力してください。" },
+          furigana: { hiragana: "全角ひらがなで入力してください。" },
+          email: { required: "メールアドレスを入力してください。" }
+        },
+        invalidHandler: function (event, validator) {
+          $success.hide();
+          var errors = validator.numberOfInvalids();
+          var messages = [];
+
+          messages.push('<i class="fa fa-exclamation-circle" style="margin-right:8px;"></i> 赤線部分のエラーを修正してください。');
+
+          $error.children('span').html(messages.join('<br>')).css('font-size', '12px');;
+          $error.slideDown('fast');
+          $error_flash.hide();
+          $success.hide();
+          App.scrollTo($error, -200);
+        },
+        highlight: function(element) {
+          $(element).closest('.form-group').addClass('has-error');
+          $(element).next('.select2-container').addClass('has-error');
+        },
+        unhighlight: function(element) {
+          $(element).closest('.form-group').removeClass('has-error');
+          $(element).next('.select2-container').removeClass('has-error');
+        },
+        success: function(label) {
+          label.closest('.form-group').removeClass('has-error');
+          label.remove();
+          label.closest('.input-group').find('.select2-container').removeClass('has-error');
+        },
+        errorPlacement: function(error, element) {
+          if (element.is(':checkbox')) {
+            error.insertAfter(element.closest(".md-checkbox-list, .md-checkbox-inline, .checkbox-list, .checkbox-inline"));
+          } else if (element.is(':radio')) {
+            error.insertAfter(element.closest(".md-radio-list, .md-radio-inline, .radio-list,.radio-inline"));
+          } else {
+            error.insertAfter(element);
+          }
+        },
+
+        submitHandler: function (form) {
+          $error.hide();
+
+          if ($form.data('submitting')) return false;
+          $form.data('submitting', true);
+
+          var email = $('#email').val().trim();
+          var hasErrors = false;
+
+          if (!$form.valid()) {
+            $form.data('submitting', false);
+            return false;
+          }
+
+          // Check email uniqueness
+          $.ajax({
+            url: '/customer_admin/users/check_email_exists',
+            contentType: 'application/json',
+            data: { email: email, uuid: "<%= @results['uuid'] %>" },
+            dataType: 'json',
+            async: false
+          }).done(function(data) {
+            if(data.counts > 0) {
+              $error.children('span').html(`<i class="fa fa-exclamation-circle text-danger"></i> メールアドレスは既に存在します。`);
+              $error.slideDown('fast');
+              $('#email').closest('.form-group').addClass('has-error');
+              App.scrollTo($error, -200);
+              hasErrors = true;
+            }
+          }).fail(function() {
+            hasErrors = true;
+          });
+
+          if (!hasErrors) {
+            form.submit();
+          } else {
+            $form.data('submitting', false);
+          }
+
+          return false;
+        }
+      });
+
+      // Custom validators
+      $.validator.addMethod("hiragana", function (value, element) {
+        return this.optional(element) || /^([ぁ-んー\s]+)$/.test(value);
+      });
+
+      // Floating labels
+      $('input, select').each(function() {
+        if($(this).val()) $(this).closest('.form-md-line-input').addClass('focused');
+      });
+
+      $('form input').keypress(function (e) {
+        if (e.which == 13) {
+          if ($form.validate().form()) {
+            $form.submit();
+          }
+          return false;
+        }
+      });
+    };
+
+    return { init: function() { handleForm(); } };
+  }();
+
+  jQuery(document).ready(function() {
+    FormValidation.init();
+  });
+</script>
+<script>
+  console.log(<%= @results.to_json.html_safe %>);
+</script>
+
+<% end %>

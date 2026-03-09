@@ -1,0 +1,13 @@
+﻿{
+  "short_name": "施設版サービス管理",
+  "name": "施設版サービス管理",
+  "icons": [
+    {
+      "src": "/assets/pro/customer/android-home-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/customer/login",
+  "display": "fullscreen"
+}

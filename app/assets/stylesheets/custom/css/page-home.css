@@ -1,0 +1,21 @@
+/* home page */
+
+.home-content .btn-section {
+  margin: 50px 60px;
+}
+
+/* iPad */
+
+@media (max-width: 768px) {
+  .home-content .btn-section {
+    margin: 50px 60px;
+  }
+}
+
+/* iPhone Plus */
+
+@media (max-width: 480px) {
+  .home-content .btn-section {
+    margin: 50px 0px 50px 0px;
+  }
+}

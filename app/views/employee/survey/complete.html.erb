@@ -1,0 +1,46 @@
+<% content_for :title do %><%= t 'messages.Survey Completed' %><% end %>
+
+<% content_for :description do %><%= t 'messages.Survey Completed' %><% end %>
+
+<% content_for :styles do %>
+  <%= render "layouts/provider/employee/style" %>
+  <style>
+    .verified-icon {
+      font-size: 80px;
+      color: #00CDAF;
+    }
+  </style>
+<% end %>
+
+<%= render "layouts/provider/employee/head" %>
+
+<% content_for :body_class do %>
+  page-sidebar-closed-hide-logo page-content-white page-full-width page-md app-root
+<% end %>
+
+<% content_for :content do %>
+<div class="general page-md">
+  <div class="content animsition">
+    <!-- BEGIN FORM -->
+    <form id="quick-register" method="post">
+      <div class="form-body">
+        <div class="text-center">
+          <div class="verified-icon">
+            <i class="fa fa-check-circle quick-register success animated rubberBand"></i>
+          </div>
+          <div style="margin: 38px 10px 30px 10px;"><%= t 'messages.Thank you for your responses to the questionnaire' %></div>
+          <a href="/task/task/init?finished=<%= @finished_id %>" class="btn btn-navigation btn-circle animsition-link" style="margin-bottom: 10px;">
+            <span><%= t 'messages.Go to Tasks' %> <i class="fa fa-chevron-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </form>
+    <!-- END FORM -->
+  </div>
+</div>
+<% end %>
+
+<%= content_for :scripts do %>
+  <%= render "layouts/provider/employee/script" %>
+<% end %>
+

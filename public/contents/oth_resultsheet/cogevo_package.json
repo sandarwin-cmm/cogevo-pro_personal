@@ -1,0 +1,9 @@
+{
+	"name":			"oth_resultsheet",
+	"version":		"3.0.0",
+	"date":			"2023-11-13",
+	"type":			"other",
+	"main":			"index.html",
+	"title":		{"ja":"CogEvo 結果シート","en":"CogEvo Printer-friendly format"},
+	"tags":			["pro", "personal", "biz", "drive"]
+}
